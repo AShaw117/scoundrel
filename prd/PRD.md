@@ -61,8 +61,8 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
 - **FR-6** Two rooms in a row cannot be avoided.
 - **FR-7** In a room that is faced, the player plays three of the four cards, one at a time, in
   any order. The fourth card stays and three new cards complete the next room.
-- **FR-8** When the deck can no longer fill a room of four, the player plays every remaining
-  card. This final short room cannot be avoided.
+- **FR-8** When a room is finished and the card left over plus the deck cannot make a full room
+  of four, the game ends. Those cards are not played.
 
 ### Cards
 
@@ -83,8 +83,8 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
 - **FR-15** The game is lost as soon as health reaches zero.
 - **FR-16** A lost game scores minus the total value of all monsters not yet played, in the room
   and in the deck. The monster that killed the player is not counted.
-- **FR-17** A game is won when every card has been dealt and played with health above zero. The
-  score is the remaining health.
+- **FR-17** A game is won when it ends under FR-8 with health above zero. The score is the
+  remaining health.
 
 ### Screen, saving and stats
 
@@ -123,16 +123,202 @@ I am the client. Answers are in `PRD-client-questions.md`.
 
 ## Scenarios
 
-*TBD: written in Phase 3.*
+Each scenario gives an exact starting position and the expected result. They become the app's
+tests. Cards are written as value and suit: `Q♣`, `5♦`, `7♥`. Unless a scenario says otherwise,
+health is 20, no weapon is equipped and no potion has been played in the room.
+
+```gherkin
+Feature: Setup
+
+  Scenario: S1 A new game
+    When I start a new game
+    Then health is 20, no weapon is equipped, the room has 4 cards and the deck has 40
+
+  Scenario: S2 The deck's contents
+    When a new dungeon is shuffled
+    Then it has 26 monsters, 9 weapons and 9 potions, all different
+    And no weapon or potion is higher than 10
+
+Feature: Rooms
+
+  Background:
+    Given an untouched room of 3♠ 5♦ 7♥ 9♣ and 40 cards in the deck
+
+  Scenario: S3 Avoid a room
+    When I avoid the room
+    Then a new room of 4 is dealt, the deck has 40 cards and avoiding is not allowed
+
+  Scenario: S4 Face a room
+    When I play 3♠, 5♦ and 7♥
+    Then 9♣ stays, 3 new cards join it, the deck has 37 and avoiding is allowed
+
+  Scenario: S5 No avoiding once started
+    When I play 3♠
+    Then avoiding is not allowed
+
+  Scenario: S6 Avoiding comes back
+    Given I avoided the previous room
+    When I play 3 cards of this one
+    Then I am allowed to avoid the next room
+
+Feature: Fighting
+
+  Scenario: S7 Bare-handed
+    When I fight Q♣ bare-handed
+    Then health is 8
+
+  Scenario: S8 With a weaker weapon
+    Given 5♦ is equipped and has slain nothing
+    When I fight 10♠ with it
+    Then health is 15 and 10♠ is on the weapon
+
+  Scenario: S9 With a stronger weapon
+    Given 10♦ is equipped and has slain nothing
+    When I fight 6♣ with it
+    Then health stays 20 and 6♣ is on the weapon
+
+  Scenario: S10 The weapon limit is strictly lower
+    Given 10♦ is equipped and the last monster it slew was 6♣
+    Then I cannot use it on 6♠ or Q♠
+    But I can use it on 5♠
+
+  Scenario: S11 Choosing not to use the weapon
+    Given 8♦ is equipped and has slain nothing
+    When I fight 2♠ bare-handed
+    Then health is 18 and 8♦ can still be used on any monster
+
+  Scenario: S12 A new weapon replaces the old one
+    Given 10♦ is equipped with 6♣ on it
+    When I play 3♦
+    Then 3♦ is equipped with no monsters on it, and 10♦ and 6♣ are gone
+
+Feature: Potions
+
+  Scenario: S13 Healing
+    Given health is 10
+    When I play 7♥
+    Then health is 17
+
+  Scenario: S14 Healing stops at 20
+    Given health is 15
+    When I play 9♥
+    Then health is 20
+
+  Scenario: S15 Second potion in a room
+    Given health is 5
+    When I play 4♥ and then 9♥ in the same room
+    Then health is 9 and both potions are gone
+
+  Scenario: S16 A potion carried to the next room
+    Given health is 10, a potion has been played in this room and 9♥ is the card left over
+    When the next room is dealt and I play 9♥
+    Then health is 19
+
+Feature: Ending and score
+
+  Scenario: S17 Killed
+    Given health is 5, K♠ and 9♣ are in the room, and the only other monster not yet played
+      is A♠ in the deck
+    When I fight K♠ bare-handed
+    Then the game is lost with a score of -23
+
+  Scenario: S18 Exactly zero is death
+    Given health is 8
+    When I fight 8♣ bare-handed
+    Then the game is lost
+
+  Scenario: S19 Killed by the last monster
+    Given health is 3 and 4♠ is the only monster not yet played
+    When I fight 4♠ bare-handed
+    Then the game is lost with a score of 0
+
+  Scenario: S20 Too few cards for another room
+    Given health is 14, the deck has 2 cards, I have played 2 cards of this room, and 3♥ and
+      K♠ are left in it
+    When I play 3♥
+    Then the game is won with a score of 17 and K♠ and the deck cards are never played
+
+  Scenario: S21 Just enough cards for one more room
+    Given the deck has 3 cards, I have played 2 cards of this room, and 5♦ and 6♠ are left
+    When I play 5♦
+    Then the game continues with a room of 6♠ and 3 new cards, the deck has 0 cards and
+      avoiding is not allowed
+
+Feature: Saving
+
+  Scenario: S22 Resume exactly
+    Given a game with health 11, 7♦ equipped with 5♣ on it, a potion already played in this
+      room and one card of the room played
+    When I close the app and open it again
+    Then the room, deck order, health, weapon, monsters on it, potion limit and whether I can
+      avoid are all as I left them
+
+  Scenario: S23 Abandon a game
+    Given a game is in progress
+    When I start a new game and confirm
+    Then games and losses go up by 1, the current streak is 0 and best score is unchanged
+
+  Scenario: S24 Cancel abandoning
+    Given a game is in progress
+    When I start a new game and cancel
+    Then my game and record are unchanged
+
+Feature: Record
+
+  Scenario: S25 No games yet
+    When I open the record on a new install
+    Then games, wins, losses and both streaks are 0 and there is no best score
+
+  Scenario: S26 Streaks
+    Given a new install
+    When I win, win, lose and then win
+    Then games is 4, wins 3, losses 1, current streak 1 and longest streak 2
+
+  Scenario: S27 Best score includes lost games
+    Given my only finished game scored -23
+    Then best score is -23
+    When I then win with a score of 4
+    Then best score is 4
+
+  Scenario: S28 A finished game counts once
+    Given a game has just ended
+    When I close the app and open it again
+    Then it cannot be resumed and it is counted once
+
+Feature: Offline
+
+  Scenario: S29 Open with no connection
+    Given the app was loaded once and added to the iPhone Home Screen
+    When I turn on airplane mode and open it
+    Then it opens and I can play a full game
+
+  Scenario: S30 Record kept offline
+    Given I finish a game in airplane mode
+    When I close and reopen the app
+    Then the record includes that game
+```
+
+### Can the saved data answer each scenario?
+
+There is no client data. The table shows which saved information each group needs; see
+`app/data/SCHEMA.md`.
+
+| Scenarios | Answered? | By |
+|---|---|---|
+| S1 to S6, S20, S21 | Yes | Saved game: `deck`, `room`, `played`, `avoidedLast` |
+| S7 to S12 | Yes | Saved game: `health`, `weapon`, `slain` |
+| S13 to S16 | Yes | Saved game: `health`, `potionUsed` |
+| S17 to S19 | Yes | Saved game: `deck`, `room`, `health` |
+| S22 to S24, S28 | Yes | Saved game and record |
+| S25 to S27, S30 | Yes | Record |
+| S29 | Not a data question | Tested on the iPhone |
 
 ## Source
 
 - Rules: Rulies, "How to Play Scoundrel", https://www.youtube.com/watch?v=Gt2tYzM93h4
   (August 2025), read from the video's transcript.
-- Two deliberate changes from the video:
-  - It tosses the leftover cards once a full room can't be laid out. This app has the player play
-    them all (FR-8).
-  - It gives a potion bonus at 20 health. This app has none (FR-17).
+- One deliberate change from the video: it gives a potion bonus at 20 health. This app has none
+  (FR-17).
 - Scoundrel was designed by Zach Gage and Kurt Bieg.
 
 ## Change Log
@@ -142,3 +328,6 @@ I am the client. Answers are in `PRD-client-questions.md`.
 | 2026-12-29 | First draft | Phase 1 |
 | 2026-12-29 | Removed FR-18 (potion bonus); its number is not reused | My decision: a won game scores just the remaining health |
 | 2026-12-29 | Approved. Settled abandoned games, when a room can't be avoided, and supported browsers | Accepted the assumed answers |
+| 2026-12-29 | Added scenarios S1 to S30 | Phase 3 |
+| 2026-12-30 | Approved scenarios. Best score includes lost games; any dealt game counts if abandoned; an unreadable save is discarded | Accepted the assumed answers |
+| 2026-12-30 | Changed FR-8, FR-17, S20 and S21: cards that cannot make a full room are not played and the game is won | My decision, as in the video |

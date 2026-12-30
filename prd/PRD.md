@@ -61,8 +61,8 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
 - **FR-6** Two rooms in a row cannot be avoided.
 - **FR-7** In a room that is faced, the player plays three of the four cards, one at a time, in
   any order. The fourth card stays and three new cards complete the next room.
-- **FR-8** When the deck can no longer fill a room of four, the player plays every remaining
-  card. This final short room cannot be avoided.
+- **FR-8** When a room is finished and the card left over plus the deck cannot make a full room
+  of four, the game ends. Those cards are not played.
 
 ### Cards
 
@@ -83,8 +83,8 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
 - **FR-15** The game is lost as soon as health reaches zero.
 - **FR-16** A lost game scores minus the total value of all monsters not yet played, in the room
   and in the deck. The monster that killed the player is not counted.
-- **FR-17** A game is won when every card has been dealt and played with health above zero. The
-  score is the remaining health.
+- **FR-17** A game is won when it ends under FR-8 with health above zero. The score is the
+  remaining health.
 
 ### Screen, saving and stats
 
@@ -232,16 +232,17 @@ Feature: Ending and score
     When I fight 4♠ bare-handed
     Then the game is lost with a score of 0
 
-  Scenario: S20 The final short room
-    Given the deck is empty and the room is 2♠ 3♦, both unplayed
-    Then avoiding is not allowed
-    When I play 3♦ and then fight 2♠ with it
-    Then the game is won with a score of 20
+  Scenario: S20 Too few cards for another room
+    Given health is 14, the deck has 2 cards, I have played 2 cards of this room, and 3♥ and
+      K♠ are left in it
+    When I play 3♥
+    Then the game is won with a score of 17 and K♠ and the deck cards are never played
 
-  Scenario: S21 The last card must be played
-    Given the deck is empty, I have played 3 cards of a room of 4, and 6♠ is left
-    When I fight 6♠ bare-handed
-    Then the game is won with a score of 14
+  Scenario: S21 Just enough cards for one more room
+    Given the deck has 3 cards, I have played 2 cards of this room, and 5♦ and 6♠ are left
+    When I play 5♦
+    Then the game continues with a room of 6♠ and 3 new cards, the deck has 0 cards and
+      avoiding is not allowed
 
 Feature: Saving
 
@@ -316,10 +317,8 @@ There is no client data. The table shows which saved information each group need
 
 - Rules: Rulies, "How to Play Scoundrel", https://www.youtube.com/watch?v=Gt2tYzM93h4
   (August 2025), read from the video's transcript.
-- Two deliberate changes from the video:
-  - It tosses the leftover cards once a full room can't be laid out. This app has the player play
-    them all (FR-8).
-  - It gives a potion bonus at 20 health. This app has none (FR-17).
+- One deliberate change from the video: it gives a potion bonus at 20 health. This app has none
+  (FR-17).
 - Scoundrel was designed by Zach Gage and Kurt Bieg.
 
 ## Change Log
@@ -331,3 +330,4 @@ There is no client data. The table shows which saved information each group need
 | 2026-12-29 | Approved. Settled abandoned games, when a room can't be avoided, and supported browsers | Accepted the assumed answers |
 | 2026-12-29 | Added scenarios S1 to S30 | Phase 3 |
 | 2026-12-30 | Approved scenarios. Best score includes lost games; any dealt game counts if abandoned; an unreadable save is discarded | Accepted the assumed answers |
+| 2026-12-30 | Changed FR-8, FR-17, S20 and S21: cards that cannot make a full room are not played and the game is won | My decision, as in the video |

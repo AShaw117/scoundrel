@@ -21,12 +21,27 @@ installed: solo project, Claude Code only. Added the `speckit-build-adjust` and
 | Step | Tool and model | Date |
 |---|---|---|
 | constitution | Claude Code, Claude Sonnet 5.6 | 2026-12-30 |
+| specify | Claude Code, Claude Sonnet 5.6 (same chat as the earlier steps) | 2026-12-30 |
+| clarify | Claude Code, Claude Sonnet 5.6 | 2026-12-30 |
 
 ## Added beyond the PRD, and why
 
 - An app update must not lose a saved game or the record (constitution II): the app is published
   on the web and will be updated in place.
+- AC-36 to AC-39 in the spec come from FR-5, `SCHEMA.md` and the constitution, not from a PRD
+  scenario.
+
+## Clarify questions and answers
+
+| # | Question | Answer |
+|---|---|---|
+| 1 | With no undo, what should it take to play a card? | Tap the card twice |
+| 2 | How to choose between weapon and bare hands? | A bare-hands switch |
+| 3 | How long does the switch stay on? | One fight |
+| 4 | Show unreached cards after a game? | No |
+| 5 | Allow resetting the record? | No |
 
 ## Still open
 
-- None.
+- Landscape is assumed unsupported.
+- Avoiding a room is assumed to take one tap, although it cannot be undone.

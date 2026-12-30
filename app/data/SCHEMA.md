@@ -32,6 +32,7 @@ Present only while a game is in progress.
 | `health` | Current health | S7, S13 to S15, S18 |
 | `weapon` | Equipped weapon card, or `null` | S8 to S12 |
 | `slain` | Monsters on the weapon, oldest first; the last sets the limit | S9, S10, S12 |
+| `bareHands` | Whether the bare-hands switch is on | S22 |
 | `potionUsed` | Whether a potion has been played in this room | S15, S16, S22 |
 
 Not saved because it follows from the above: whether avoiding is allowed (`played` is 0,

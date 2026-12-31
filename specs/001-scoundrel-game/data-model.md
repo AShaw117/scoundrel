@@ -6,16 +6,14 @@ repeated here.
 ## Entities
 
 - **Card**: text such as `S12`. Suit letter gives the kind: `S`/`C` monster, `D` weapon, `H`
-  potion. The number is the value.
+  potion. The number is the value. In tests, a legal position means no card appears twice.
 - **Game**: the fields of `scoundrel.game`. Exists only while unfinished.
 - **Record**: the fields of `scoundrel.record`.
 
 ## Validation when reading
 
-- A game is readable only if it has the right version, every card is valid and appears once,
-  `room` has 1 to 4 cards, `health` is 1 to 20, and `played` is 0 to 2.
-- A record is readable only if it has the right version and its counts are whole numbers of 0 or
-  more.
+- The full checks, and conversion of older formats, are in `SCHEMA.md` under "When an entry is
+  readable".
 - A missing entry is normal (no game, or a new record). An unreadable one follows AC-37 or AC-38.
 
 ## Game states
@@ -29,12 +27,15 @@ none ──new game──▶ in progress ──health 0──▶ lost ──▶ 
 
 Within a game, after each card:
 
-1. Health 0 or less: lost.
-2. Otherwise, if three cards of a full room have been played: if the card left plus the deck is
-   fewer than four, won; if not, deal three, set `played` to 0, `potionUsed` to false and
-   `avoidedLast` to false.
+1. Health 0 or less: lost. A total of no unplayed monsters scores 0, never -0.
+2. Otherwise, if three places in the room are empty: if the card left plus the deck is
+   fewer than four, won; if not, deal three, put the new cards in the empty places and set
+   `potionUsed` and `avoidedLast` to false.
 
 ## Record updates
+
+An ended game is not counted if the player continues after a failed save, or is leaving an
+unreadable record in place. The saved game is then removed or replaced.
 
 | Outcome | wins / losses | currentStreak | longestStreak | bestScore |
 |---|---|---|---|---|

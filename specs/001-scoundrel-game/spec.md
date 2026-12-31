@@ -21,11 +21,15 @@ have."
 - Q: After you switch to bare hands, how long should it stay that way? → A: One fight
 - Q: When a game ends, should you see the cards you never reached? → A: No, just the result
 - Q: Should you be able to reset your record? → A: No reset
+- Q: What should open when there is no unfinished game? → A: A start screen
+- Q: Should selecting a monster show what will happen? → A: Show the cost
+- Q: How should the switch behave with no weapon? → A: Greyed out
+- Q: Do remaining cards stay in place after a play? → A: Yes
 
 ## User Scenarios & Testing *(mandatory)*
 
 AC-01 to AC-30 are PRD scenarios S1 to S30 with the same numbers (a scenario's shared starting
-position is written into each one). AC-31 to AC-41 are added here. Cards are written as value and
+position is written into each one). AC-31 to AC-46 are added here. Cards are written as value and
 suit. Unless a criterion says otherwise, health is 20, no weapon is equipped and no potion has been
 played in the room.
 
@@ -193,6 +197,8 @@ I play Scoundrel from the first deal to a score, with the app applying every rul
 
 **AC-20: Too few cards for another room**
 
+A built position: a real game never has this deck size. It tests the boundary of FR-008.
+
 ```gherkin
     Given health is 14, the deck has 2 cards, I have played 2 cards of this room, and 3♥ and
       K♠ are left in it
@@ -201,6 +207,8 @@ I play Scoundrel from the first deal to a score, with the app applying every rul
 ```
 
 **AC-21: Just enough cards for one more room**
+
+A built position: a real game never has this deck size. It tests the boundary of FR-008.
 
 ```gherkin
     Given the deck has 3 cards, I have played 2 cards of this room, and 5♦ and 6♠ are left
@@ -220,6 +228,8 @@ I play Scoundrel from the first deal to a score, with the app applying every rul
 
 **AC-32: End of a game (FR-20)**
 
+"Adds no loss" can only be checked once the record exists (Build 3).
+
 ```gherkin
     Given a game has just been won or lost
     Then I see whether I won or lost, the score and a way to start a new game
@@ -227,19 +237,11 @@ I play Scoundrel from the first deal to a score, with the app applying every rul
     Then it starts without asking for confirmation and adds no loss
 ```
 
-**AC-33: iPhone screen (FR-24)**
-
-```gherkin
-    Given a current iPhone held upright, with the app opened from the Home Screen
-    When a game with 5 monsters on the weapon is showing
-    Then everything in AC-31 is visible without scrolling or zooming, and every card can be
-      played by touch
-```
-
 **AC-34: Computer screen (FR-24)**
 
 ```gherkin
-    Given a 1280 by 720 window in Chrome, and then in Edge
+    Given a page area of 1280 by 630 (a 1280 by 720 window less the browser bars) in Chrome,
+      and then in Edge
     When a game is showing
     Then everything in AC-31 is visible without scrolling and I can play with the mouse
 ```
@@ -271,12 +273,14 @@ I play Scoundrel from the first deal to a score, with the app applying every rul
     When I tap 5♦
     Then 5♦ is selected instead and nothing has been played
     When I tap 5♦ again
-    Then 5♦ is equipped
+    Then 5♦ is equipped, its place is empty and the other three cards have not moved
 ```
 
 **AC-41: Bare-hands switch (FR-13)**
 
 ```gherkin
+    Given no weapon is equipped
+    Then the bare-hands switch is greyed out
     Given 10♦ is equipped and has slain nothing, and the room has 6♣, 7♠ and 2♥
     When I switch to bare hands and play 2♥
     Then the switch is still on
@@ -284,6 +288,33 @@ I play Scoundrel from the first deal to a score, with the app applying every rul
     Then health is 14, 6♣ is not on the weapon and the switch is off
     When I play 7♠
     Then health is still 14 and 7♠ is on the weapon
+```
+
+**AC-42: The cost shows before playing (FR-030)**
+
+```gherkin
+    Given 5♦ is equipped and has slain nothing, and 10♠ is in the room
+    When I tap 10♠ once
+    Then it says the weapon will be used and I will lose 5
+    When I switch to bare hands
+    Then it says bare hands and I will lose 10
+```
+
+**AC-43: Start screen (FR-029)**
+
+```gherkin
+    Given there is no unfinished game
+    When I open the app
+    Then I see a New game button and no cards have been dealt
+```
+
+**AC-44: How a real game is won (FR-008)**
+
+```gherkin
+    Given health is 20, the deck has 1 card (9♠) and an untouched room is 2♥ 3♥ 4♥ 5♦
+    Then avoiding is allowed
+    When I play 2♥, 3♥ and 5♦
+    Then the game is won with a score of 20 and 4♥ and 9♠ are never played
 ```
 
 ---
@@ -301,17 +332,25 @@ I open the app from my iPhone Home Screen, or on my computer, with no connection
 **AC-29: Open with no connection**
 
 ```gherkin
-    Given the app was loaded once and added to the iPhone Home Screen
+    Given the app was loaded once, added to the iPhone Home Screen and opened from there once
+      while online
     When I turn on airplane mode and open it
+    Then it opens and I can play a full game
+    Given the app was opened once in Chrome, and then in Edge, on the computer
+    When there is no connection and I open it again
     Then it opens and I can play a full game
 ```
 
-**AC-39: An update keeps my data**
+**AC-33: iPhone screen (FR-24)**
 
 ```gherkin
-    Given a game in progress and at least one finished game
-    When a new version of the app is published and I open it with a connection
-    Then the new version runs and my game and record are unchanged
+    Given a page area of 375 by 730 on the computer
+    When a game with 5 monsters on the weapon is showing
+    Then everything in AC-31 is visible without scrolling or zooming
+    Given a current iPhone held upright, with the app opened from the Home Screen
+    When I play a game
+    Then everything in AC-31 stays visible without scrolling or zooming, and every card can be
+      played by touch
 ```
 
 ---
@@ -329,11 +368,14 @@ I close the app part-way and carry on later from the same position.
 **AC-22: Resume exactly**
 
 ```gherkin
-    Given a game with health 11, 7♦ equipped with 5♣ on it, a potion already played in this
-      room and one card of the room played
+    Given a game with health 11, 7♦ equipped with 5♣ on it, the bare-hands switch on, a potion
+      already played in this room and one card of the room played
     When I close the app and open it again
-    Then the room, deck order, health, weapon, monsters on it, potion limit and whether I can
-      avoid are all as I left them
+    Then the room and each card's place, deck order, health, weapon, monsters on it, switch,
+      potion limit and whether I can avoid are all as I left them
+    Given an untouched room straight after an avoided one
+    When I close the app and open it again
+    Then I still cannot avoid it
 ```
 
 **AC-28: A finished game counts once**
@@ -420,6 +462,32 @@ I see my best score, games, wins, losses and streaks.
     Then the record is not overwritten unless I agree
 ```
 
+**AC-39: An update keeps my data**
+
+```gherkin
+    Given a game in progress and at least one finished game, and the app fully closed
+    When a new version has been published and I open the app with a connection
+    Then the new version number shows and my game and record are unchanged
+```
+
+**AC-45: Saving fails (FR-027)**
+
+```gherkin
+    Given a game is one card from ending and the device refuses to save
+    When I play that card
+    Then I am told the result was not saved and the last saved game is kept, and I can try again
+    When I choose to continue without saving
+    Then I can start a new game and that result is not counted
+```
+
+**AC-46: Two windows (FR-027)**
+
+```gherkin
+    Given the same game is open in two windows
+    When I finish it in one and then tap a card in the other
+    Then the other shows the current state and the game is counted once
+```
+
 ---
 
 ### Edge Cases
@@ -428,7 +496,8 @@ I see my best score, games, wins, losses and streaks.
 - A monster equal to the last one the weapon slew cannot be fought with it (AC-10).
 - A weapon fight that costs no health still sets the weapon's limit (AC-09).
 - Health reaching zero ends the game at once, even on the third card of a room (AC-18).
-- A full room can be on the table with an empty deck; it cannot be avoided (AC-21).
+- A full room can be on the table with an empty deck; it cannot be avoided (AC-21). This happens only in built positions.
+- In real play every win leaves exactly two cards unplayed (AC-44).
 
 ## Requirements *(mandatory)*
 
@@ -456,7 +525,8 @@ Numbers match the PRD. FR-018 (potion bonus) was removed and is not reused.
 - **FR-008**: When a room is finished and the card left over plus the deck cannot make a full room
   of four, the game ends. Those cards are not played.
 - **FR-026**: A card is played by tapping it twice: the first tap selects it, a second tap on
-  the same card plays it, and tapping another card selects that one instead.
+  the same card plays it, and tapping another card selects that one instead. Cards keep their
+  places in the room: a played card leaves an empty space until new cards are dealt.
 
 #### Cards
 
@@ -468,7 +538,8 @@ Numbers match the PRD. FR-018 (potion bonus) was removed and is not reused.
 - **FR-012**: After a weapon has slain a monster, it can only be used on monsters of strictly lower
   value than the last one it slew.
 - **FR-013**: For each monster, a usable weapon is used unless the player has switched to bare
-  hands. The switch goes back to the weapon after the next monster fought.
+  hands. The switch works only while a weapon is equipped. Once on, it stays on until the next
+  monster is fought, then goes back to the weapon.
 - **FR-014**: The first potion played in a room adds its value to health, up to 20. Any further
   potion played in the same room is discarded with no effect.
 
@@ -477,7 +548,7 @@ Numbers match the PRD. FR-018 (potion bonus) was removed and is not reused.
 - **FR-015**: The game is lost as soon as health reaches zero.
 - **FR-016**: A lost game scores minus the total value of all monsters not yet played, in the room
   and in the deck. The monster that killed the player is not counted.
-- **FR-017**: A game is won when it ends under FR-8 with health above zero. The score is the
+- **FR-017**: A game is won when it ends under FR-008 with health above zero. The score is the
   remaining health.
 
 #### Screen, saving and stats
@@ -494,6 +565,17 @@ Numbers match the PRD. FR-018 (potion bonus) was removed and is not reused.
   computer screen.
 - **FR-025**: After the first load, everything works with no internet connection, including from
   the iPhone Home Screen.
+- **FR-027**: Damaged or unsaved data is never guessed or silently lost. A saved game that cannot be
+  read is discarded with a message. A record that cannot be read is replaced only if the player
+  agrees; until then games are not counted. If saving fails the app says so and does not remove
+  the last good copy. If a finished or abandoned game cannot be saved, the player may try
+  again or continue without counting it. A game is counted once, even with the app open in two windows.
+- **FR-028**: An update to the app keeps the saved game and the record, converting them if their
+  format has changed.
+- **FR-029**: With no unfinished game, the app shows a start screen with a New game button. Nothing
+  is dealt until the player asks.
+- **FR-030**: Selecting a monster shows what playing it will do: weapon or bare hands, and the
+  health it will cost.
 
 ### Key Entities
 
@@ -505,7 +587,7 @@ Numbers match the PRD. FR-018 (potion bonus) was removed and is not reused.
 
 ### Measurable Outcomes
 
-- **SC-001**: All 41 acceptance criteria pass.
+- **SC-001**: All 46 acceptance criteria pass.
 - **SC-002**: A whole game can be played from deal to score without consulting the rules video to
   work out what happened to health, the weapon or the score.
 - **SC-003**: With no connection, the app opens and a whole game can be played.
@@ -518,7 +600,7 @@ Numbers match the PRD. FR-018 (potion bonus) was removed and is not reused.
 - **Resetting the record.**
 - **Seeing the cards never reached after a game ends.** Only the result and score.
 - **In-app rules screen.** The video is the reference.
-- **List of past runs.** Only the totals in FR-22.
+- **List of past runs.** Only the totals in FR-022.
 - **Rule toggles and variants.**
 - **Choosing the order of avoided cards.**
 - **Accounts, syncing between devices, leaderboards.** iPhone and computer keep separate records.
@@ -531,8 +613,10 @@ Numbers match the PRD. FR-018 (potion bonus) was removed and is not reused.
 - The iPhone is held upright; landscape is not designed for or tested.
 - The app is in English.
 - A current iPhone, Chrome and Edge means the versions up to date when a build is tested.
-- The app has been opened once with a connection before offline use.
+- Before offline use the app has been opened once with a connection; on iPhone, from the Home
+  Screen.
 - A way to open the record and to start a new game is available during play.
 - The bare-hands switch is kept when the app is closed and reopened.
 - Avoiding a room takes one tap on its button.
+- Screen sizes in the criteria are page areas, without browser or phone bars.
 - The video is the source of the rules; where it and the PRD differ, the PRD wins.

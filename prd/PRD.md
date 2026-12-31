@@ -65,7 +65,8 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
   of four, the game ends. Those cards are not played.
 
 - **FR-26** A card is played by tapping it twice: the first tap selects it, a second tap on
-  the same card plays it, and tapping another card selects that one instead.
+  the same card plays it, and tapping another card selects that one instead. Cards keep their
+  places in the room: a played card leaves an empty space until new cards are dealt.
 
 ### Cards
 
@@ -77,7 +78,8 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
 - **FR-12** After a weapon has slain a monster, it can only be used on monsters of strictly lower
   value than the last one it slew.
 - **FR-13** For each monster, a usable weapon is used unless the player has switched to bare
-  hands. The switch goes back to the weapon after the next monster fought.
+  hands. The switch works only while a weapon is equipped. Once on, it stays on until the next
+  monster is fought, then goes back to the weapon.
 - **FR-14** The first potion played in a room adds its value to health, up to 20. Any further
   potion played in the same room is discarded with no effect.
 
@@ -103,6 +105,17 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
   computer screen.
 - **FR-25** After the first load, everything works with no internet connection, including from
   the iPhone Home Screen.
+- **FR-27** Damaged or unsaved data is never guessed or silently lost. A saved game that cannot be
+  read is discarded with a message. A record that cannot be read is replaced only if the player
+  agrees; until then games are not counted. If saving fails the app says so and does not remove
+  the last good copy. If a finished or abandoned game cannot be saved, the player may try
+  again or continue without counting it. A game is counted once, even with the app open in two windows.
+- **FR-28** An update to the app keeps the saved game and the record, converting them if their
+  format has changed.
+- **FR-29** With no unfinished game, the app shows a start screen with a New game button. Nothing
+  is dealt until the player asks.
+- **FR-30** Selecting a monster shows what playing it will do: weapon or bare hands, and the
+  health it will cost.
 
 ## Out of Scope
 
@@ -252,11 +265,14 @@ Feature: Ending and score
 Feature: Saving
 
   Scenario: S22 Resume exactly
-    Given a game with health 11, 7♦ equipped with 5♣ on it, a potion already played in this
-      room and one card of the room played
+    Given a game with health 11, 7♦ equipped with 5♣ on it, the bare-hands switch on, a potion
+      already played in this room and one card of the room played
     When I close the app and open it again
-    Then the room, deck order, health, weapon, monsters on it, potion limit and whether I can
-      avoid are all as I left them
+    Then the room and each card's place, deck order, health, weapon, monsters on it, switch,
+      potion limit and whether I can avoid are all as I left them
+    Given an untouched room straight after an avoided one
+    When I close the app and open it again
+    Then I still cannot avoid it
 
   Scenario: S23 Abandon a game
     Given a game is in progress
@@ -293,8 +309,12 @@ Feature: Record
 Feature: Offline
 
   Scenario: S29 Open with no connection
-    Given the app was loaded once and added to the iPhone Home Screen
+    Given the app was loaded once, added to the iPhone Home Screen and opened from there once
+      while online
     When I turn on airplane mode and open it
+    Then it opens and I can play a full game
+    Given the app was opened once in Chrome, and then in Edge, on the computer
+    When there is no connection and I open it again
     Then it opens and I can play a full game
 
   Scenario: S30 Record kept offline
@@ -310,7 +330,7 @@ There is no client data. The table shows which saved information each group need
 
 | Scenarios | Answered? | By |
 |---|---|---|
-| S1 to S6, S20, S21 | Yes | Saved game: `deck`, `room`, `played`, `avoidedLast` |
+| S1 to S6, S20, S21 | Yes | Saved game: `deck`, `room`, `avoidedLast` |
 | S7 to S12 | Yes | Saved game: `health`, `weapon`, `slain` |
 | S13 to S16 | Yes | Saved game: `health`, `potionUsed` |
 | S17 to S19 | Yes | Saved game: `deck`, `room`, `health` |
@@ -337,3 +357,4 @@ There is no client data. The table shows which saved information each group need
 | 2026-12-30 | Approved scenarios. Best score includes lost games; any dealt game counts if abandoned; an unreadable save is discarded | Accepted the assumed answers |
 | 2026-12-30 | Changed FR-8, FR-17, S20 and S21: cards that cannot make a full room are not played and the game is won | My decision, as in the video |
 | 2026-12-30 | Changed FR-13 (bare-hands switch), added FR-26 (tap twice to play), no record reset or end-of-game card list | Answers during clarify |
+| 2026-12-31 | Added FR-27 to FR-30; FR-13 and FR-26 say how the switch and card places behave | Cross-check by a second model |

@@ -76,6 +76,12 @@ AC-41, AC-43, AC-44, AC-47, AC-48 (32). Hand check in a later session, in Chrome
 - [X] T027 [P] [US2] Create `.github/workflows/pages.yml`: run `tests/check_release.py --files-only`, then publish `app/` with GitHub's Pages actions on pushes to `main`
 - [ ] T028 [US2] Owner step: in the repository's Settings, Pages, set Source to "GitHub Actions"
 
+## Phase 5b: Changes from the second-model review
+
+- [X] T050 [US2] In `app/sw.js`, store the files again when a page request finds the stored copy emptied; raise the version to 2
+- [X] T051 [P] [US2] In `tests/check_release.py`, require a higher whole-number version than `origin/main`, ignore commented-out entries and reject repeated ones
+- [X] T052 [P] [US2] Add `.github/workflows/check.yml` to run `tests/check_release.py` on every pull request
+
 ## Phase 6: Close Build 2
 
 - [ ] T029 Run `tests/check_release.py`, the test page, the AC-33 position at 375 by 730, and in Chrome the offline and update steps in `quickstart.md`; record the AI pre-check, Build 1 regression and a second model's opinion in `app/ACCEPTANCE.md`

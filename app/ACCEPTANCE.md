@@ -129,4 +129,22 @@ Claude Code (Claude Sonnet 5.6, which also built it), 2026-12-31. App served wit
 - **Updates:** a raised version replaced the old copy and showed on the start screen. During a game
   the new copy was stored without reloading, and the room stayed as it was.
 - **Not checked:** Chrome itself, publishing, and anything on the iPhone.
-- **Second model opinion:** not yet done.
+
+### Second model opinion
+
+Claude Opus, 2026-12-31, reading the code of pull request 7 and trying the release check in a copy,
+without running the app. It does not replace the hand check.
+
+- **Verdict:** nothing critical or high; 3 medium and 8 low findings.
+- **Fixed the same day** (by Claude Sonnet 5.6): an emptied offline copy was never stored again; the
+  publish step did not check that the version was raised; a branch behind `main` passed the check;
+  repeated or commented-out entries in the offline list passed it.
+- **Left:** file names inside the app's files are not checked; a listed dotfile would not be
+  published; a brief mix of old and new files after publishing is possible; a skipped reload is not
+  retried (revisit in Build 3); no connection gives an unclear error from the check; one stale line
+  in `research.md` R3.
+- **After the fixes:** the release check passed and failed as expected on each case, and an emptied
+  offline copy was stored again in the desktop app's built-in browser. Opus has not reviewed the fixes.
+
+Pull request 7 was merged before this review and before the Chrome check. Its publish run failed
+because GitHub Pages was not yet set up.

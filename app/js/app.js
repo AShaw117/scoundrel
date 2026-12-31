@@ -2,7 +2,15 @@
 import * as rules from './rules.js';
 import { render } from './ui.js';
 
+// A second tap this soon is taken to be an accident.
 const TAP_PAUSE = 400;
+
+// While a pop-up is open, only its own buttons work, from the keyboard too.
+const IN_OVERLAY = {
+  over: ['again'],
+  confirm: ['confirm', 'cancel'],
+  about: ['close'],
+};
 
 export function start(root, {
   game = null,
@@ -15,7 +23,10 @@ export function start(root, {
     overlay: null,   // 'about', 'confirm', 'over' or null
     result: null,    // { outcome, score }
   };
-  let ignoreCardsUntil = 0;
+  let pausedUntil = 0;
+
+  const paused = () => Date.now() < pausedUntil;
+  const pause = () => { pausedUntil = Date.now() + TAP_PAUSE; };
 
   const draw = () => render(root, view, act);
 
@@ -24,10 +35,11 @@ export function start(root, {
     view.selected = null;
     view.overlay = null;
     view.result = null;
+    pause();
   }
 
   function tapCard(card) {
-    if (Date.now() < ignoreCardsUntil) return;
+    if (paused()) return;
     if (view.selected !== card) {
       view.selected = card;
       return;
@@ -35,7 +47,7 @@ export function start(root, {
     const { game: next, outcome, score } = rules.play(view.game, card);
     view.game = next;
     view.selected = null;
-    ignoreCardsUntil = Date.now() + TAP_PAUSE;
+    pause();
     if (outcome) {
       view.result = { outcome, score };
       view.overlay = 'over';
@@ -43,6 +55,8 @@ export function start(root, {
   }
 
   function act(action, card) {
+    if (view.overlay && !IN_OVERLAY[view.overlay].includes(action)) return;
+    if (action === 'again' && paused()) return;
     if (action === 'card') tapCard(card);
     if (action === 'avoid') {
       view.game = rules.avoid(view.game, random);

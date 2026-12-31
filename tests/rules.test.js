@@ -39,6 +39,15 @@ check('AC-02 The deck’s contents', () => {
   equal(all.filter((c) => 'DH'.includes(c[0]) && Number(c.slice(1)) > 10), [], 'high red cards');
 });
 
+check('New games are shuffled', () => {
+  const full = R.fullDeck();
+  const g = R.newGame(() => 0, 'x');
+  equal([...g.room, ...g.deck], [...full.slice(1), full[0]], 'order for a fixed random source');
+});
+check('Avoided cards are shuffled', () => {
+  equal(R.avoid(position(36), () => 0).deck.slice(-4), ['D5', 'H7', 'C9', 'S3'], 'order');
+});
+
 // ---------- rooms ----------
 check('AC-03 Avoid a room', () => {
   const g = R.avoid(position(3), random);
@@ -75,6 +84,11 @@ check('AC-09 With a stronger weapon', () => {
 check('AC-10 The weapon limit is strictly lower', () => {
   const g = position(10);
   equal(['S6', 'S12', 'S5'].map((c) => R.weaponUsable(g, c)), [false, false, true], 'usable');
+  equal(R.preview(g, 'S6'), { uses: 'bare', cost: 6 }, 'preview of an over-limit monster');
+  for (const [monster, health, slain] of [['S6', 14, ['C6']], ['S12', 8, ['C6']], ['S5', 20, ['C6', 'S5']]]) {
+    const after = R.play(position(10), monster).game;
+    equal([after.health, after.slain], [health, slain], `fighting ${monster}`);
+  }
 });
 check('AC-11 Choosing not to use the weapon', () => {
   const { game: g } = R.play(R.setBareHands(position(11), true), 'S2');
@@ -202,7 +216,7 @@ function has(part) {
 check('AC-31 What the game screen shows', () => {
   open(position(31));
   has('Health 11');
-  has('Deck');
+  has(`Deck ${position(31).deck.length}`);
   for (const id of ['S9', 'H6', 'D2']) if (!card(id)) throw new Error(`missing ${id}`);
   if (!stage.querySelector('.weapon [data-face="D7"]')) throw new Error('weapon missing');
   if (!stage.querySelector('.slain [data-face="C5"]')) throw new Error('slain monster missing');
@@ -214,6 +228,7 @@ check('AC-32 End of a game', async () => {
   card('H3').click();
   has('You won');
   has('Score 17');
+  await pause();
   button('again').click();
   has('Health 20');
   if (stage.querySelector('.overlay')) throw new Error('no confirmation expected');
@@ -251,15 +266,78 @@ check('AC-43 Start screen', () => {
   button('new').click();
   equal(stage.querySelectorAll('[data-card]').length, 4, 'cards after New game');
 });
-check('Giving up asks first (Build 1)', () => {
-  open(position(3));
+check('Giving up asks first (Build 1)', async () => {
+  open(position(13));
+  card('H7').click();
   button('new').click();
   has('Give up this game?');
   button('cancel').click();
-  if (!card('S3')) throw new Error('game should be unchanged');
+  if (stage.querySelector('.overlay')) throw new Error('Cancel should close the question');
+  has('Health 10');
   button('new').click();
   button('confirm').click();
+  if (stage.querySelector('.overlay')) throw new Error('Give up should close the question');
   has('Health 20');
+  equal(stage.querySelectorAll('[aria-pressed="true"][data-card]').length, 0, 'selection cleared');
+});
+check('Avoiding clears the selection', () => {
+  open(position(3));
+  card('S3').click();
+  button('avoid').click();
+  equal(stage.querySelectorAll('[aria-pressed="true"][data-card]').length, 0, 'selection cleared');
+});
+check('A lost game shows its score', () => {
+  open(position(17));
+  card('S13').click();
+  card('S13').click();
+  has('You lost');
+  has('Score -23');
+});
+
+// F1: a quick extra tap changes nothing
+check('A quick tap does not skip the result', async () => {
+  open(position(32));
+  card('H3').click();
+  card('H3').click();
+  button('again').click();
+  has('You won');
+  await pause();
+  button('again').click();
+  has('Health 20');
+});
+check('A double tap on New game selects no card', () => {
+  open(null);
+  button('new').click();
+  stage.querySelector('[data-card]').click();
+  equal(stage.querySelectorAll('[aria-pressed="true"][data-card]').length, 0, 'nothing selected');
+});
+
+// F2: buttons behind a pop-up do nothing, as when reached by keyboard
+check('Nothing behind a pop-up responds', async () => {
+  open(position(32));
+  card('H3').click();
+  card('H3').click();
+  await pause();
+  card('S13').click();
+  card('S13').click();
+  button('about').click();
+  has('You won');
+  has('Score 17');
+  if (!card('S13')) throw new Error('the leftover card was played');
+
+  open(position(3));
+  button('about').click();
+  card('S3').click();
+  equal(card('S3').getAttribute('aria-pressed'), 'false', 'card behind About');
+});
+
+// F5: the weapon area says what its cards are
+check('AC-35 Weapon and slain monsters are labelled', () => {
+  open(position(31));
+  const area = stage.querySelector('section.weapon').textContent;
+  for (const word of ['Weapon', 'Slain monsters']) {
+    if (!area.includes(word)) throw new Error(`weapon area should say "${word}"`);
+  }
 });
 
 // ---------- run ----------

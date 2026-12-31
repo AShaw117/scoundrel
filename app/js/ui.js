@@ -44,9 +44,9 @@ function weaponArea(game) {
     .join('');
   return `<section class="weapon">
     <div class="held" data-face="${game.weapon}" aria-label="weapon ${spoken(game.weapon)}">
-      <span>${short(game.weapon)}</span>${artFor('weapon', value(game.weapon))}
+      <span>${short(game.weapon)}</span>${artFor('weapon', value(game.weapon))}<small>Weapon</small>
     </div>
-    <div class="trophies"><div class="slain">${slain}</div><small>${limit}</small></div>
+    <div class="trophies"><small>Slain monsters</small><div class="slain">${slain}</div><small>${limit}</small></div>
   </section>`;
 }
 

@@ -64,17 +64,16 @@ deleted. Test steps are in `specs/001-scoundrel-game/quickstart.md`.
 Claude Code (Claude Sonnet 5.6, which also built it), 2026-12-31. App served with
 `python -m http.server 8000` and run in the Claude desktop app's built-in browser.
 
-- **Test page:** 36 of 36 checks passed. They cover AC-01 to AC-21, AC-36, AC-44 and the rules of
+- **Test page:** 44 of 44 checks passed. They cover AC-01 to AC-21, AC-36, AC-44 and the rules of
   AC-41 and AC-42, plus screen checks for AC-31, AC-32, AC-40 to AC-43.
 - **Screen fit:** measured at page areas of 375 by 730 and 1280 by 630, also 375 by 667 and 320 by
-  568, with 13 monsters on the weapon: no scrolling. On the narrow sizes the slain monsters
-  overlap closely and only the last one is fully readable.
+  568, with 13 monsters on the weapon: no scrolling either way. On the narrow sizes the slain
+  monsters overlap closely and only the last one is fully readable.
 - **Whole games:** two played through the screen, both lost; health matched the announced cost in
   every fight. Winning was checked on the test page and with AC-32's position.
 - **Console:** no errors from the finished app.
-- **Not checked:** Chrome and Edge themselves (AC-34), a real phone, and AC-35's look, which needs
-  a person's judgment. The weapon and slain monsters show value and suit but not the word
-  "Weapon" or "Monster"; decide whether AC-35 means room cards only.
+- **Not checked:** Chrome and Edge themselves (AC-34), a real phone (including double-tap zoom),
+  and AC-35's look, which needs a person's judgment.
 - **AC-32:** partial until Build 3, when "adds no loss" can be checked.
 
 ### Hand check
@@ -83,4 +82,13 @@ Claude Code (Claude Sonnet 5.6, which also built it), 2026-12-31. App served wit
 
 ### Second model opinion
 
-*Not done yet.*
+Claude Opus, 2026-12-31, reading the code at pull request 5 without running it. It does not
+replace the hand check.
+
+- **Verdict:** no rule errors; nothing critical or high; 6 medium and 4 low findings.
+- **All ten fixed the same day** (by Claude Sonnet 5.6): a quick extra tap could skip the result
+  or select a card; the keyboard reached buttons behind a pop-up; double taps could zoom on empty
+  areas; the weapon and slain monsters had no labels; tests missed the weapon limit and the
+  shuffle and had loose screen checks; the top bar overflowed at 320 wide; a crowded slain pile
+  printed over itself; a changelog time was stale.
+- **After the fixes:** 44 of 44 checks passed. Opus has not reviewed the fixes.

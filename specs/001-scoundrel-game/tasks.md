@@ -68,12 +68,12 @@ AC-41, AC-43, AC-44, AC-47, AC-48 (32). Hand check in a later session, in Chrome
 
 **Goal**: the published app opens from the Home Screen with no connection. **Independent test**: airplane mode.
 
-- [ ] T022 [P] [US2] Create original Home Screen icons (180, 192 and 512 pixel PNG) in `app/icons/`
-- [ ] T023 [P] [US2] Create `app/manifest.webmanifest` (name Scoundrel, standalone, portrait, relative start address) and add it, the Apple touch icon and Home Screen tags to `app/index.html`
-- [ ] T024 [US2] Create `app/sw.js` per `research.md` R3: a version constant naming a `scoundrel-` cache; store every app file and `./` fresh with `cache.addAll`; `skipWaiting` on install; on activate delete only other `scoundrel-` caches and `clients.claim`; serve from the current cache only, answering page requests with the stored `index.html`
-- [ ] T025 [US2] Create `app/js/version.js` and show the version in About; in `app/js/main.js`, register `sw.js`, check for a new version on start and when the app becomes visible, and reload once when a new one takes over (not on first install, and only when no game is under way)
-- [ ] T026 [US2] Create `tests/check_release.py`: the app's files are everything in `app/` except `*.md`; compare them, except `sw.js`, with the list in `sw.js`, except `./`, both ways against `git ls-files` (stage new files first), exact letter case; fail if `version.js` and `sw.js` differ, or if app files differ from a freshly fetched `origin/main` and the version does not, treating no version on `main` as changed (a `--files-only` option skips this last check)
-- [ ] T027 [P] [US2] Create `.github/workflows/pages.yml`: run `tests/check_release.py --files-only`, then publish `app/` with GitHub's Pages actions on pushes to `main`
+- [X] T022 [P] [US2] Create original Home Screen icons (180, 192 and 512 pixel PNG) in `app/icons/`
+- [X] T023 [P] [US2] Create `app/manifest.webmanifest` (name Scoundrel, standalone, portrait, relative start address) and add it, the Apple touch icon and Home Screen tags to `app/index.html`
+- [X] T024 [US2] Create `app/sw.js` per `research.md` R3: a version constant naming a `scoundrel-` cache; store every app file and `./` fresh with `cache.addAll`; `skipWaiting` on install; on activate delete only other `scoundrel-` caches and `clients.claim`; serve from the current cache only, answering page requests with the stored `index.html`
+- [X] T025 [US2] Create `app/js/version.js` and show the version in About; in `app/js/main.js`, register `sw.js`, check for a new version on start and when the app becomes visible, and reload once when a new one takes over (not on first install, and only when no game is under way)
+- [X] T026 [US2] Create `tests/check_release.py`: the app's files are everything in `app/` except `*.md`; compare them, except `sw.js`, with the list in `sw.js`, except `./`, both ways against `git ls-files` (stage new files first), exact letter case; fail if `version.js` and `sw.js` differ, or if app files differ from a freshly fetched `origin/main` and the version does not, treating no version on `main` as changed (a `--files-only` option skips this last check)
+- [X] T027 [P] [US2] Create `.github/workflows/pages.yml`: run `tests/check_release.py --files-only`, then publish `app/` with GitHub's Pages actions on pushes to `main`
 - [ ] T028 [US2] Owner step: in the repository's Settings, Pages, set Source to "GitHub Actions"
 
 ## Phase 6: Close Build 2

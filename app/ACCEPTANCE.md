@@ -54,3 +54,33 @@ deleted. Test steps are in `specs/001-scoundrel-game/quickstart.md`.
 | AC-44 How a real game is won | 1 | | | | |
 | AC-45 Saving fails | 3 | | | | |
 | AC-46 Two windows | 3 | | | | |
+
+---
+
+## Build 1
+
+### AI pre-check (not the hand check)
+
+Claude Code (Claude Sonnet 5.6, which also built it), 2026-12-31. App served with
+`python -m http.server 8000` and run in the Claude desktop app's built-in browser.
+
+- **Test page:** 36 of 36 checks passed. They cover AC-01 to AC-21, AC-36, AC-44 and the rules of
+  AC-41 and AC-42, plus screen checks for AC-31, AC-32, AC-40 to AC-43.
+- **Screen fit:** measured at page areas of 375 by 730 and 1280 by 630, also 375 by 667 and 320 by
+  568, with 13 monsters on the weapon: no scrolling. On the narrow sizes the slain monsters
+  overlap closely and only the last one is fully readable.
+- **Whole games:** two played through the screen, both lost; health matched the announced cost in
+  every fight. Winning was checked on the test page and with AC-32's position.
+- **Console:** no errors from the finished app.
+- **Not checked:** Chrome and Edge themselves (AC-34), a real phone, and AC-35's look, which needs
+  a person's judgment. The weapon and slain monsters show value and suit but not the word
+  "Weapon" or "Monster"; decide whether AC-35 means room cards only.
+- **AC-32:** partial until Build 3, when "adds no loss" can be checked.
+
+### Hand check
+
+*Not done yet.* Result, Checked by and Date in the table stay blank until it is.
+
+### Second model opinion
+
+*Not done yet.*

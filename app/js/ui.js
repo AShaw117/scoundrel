@@ -1,0 +1,107 @@
+// Draws the screen from the current view. Holds no state of its own.
+import { canAvoid, kind, preview, value } from './rules.js';
+import { artFor } from './art.js';
+
+const RANKS = { 11: 'J', 12: 'Q', 13: 'K', 14: 'A' };
+// The trailing U+FE0E keeps iPhones from drawing suits as emoji.
+const SUITS = { S: '♠\uFE0E', C: '♣\uFE0E', D: '♦\uFE0E', H: '♥\uFE0E' };
+const SUIT_NAMES = { S: 'spades', C: 'clubs', D: 'diamonds', H: 'hearts' };
+const KIND_WORDS = { monster: 'Monster', weapon: 'Weapon', potion: 'Potion' };
+
+const rank = (card) => RANKS[value(card)] ?? String(value(card));
+const short = (card) => rank(card) + SUITS[card[0]];
+const spoken = (card) => `${rank(card)} of ${SUIT_NAMES[card[0]]}`;
+
+function button(action, label, extra = '') {
+  return `<button type="button" data-action="${action}" ${extra}>${label}</button>`;
+}
+
+function roomPlace(card, selected) {
+  if (!card) return '<div class="place" aria-label="empty place"></div>';
+  const k = kind(card);
+  return `<button type="button" class="card ${k} suit-${card[0]}" data-action="card" data-card="${card}"
+    aria-pressed="${selected === card}" aria-label="${spoken(card)}, ${k}">
+    <span class="corner">${short(card)}</span>
+    ${artFor(k, value(card))}
+    <span class="kind">${KIND_WORDS[k]}</span>
+  </button>`;
+}
+
+function hint(view) {
+  const card = view.selected;
+  if (!card) return 'Tap a card to select it.';
+  if (kind(card) !== 'monster') return 'Tap again to play it.';
+  const { uses, cost } = preview(view.game, card);
+  return `${uses === 'weapon' ? 'Weapon' : 'Bare hands'}: you lose ${cost}. Tap again to fight.`;
+}
+
+function weaponArea(game) {
+  if (!game.weapon) return '<section class="weapon empty">No weapon</section>';
+  const last = game.slain[game.slain.length - 1];
+  const limit = last ? `Hits monsters below ${rank(last)}` : 'Hits any monster';
+  const slain = game.slain
+    .map((c) => `<span class="chip suit-${c[0]}" data-face="${c}" aria-label="${spoken(c)}">${short(c)}</span>`)
+    .join('');
+  return `<section class="weapon">
+    <div class="held" data-face="${game.weapon}" aria-label="weapon ${spoken(game.weapon)}">
+      <span>${short(game.weapon)}</span>${artFor('weapon', value(game.weapon))}
+    </div>
+    <div class="trophies"><div class="slain">${slain}</div><small>${limit}</small></div>
+  </section>`;
+}
+
+function mainScreen(view) {
+  const { game } = view;
+  return `
+    <header>
+      <span class="health">Health <b>${game.health}</b></span>
+      <span>Deck <b>${game.deck.length}</b></span>
+      <span class="spacer"></span>
+      ${button('about', 'About')}
+      ${button('new', 'New game')}
+    </header>
+    <section class="room">${game.room.map((c) => roomPlace(c, view.selected)).join('')}</section>
+    <p class="hint" role="status">${hint(view)}</p>
+    ${weaponArea(game)}
+    <footer>
+      ${button('avoid', 'Avoid room', canAvoid(game) ? '' : 'disabled')}
+      ${button('bare', `Bare hands: ${game.bareHands ? 'on' : 'off'}`,
+        `aria-pressed="${game.bareHands}" ${game.weapon ? '' : 'disabled'}`)}
+    </footer>`;
+}
+
+function startScreen() {
+  return `<section class="start">
+    <h1>Scoundrel</h1>
+    <p>A dungeon in a deck of cards.</p>
+    ${button('new', 'New game')}
+    ${button('about', 'About')}
+  </section>`;
+}
+
+function overlay(view) {
+  const box = (title, body) => `<div class="overlay" role="dialog" aria-modal="true" aria-label="${title}">
+    <div class="box"><h2>${title}</h2>${body}</div></div>`;
+  if (view.overlay === 'over') {
+    const { outcome, score } = view.result;
+    return box(outcome === 'won' ? 'You won' : 'You lost',
+      `<p class="score">Score <b>${score}</b></p>${button('again', 'New game')}`);
+  }
+  if (view.overlay === 'confirm') {
+    return box('Give up this game?', `${button('confirm', 'Give up')} ${button('cancel', 'Cancel')}`);
+  }
+  if (view.overlay === 'about') {
+    return box('About', `<p>Scoundrel was designed by Zach Gage and Kurt Bieg.</p>
+      <p>This is a personal version with its own art.</p>${button('close', 'Close')}`);
+  }
+  return '';
+}
+
+export function render(root, view, act) {
+  root.className = 'table';
+  root.innerHTML = (view.game ? mainScreen(view) : startScreen()) + overlay(view);
+  root.onclick = (event) => {
+    const target = event.target.closest('[data-action]');
+    if (target && !target.disabled) act(target.dataset.action, target.dataset.card);
+  };
+}

@@ -8,27 +8,27 @@ deleted. Test steps are in `specs/001-scoundrel-game/quickstart.md`.
 
 | Criterion | Build | Result | Checked by | Date | Notes |
 |---|---|---|---|---|---|
-| AC-01 A new game | 1 | | | | |
-| AC-02 The deck's contents | 1 | | | | |
-| AC-03 Avoid a room | 1 | | | | |
-| AC-04 Face a room | 1 | | | | |
-| AC-05 No avoiding once started | 1 | | | | |
-| AC-06 Avoiding comes back | 1 | | | | |
-| AC-07 Bare-handed | 1 | | | | |
-| AC-08 With a weaker weapon | 1 | | | | |
-| AC-09 With a stronger weapon | 1 | | | | |
-| AC-10 The weapon limit is strictly lower | 1 | | | | |
-| AC-11 Choosing not to use the weapon | 1 | | | | |
-| AC-12 A new weapon replaces the old one | 1 | | | | |
-| AC-13 Healing | 1 | | | | |
-| AC-14 Healing stops at 20 | 1 | | | | |
-| AC-15 Second potion in a room | 1 | | | | |
-| AC-16 A potion carried to the next room | 1 | | | | |
-| AC-17 Killed | 1 | | | | |
-| AC-18 Exactly zero is death | 1 | | | | |
-| AC-19 Killed by the last monster | 1 | | | | |
-| AC-20 Too few cards for another room | 1 | | | | |
-| AC-21 Just enough cards for one more room | 1 | | | | |
+| AC-01 A new game | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-02 The deck's contents | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-03 Avoid a room | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-04 Face a room | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-05 No avoiding once started | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-06 Avoiding comes back | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-07 Bare-handed | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-08 With a weaker weapon | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-09 With a stronger weapon | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-10 The weapon limit is strictly lower | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-11 Choosing not to use the weapon | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-12 A new weapon replaces the old one | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-13 Healing | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-14 Healing stops at 20 | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-15 Second potion in a room | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-16 A potion carried to the next room | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-17 Killed | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-18 Exactly zero is death | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-19 Killed by the last monster | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-20 Too few cards for another room | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-21 Just enough cards for one more room | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-22 Resume exactly | 3 | | | | |
 | AC-23 Abandon a game | 3 | | | | |
 | AC-24 Cancel abandoning | 3 | | | | |
@@ -38,22 +38,24 @@ deleted. Test steps are in `specs/001-scoundrel-game/quickstart.md`.
 | AC-28 A finished game counts once | 3 | | | | |
 | AC-29 Open with no connection | 2 | | | | |
 | AC-30 Record kept offline | 3 | | | | |
-| AC-31 What the game screen shows | 1 | | | | |
-| AC-32 End of a game | 1 | | | | |
+| AC-31 What the game screen shows | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-32 End of a game | 1 | Pass | Andrew Shaw | 2026-12-31 | Partial: "adds no loss" waits for Build 3 |
 | AC-33 iPhone screen | 2 | | | | |
-| AC-34 Computer screen | 1 | | | | |
-| AC-35 Dungeon look and credit | 1 | | | | |
-| AC-36 Where avoided cards go | 1 | | | | |
+| AC-34 Computer screen | 1 | | | | Needs the browsers named: check in Chrome and in Edge |
+| AC-35 Dungeon look and credit | 1 | | | | Changed 2026-12-31 (new art); recheck |
+| AC-36 Where avoided cards go | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-37 Damaged saved game | 3 | | | | |
 | AC-38 Damaged record | 3 | | | | |
 | AC-39 An update keeps my data | 3 | | | | |
-| AC-40 Tap twice to play | 1 | | | | |
-| AC-41 Bare-hands switch | 1 | | | | |
-| AC-42 The cost shows before playing | 1 | | | | |
-| AC-43 Start screen | 1 | | | | |
-| AC-44 How a real game is won | 1 | | | | |
+| AC-40 One tap plays | 1 | | | | Changed 2026-12-31; recheck |
+| AC-41 Bare-hands switch | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-42 The cost shows before playing | 1 | Removed | | 2026-12-31 | Removed from the spec after the hand check |
+| AC-43 Start screen | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-44 How a real game is won | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-45 Saving fails | 3 | | | | |
 | AC-46 Two windows | 3 | | | | |
+| AC-47 A potion that will not heal says so | 1 | | | | |
+| AC-48 A picture for every monster and weapon | 1 | | | | |
 
 ---
 
@@ -76,9 +78,22 @@ Claude Code (Claude Sonnet 5.6, which also built it), 2026-12-31. App served wit
   and AC-35's look, which needs a person's judgment.
 - **AC-32:** partial until Build 3, when "adds no loss" can be checked.
 
+**After the hand-check changes:** 44 of 44 checks passed, now including AC-40, AC-47 and AC-48's
+"every picture is different"; AC-42 is gone. No scrolling at 375 by 730, 1280 by 630 and 320 by 568.
+Three games played through the screen with one tap per card. Whether higher cards look stronger
+needs a person's judgment.
+
 ### Hand check
 
-*Not done yet.* Result, Checked by and Date in the table stay blank until it is.
+Andrew Shaw, 2026-12-31, on pull request 5 as it stood before the changes below: "Everything
+worked, but a few fixes to make." The browser was not named. Not an independent check (solo
+project). The passes in the table are from that report.
+
+Changes asked for, made the same day: one tap plays a card; a picture for every monster and weapon
+card; a potion that appeared not to work. The last was the one-potion-per-room rule working, with
+nothing on screen to say so; the card now says "No effect".
+
+**To recheck:** AC-34 (name the browsers), AC-35, AC-40, AC-47 and AC-48.
 
 ### Second model opinion
 

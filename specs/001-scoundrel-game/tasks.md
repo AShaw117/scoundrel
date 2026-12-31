@@ -45,10 +45,20 @@ neighbors (different files). Build one `# Build N` section at a time and stop at
 ## Phase 4: Close Build 1
 
 - [X] T020 Run the test page and each position in `tests/play.html`, and play whole games checking that health, weapon and score are clear without the video (SC-002); record an AI pre-check in `app/ACCEPTANCE.md`
+## Phase 4b: Changes from the first hand check
+
+- [X] T045 [US1] Download 26 monster and 9 weapon icons from game-icons.net and record each name and artist in `app/ART-CREDITS.md` (AC-48)
+- [X] T046 [US1] In `app/js/art.js`, give each monster and weapon card its own picture, stronger-looking as value rises (FR-032, AC-48); credit the artists and licence in About in `app/js/ui.js` (AC-35)
+- [X] T047 [US1] In `app/js/app.js` and `ui.js`, play a card on one tap, with no selecting or cost preview (AC-40); supersedes T015
+- [X] T048 [US1] In `app/js/rules.js` add `potionHeals`; in `ui.js` show "No effect" on a potion that would not heal (FR-031, AC-47)
+- [X] T049 [US1] Update `tests/positions.js` (AC-47) and `tests/rules.test.js` for T046 to T048, then run them
+
+## Close
+
 - [ ] T021 Open the pull request with a changelog row in `app/CHANGELOG.md`; merge only after the hand checks and the second model's opinion are recorded
 
-**Checkpoint 1**: AC-01 to AC-21, AC-31, AC-32 (partial until Build 3), AC-34, AC-35, AC-36, AC-40 to
-AC-44 (31). Hand check in a later session, in Chrome and Edge, plus a second AI model's opinion.
+**Checkpoint 1**: AC-01 to AC-21, AC-31, AC-32 (partial until Build 3), AC-34, AC-35, AC-36, AC-40,
+AC-41, AC-43, AC-44, AC-47, AC-48 (32). Hand check in a later session, in Chrome and Edge, plus a second AI model's opinion.
 
 ---
 
@@ -104,7 +114,7 @@ AC-44 (31). Hand check in a later session, in Chrome and Edge, plus a second AI 
 - [ ] T043 With a game and record on the iPhone and the app closed, open a small release pull request that only raises the version (with its changelog row), merge it, and check AC-39
 - [ ] T044 Record the iPhone results (including AC-30 in airplane mode and SC-004) and the full acceptance pass in `app/ACCEPTANCE.md` in a follow-up pull request with its changelog row
 
-**Checkpoint 3**: AC-22 to AC-28, AC-30, AC-37 to AC-39, AC-45, AC-46 (13), then a full pass of all 46.
+**Checkpoint 3**: AC-22 to AC-28, AC-30, AC-37 to AC-39, AC-45, AC-46 (13), then a full pass of all 47.
 
 ---
 

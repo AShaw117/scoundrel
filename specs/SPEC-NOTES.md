@@ -89,3 +89,10 @@ show how many cards were played.
 
 - Landscape is assumed unsupported.
 - Avoiding a room is assumed to take one tap, although it cannot be undone.
+
+## Build 1 hand check (2026-12-31)
+
+- One tap plays a card; the cost preview (FR-030, AC-42) is removed.
+- The one-potion-per-room rule stays; a potion that would not heal says "No effect" (FR-031, AC-47).
+- Every monster and weapon card has its own picture from game-icons.net, CC BY 3.0, credited
+  (FR-032, AC-48). Constitution 1.1.0 allows licensed art.

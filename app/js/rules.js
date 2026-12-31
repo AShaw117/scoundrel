@@ -77,6 +77,9 @@ export function setBareHands(game, on) {
   return { ...copy(game), bareHands: on };
 }
 
+/** Whether a potion played now would add health. */
+export const potionHeals = (game) => !game.potionUsed && game.health < START_HEALTH;
+
 export function play(game, card) {
   const place = game.room.indexOf(card);
   if (!card || place < 0) throw new Error('That card is not in the room.');

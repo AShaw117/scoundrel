@@ -16,20 +16,27 @@ have."
 
 ### Session 2026-12-30
 
-- Q: With no undo, what should it take to play a card? → A: Tap the card twice
+- Q: With no undo, what should it take to play a card? → A: Tap the card twice (replaced 2026-12-31)
 - Q: How should you choose between the weapon and bare hands? → A: A switch for bare hands
 - Q: After you switch to bare hands, how long should it stay that way? → A: One fight
 - Q: When a game ends, should you see the cards you never reached? → A: No, just the result
 - Q: Should you be able to reset your record? → A: No reset
 - Q: What should open when there is no unfinished game? → A: A start screen
-- Q: Should selecting a monster show what will happen? → A: Show the cost
+- Q: Should selecting a monster show what will happen? → A: Show the cost (replaced 2026-12-31)
 - Q: How should the switch behave with no weapon? → A: Greyed out
 - Q: Do remaining cards stay in place after a play? → A: Yes
+
+### Session 2026-12-31 (after the Build 1 hand check)
+
+- Q: How should a card be played? → A: One tap
+- Q: With one tap, how should a monster's cost show? → A: Don't show it
+- Q: A second potion in a room heals nothing and the screen never said so. What should happen? → A: Keep the rule, say "No effect"
+- Q: Where should the monster and weapon art come from? → A: game-icons.net (CC BY 3.0), credited
 
 ## User Scenarios & Testing *(mandatory)*
 
 AC-01 to AC-30 are PRD scenarios S1 to S30 with the same numbers (a scenario's shared starting
-position is written into each one). AC-31 to AC-46 are added here. Cards are written as value and
+position is written into each one). AC-31 to AC-48 are added here; AC-42 was removed on 2026-12-31 and its number is not reused. Cards are written as value and
 suit. Unless a criterion says otherwise, health is 20, no weapon is equipped and no potion has been
 played in the room.
 
@@ -251,8 +258,8 @@ A built position: a real game never has this deck size. It tests the boundary of
 ```gherkin
     When I look through the app
     Then it has a dark background, every card shows its value, suit and whether it is a
-      monster, weapon or potion, all art was made for this app, and Zach Gage and Kurt Bieg
-      are credited
+      monster, weapon or potion, all art was made for this app or is used under a licence
+      with its artists credited, and Zach Gage and Kurt Bieg are credited
 ```
 
 **AC-36: Where avoided cards go (FR-5)**
@@ -264,16 +271,14 @@ A built position: a real game never has this deck size. It tests the boundary of
       their order
 ```
 
-**AC-40: Tap twice to play (FR-26)**
+**AC-40: One tap plays (FR-26)**
 
 ```gherkin
     Given an untouched room of 3♠ 5♦ 7♥ 9♣
-    When I tap 3♠ once
-    Then 3♠ is selected and nothing has been played
-    When I tap 5♦
-    Then 5♦ is selected instead and nothing has been played
-    When I tap 5♦ again
+    When I tap 5♦ once
     Then 5♦ is equipped, its place is empty and the other three cards have not moved
+    When I tap again within a moment
+    Then nothing else is played
 ```
 
 **AC-41: Bare-hands switch (FR-13)**
@@ -288,16 +293,6 @@ A built position: a real game never has this deck size. It tests the boundary of
     Then health is 14, 6♣ is not on the weapon and the switch is off
     When I play 7♠
     Then health is still 14 and 7♠ is on the weapon
-```
-
-**AC-42: The cost shows before playing (FR-030)**
-
-```gherkin
-    Given 5♦ is equipped and has slain nothing, and 10♠ is in the room
-    When I tap 10♠ once
-    Then it says the weapon will be used and I will lose 5
-    When I switch to bare hands
-    Then it says bare hands and I will lose 10
 ```
 
 **AC-43: Start screen (FR-029)**
@@ -315,6 +310,25 @@ A built position: a real game never has this deck size. It tests the boundary of
     Then avoiding is allowed
     When I play 2♥, 3♥ and 5♦
     Then the game is won with a score of 20 and 4♥ and 9♠ are never played
+```
+
+**AC-47: A potion that will not heal says so (FR-031)**
+
+```gherkin
+    Given health is 5 and an untouched room of 4♥ 9♥ 3♠ 5♦
+    Then neither potion says "No effect"
+    When I play 4♥
+    Then 9♥ says "No effect"
+    Given health is 20 and no potion has been played in the room
+    Then every potion in the room says "No effect"
+```
+
+**AC-48: A picture for every monster and weapon (FR-032)**
+
+```gherkin
+    Given all 26 monster cards and all 9 weapon cards
+    Then each has a picture of its own, and a higher card of a suit looks more powerful than
+      a lower one
 ```
 
 ---
@@ -524,9 +538,9 @@ Numbers match the PRD. FR-018 (potion bonus) was removed and is not reused.
   any order. The fourth card stays and three new cards complete the next room.
 - **FR-008**: When a room is finished and the card left over plus the deck cannot make a full room
   of four, the game ends. Those cards are not played.
-- **FR-026**: A card is played by tapping it twice: the first tap selects it, a second tap on
-  the same card plays it, and tapping another card selects that one instead. Cards keep their
-  places in the room: a played card leaves an empty space until new cards are dealt.
+- **FR-026**: A card is played by tapping it once. Taps are ignored for a moment after a
+  play or a deal. Cards keep their places in the room: a played card leaves an empty space until
+  new cards are dealt.
 
 #### Cards
 
@@ -561,8 +575,9 @@ Numbers match the PRD. FR-018 (potion bonus) was removed and is not reused.
   win streak, and shows them on request.
 - **FR-023**: Starting a new game while one is in progress asks for confirmation. The abandoned
   game counts as a loss and does not affect the best score.
-- **FR-024**: The app has an original dark dungeon look and is readable on an iPhone screen and a
-  computer screen.
+- **FR-024**: The app has a dark dungeon look and is readable on an iPhone screen and a
+  computer screen. Art is made for the app or used under a licence that allows it, with its
+  artists credited.
 - **FR-025**: After the first load, everything works with no internet connection, including from
   the iPhone Home Screen.
 - **FR-027**: Damaged or unsaved data is never guessed or silently lost. A saved game that cannot be
@@ -574,8 +589,12 @@ Numbers match the PRD. FR-018 (potion bonus) was removed and is not reused.
   format has changed.
 - **FR-029**: With no unfinished game, the app shows a start screen with a New game button. Nothing
   is dealt until the player asks.
-- **FR-030**: Selecting a monster shows what playing it will do: weapon or bare hands, and the
-  health it will cost.
+- **FR-031**: A potion card that would not heal, because one has been played in this room or
+  health is already 20, says "No effect" before it is played.
+- **FR-032**: Each of the 26 monster cards and 9 weapon cards has its own picture, looking more
+  powerful the higher its value.
+
+FR-030 (show a monster's cost before playing) was removed on 2026-12-31 and is not reused.
 
 ### Key Entities
 
@@ -587,7 +606,7 @@ Numbers match the PRD. FR-018 (potion bonus) was removed and is not reused.
 
 ### Measurable Outcomes
 
-- **SC-001**: All 46 acceptance criteria pass.
+- **SC-001**: All 47 acceptance criteria pass.
 - **SC-002**: A whole game can be played from deal to score without consulting the rules video to
   work out what happened to health, the weapon or the score.
 - **SC-003**: With no connection, the app opens and a whole game can be played.

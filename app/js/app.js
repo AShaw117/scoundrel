@@ -19,7 +19,6 @@ export function start(root, {
 } = {}) {
   const view = {
     game,
-    selected: null,
     overlay: null,   // 'about', 'confirm', 'over' or null
     result: null,    // { outcome, score }
   };
@@ -32,7 +31,6 @@ export function start(root, {
 
   function deal() {
     view.game = rules.newGame(random, newId());
-    view.selected = null;
     view.overlay = null;
     view.result = null;
     pause();
@@ -40,13 +38,8 @@ export function start(root, {
 
   function tapCard(card) {
     if (paused()) return;
-    if (view.selected !== card) {
-      view.selected = card;
-      return;
-    }
     const { game: next, outcome, score } = rules.play(view.game, card);
     view.game = next;
-    view.selected = null;
     pause();
     if (outcome) {
       view.result = { outcome, score };
@@ -58,10 +51,7 @@ export function start(root, {
     if (view.overlay && !IN_OVERLAY[view.overlay].includes(action)) return;
     if (action === 'again' && paused()) return;
     if (action === 'card') tapCard(card);
-    if (action === 'avoid') {
-      view.game = rules.avoid(view.game, random);
-      view.selected = null;
-    }
+    if (action === 'avoid') view.game = rules.avoid(view.game, random);
     if (action === 'bare') view.game = rules.setBareHands(view.game, !view.game.bareHands);
     if (action === 'new') {
       if (view.game && !view.result) view.overlay = 'confirm';

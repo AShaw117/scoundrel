@@ -72,6 +72,7 @@ const SPECS = {
   41: { weapon: 'D10', room: ['C6', 'S7', 'H2', 'D4'] },
   42: { weapon: 'D5', room: ['S10'] },
   44: { room: ['H2', 'H3', 'H4', 'D5'], deckTop: ['S9'], deckSize: 1 },
+  47: { health: 5, room: ['H4', 'H9', 'S3', 'D5'] },
 };
 
 let loads = 0;

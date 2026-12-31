@@ -1,5 +1,5 @@
 // Draws the screen from the current view. Holds no state of its own.
-import { canAvoid, kind, preview, value } from './rules.js';
+import { canAvoid, kind, potionHeals, value } from './rules.js';
 import { artFor } from './art.js';
 
 const RANKS = { 11: 'J', 12: 'Q', 13: 'K', 14: 'A' };
@@ -16,23 +16,25 @@ function button(action, label, extra = '') {
   return `<button type="button" data-action="${action}" ${extra}>${label}</button>`;
 }
 
-function roomPlace(card, selected) {
-  if (!card) return '<div class="place" aria-label="empty place"></div>';
-  const k = kind(card);
-  return `<button type="button" class="card ${k} suit-${card[0]}" data-action="card" data-card="${card}"
-    aria-pressed="${selected === card}" aria-label="${spoken(card)}, ${k}">
-    <span class="corner">${short(card)}</span>
-    ${artFor(k, value(card))}
-    <span class="kind">${KIND_WORDS[k]}</span>
-  </button>`;
+// How strong a card looks: stronger tiers get a brighter frame and picture.
+// Weapons stop at 10, so their tiers start lower than the monsters'.
+function tier(card) {
+  const [high, mid] = kind(card) === 'weapon' ? [9, 6] : [11, 7];
+  return value(card) >= high ? 'high' : value(card) >= mid ? 'mid' : 'low';
 }
 
-function hint(view) {
-  const card = view.selected;
-  if (!card) return 'Tap a card to select it.';
-  if (kind(card) !== 'monster') return 'Tap again to play it.';
-  const { uses, cost } = preview(view.game, card);
-  return `${uses === 'weapon' ? 'Weapon' : 'Bare hands'}: you lose ${cost}. Tap again to fight.`;
+function roomPlace(card, game) {
+  if (!card) return '<div class="place" aria-label="empty place"></div>';
+  const k = kind(card);
+  const wasted = k === 'potion' && !potionHeals(game);
+  return `<button type="button" class="card ${k} tier-${tier(card)}${wasted ? ' wasted' : ''}"
+    data-action="card" data-card="${card}"
+    aria-label="${spoken(card)}, ${k}${wasted ? ', no effect' : ''}">
+    <span class="corner">${short(card)}</span>
+    ${artFor(card)}
+    <span class="kind">${KIND_WORDS[k]}</span>
+    ${wasted ? '<span class="note">No effect</span>' : ''}
+  </button>`;
 }
 
 function weaponArea(game) {
@@ -44,7 +46,7 @@ function weaponArea(game) {
     .join('');
   return `<section class="weapon">
     <div class="held" data-face="${game.weapon}" aria-label="weapon ${spoken(game.weapon)}">
-      <span>${short(game.weapon)}</span>${artFor('weapon', value(game.weapon))}<small>Weapon</small>
+      <span>${short(game.weapon)}</span>${artFor(game.weapon)}<small>Weapon</small>
     </div>
     <div class="trophies"><small>Slain monsters</small><div class="slain">${slain}</div><small>${limit}</small></div>
   </section>`;
@@ -60,8 +62,7 @@ function mainScreen(view) {
       ${button('about', 'About')}
       ${button('new', 'New game')}
     </header>
-    <section class="room">${game.room.map((c) => roomPlace(c, view.selected)).join('')}</section>
-    <p class="hint" role="status">${hint(view)}</p>
+    <section class="room">${game.room.map((c) => roomPlace(c, game)).join('')}</section>
     ${weaponArea(game)}
     <footer>
       ${button('avoid', 'Avoid room', canAvoid(game) ? '' : 'disabled')}
@@ -92,7 +93,10 @@ function overlay(view) {
   }
   if (view.overlay === 'about') {
     return box('About', `<p>Scoundrel was designed by Zach Gage and Kurt Bieg.</p>
-      <p>This is a personal version with its own art.</p>${button('close', 'Close')}`);
+      <p>This is a personal version.</p>
+      <p class="credit">Monster and weapon art from game-icons.net by Lorc, Delapouite, Carl Olsen,
+        Caro Asercion, Skoll and Cathelineau, recoloured. Licence CC BY 3.0:
+        creativecommons.org/licenses/by/3.0</p>${button('close', 'Close')}`);
   }
   return '';
 }

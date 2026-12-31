@@ -16,16 +16,17 @@ until New game is tapped (AC-43).
 
 ## Behavior
 
-- Card: first tap selects and highlights it; a second tap on it plays it; tapping another card
-  selects that one; avoiding or starting a new game clears the selection (AC-40).
+- Card: one tap plays it (AC-40).
 - A mouse click counts as a tap.
-- A selected monster shows "Weapon" or "Bare hands" and the health it will cost (AC-42).
+- A monster's cost is not shown before it is played.
+- A potion that would not heal shows "No effect" on the card (AC-47).
 - Cards keep their places; a played card leaves an empty space.
 - Card taps are ignored for 0.4 seconds after a play or a deal, and so is New game on the
   game-over screen, so a quick second tap does nothing.
 - Quick double taps must not zoom the page.
 - Each room card shows value, suit and the word Monster, Weapon or Potion; the weapon and slain
   monsters show value and suit under their labels (AC-35).
+- Every monster and weapon card has its own picture (AC-48). About credits the artists.
 
 ## Overlays
 

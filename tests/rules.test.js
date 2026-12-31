@@ -15,6 +15,7 @@ function throws(fn, what) {
 
 let R;       // rules.js
 let start;   // app.js
+let artFor; // art.js
 
 const random = () => Math.random();
 const inRoom = (g) => g.room.filter(Boolean);
@@ -147,7 +148,7 @@ check('AC-41 Bare-hands switch (rules)', () => {
   g = R.play(g, 'S7').game;
   equal([g.health, g.slain], [14, ['S7']], 'weapon again');
 });
-check('AC-42 Cost preview (rules)', () => {
+check('What a fight will cost (rules)', () => {
   equal(R.preview(position(42), 'S10'), { uses: 'weapon', cost: 5 }, 'with weapon');
   equal(R.preview(R.setBareHands(position(42), true), 'S10'), { uses: 'bare', cost: 10 }, 'bare hands');
 });
@@ -225,7 +226,6 @@ check('AC-31 What the game screen shows', () => {
 check('AC-32 End of a game', async () => {
   open(position(32));
   card('H3').click();
-  card('H3').click();
   has('You won');
   has('Score 17');
   await pause();
@@ -233,38 +233,42 @@ check('AC-32 End of a game', async () => {
   has('Health 20');
   if (stage.querySelector('.overlay')) throw new Error('no confirmation expected');
 });
-check('AC-40 Tap twice to play', async () => {
+const places = () => [...stage.querySelectorAll('.room > *')].map((el) => el.dataset.card || null);
+check('AC-40 One tap plays', async () => {
   open(position(40));
-  card('S3').click();
-  equal([card('S3').getAttribute('aria-pressed'), stage.querySelectorAll('[data-card]').length], ['true', 4], 'first tap');
   card('D5').click();
-  equal([card('D5').getAttribute('aria-pressed'), card('S3').getAttribute('aria-pressed')], ['true', 'false'], 'moved');
-  card('D5').click();
-  const places = [...stage.querySelectorAll('.room > *')].map((el) => el.dataset.card || null);
-  equal(places, ['S3', null, 'H7', 'C9'], 'places after equipping');
+  equal(places(), ['S3', null, 'H7', 'C9'], 'places after equipping');
   if (!stage.querySelector('.weapon [data-face="D5"]')) throw new Error('5♦ should be equipped');
   card('S3').click();
-  equal(card('S3').getAttribute('aria-pressed'), 'false', 'taps are ignored just after a play');
+  equal(places(), ['S3', null, 'H7', 'C9'], 'taps are ignored just after a play');
   await pause();
   card('S3').click();
-  equal(card('S3').getAttribute('aria-pressed'), 'true', 'taps work again');
+  equal(places(), [null, null, 'H7', 'C9'], 'taps work again');
 });
 check('AC-41 Bare-hands switch (screen)', () => {
   open(position(3));
   equal(button('bare').disabled, true, 'greyed out with no weapon');
-});
-check('AC-42 The cost shows before playing', () => {
-  open(position(42));
-  card('S10').click();
-  has('Weapon: you lose 5');
-  button('bare').click();
-  has('Bare hands: you lose 10');
 });
 check('AC-43 Start screen', () => {
   open(null);
   if (stage.querySelector('[data-card]')) throw new Error('cards were dealt');
   button('new').click();
   equal(stage.querySelectorAll('[data-card]').length, 4, 'cards after New game');
+});
+const wasted = () => ['H4', 'H9'].filter((id) => card(id)?.textContent.includes('No effect'));
+check('AC-47 A potion that will not heal says so', () => {
+  open(position(47));
+  equal(wasted(), [], 'before any potion');
+  card('H4').click();
+  has('Health 9');
+  equal(wasted(), ['H9'], 'after one potion');
+  open({ ...position(47), health: 20 });
+  equal(wasted(), ['H4', 'H9'], 'at full health');
+});
+check('AC-48 A picture for every monster and weapon', () => {
+  const cards = R.fullDeck().filter((c) => c[0] !== 'H');
+  equal([cards.length, new Set(cards.map(artFor)).size], [35, 35], 'different pictures');
+  for (const c of cards) if (!artFor(c).includes('<path')) throw new Error(`no picture for ${c}`);
 });
 check('Giving up asks first (Build 1)', async () => {
   open(position(13));
@@ -273,22 +277,14 @@ check('Giving up asks first (Build 1)', async () => {
   has('Give up this game?');
   button('cancel').click();
   if (stage.querySelector('.overlay')) throw new Error('Cancel should close the question');
-  has('Health 10');
+  has('Health 17');
   button('new').click();
   button('confirm').click();
   if (stage.querySelector('.overlay')) throw new Error('Give up should close the question');
   has('Health 20');
-  equal(stage.querySelectorAll('[aria-pressed="true"][data-card]').length, 0, 'selection cleared');
-});
-check('Avoiding clears the selection', () => {
-  open(position(3));
-  card('S3').click();
-  button('avoid').click();
-  equal(stage.querySelectorAll('[aria-pressed="true"][data-card]').length, 0, 'selection cleared');
 });
 check('A lost game shows its score', () => {
   open(position(17));
-  card('S13').click();
   card('S13').click();
   has('You lost');
   has('Score -23');
@@ -298,27 +294,24 @@ check('A lost game shows its score', () => {
 check('A quick tap does not skip the result', async () => {
   open(position(32));
   card('H3').click();
-  card('H3').click();
   button('again').click();
   has('You won');
   await pause();
   button('again').click();
   has('Health 20');
 });
-check('A double tap on New game selects no card', () => {
+check('A double tap on New game plays no card', () => {
   open(null);
   button('new').click();
   stage.querySelector('[data-card]').click();
-  equal(stage.querySelectorAll('[aria-pressed="true"][data-card]').length, 0, 'nothing selected');
+  equal(stage.querySelectorAll('[data-card]').length, 4, 'nothing played');
 });
 
 // F2: buttons behind a pop-up do nothing, as when reached by keyboard
 check('Nothing behind a pop-up responds', async () => {
   open(position(32));
   card('H3').click();
-  card('H3').click();
   await pause();
-  card('S13').click();
   card('S13').click();
   button('about').click();
   has('You won');
@@ -328,7 +321,7 @@ check('Nothing behind a pop-up responds', async () => {
   open(position(3));
   button('about').click();
   card('S3').click();
-  equal(card('S3').getAttribute('aria-pressed'), 'false', 'card behind About');
+  equal(places(), ['S3', 'D5', 'H7', 'C9'], 'card behind About');
 });
 
 // F5: the weapon area says what its cards are
@@ -346,6 +339,7 @@ async function run() {
   const load = [];
   try { R = await import('../app/js/rules.js'); } catch (e) { load.push(`rules.js: ${e.message}`); }
   try { ({ start } = await import('../app/js/app.js')); } catch (e) { load.push(`app.js: ${e.message}`); }
+  try { ({ artFor } = await import('../app/js/art.js')); } catch (e) { load.push(`art.js: ${e.message}`); }
   const failed = [];
   for (const { name, fn } of checks) {
     const item = document.createElement('li');

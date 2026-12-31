@@ -22,7 +22,7 @@ python tests/check_release.py
 
 Expected: it passes, listing the version and the number of files stored for offline use.
 
-Check AC-34 and AC-35 in both Chrome and Edge.
+Check AC-34 and AC-35 in Chrome.
 
 **Build 1 changes of 2026-12-31:**
 

@@ -33,7 +33,7 @@ code in the app. A new tool, library or abstraction needs a written reason in th
 
 ## Constraints
 
-- Runs in Safari on a current iPhone (added to the Home Screen) and in Chrome and Edge on Windows.
+- Runs in Safari on a current iPhone (added to the Home Screen) and in Chrome on Windows.
 - Readable and usable by touch on a phone screen, and by mouse on a computer screen.
 - Art is made for this app or used under a licence that allows it, with its artists credited.
   The designers, Zach Gage and Kurt Bieg, are credited.
@@ -54,5 +54,5 @@ This constitution overrides other practices. An amendment is made in this file t
 request, states why, and raises the version: major for removing or redefining a principle, minor
 for adding one, patch for wording. The plan and every analyze run are checked against it.
 
-**Version**: 1.1.0 | **Ratified**: 2026-12-30 | **Last Amended**: 2026-12-31 (licensed art allowed,
-so cards can have detailed pictures)
+**Version**: 1.2.0 | **Ratified**: 2026-12-30 | **Last Amended**: 2026-12-31 (Edge no longer
+required; the owner does not use it)

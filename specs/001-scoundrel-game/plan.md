@@ -15,7 +15,7 @@ with no connection, but it can also keep serving an old version forever. See res
 
 ## Technical Context
 
-**Language/Version**: HTML, CSS and JavaScript (ES modules), as current Safari, Chrome and Edge run them
+**Language/Version**: HTML, CSS and JavaScript (ES modules), as current Safari and Chrome run them
 
 **Primary Dependencies**: none
 
@@ -24,7 +24,7 @@ with no connection, but it can also keep serving an old version forever. See res
 **Testing**: a test page opened in a browser (Node is not installed); a Python script checks the
 offline file list; hand checks on iPhone and Windows
 
-**Target Platform**: Safari on a current iPhone (Home Screen), Chrome and Edge on Windows
+**Target Platform**: Safari on a current iPhone (Home Screen), Chrome on Windows
 
 **Project Type**: static web app (installable, offline)
 

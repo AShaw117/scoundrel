@@ -41,21 +41,21 @@ deleted. Test steps are in `specs/001-scoundrel-game/quickstart.md`.
 | AC-31 What the game screen shows | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-32 End of a game | 1 | Pass | Andrew Shaw | 2026-12-31 | Partial: "adds no loss" waits for Build 3 |
 | AC-33 iPhone screen | 2 | | | | |
-| AC-34 Computer screen | 1 | | | | Needs the browsers named: check in Chrome and in Edge |
-| AC-35 Dungeon look and credit | 1 | | | | Changed 2026-12-31 (new art); recheck |
+| AC-34 Computer screen | 1 | Pass | Andrew Shaw | 2026-12-31 | Chrome; Edge no longer required |
+| AC-35 Dungeon look and credit | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-36 Where avoided cards go | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-37 Damaged saved game | 3 | | | | |
 | AC-38 Damaged record | 3 | | | | |
 | AC-39 An update keeps my data | 3 | | | | |
-| AC-40 One tap plays | 1 | | | | Changed 2026-12-31; recheck |
+| AC-40 One tap plays | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-41 Bare-hands switch | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-42 The cost shows before playing | 1 | Removed | | 2026-12-31 | Removed from the spec after the hand check |
 | AC-43 Start screen | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-44 How a real game is won | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-45 Saving fails | 3 | | | | |
 | AC-46 Two windows | 3 | | | | |
-| AC-47 A potion that will not heal says so | 1 | | | | |
-| AC-48 A picture for every monster and weapon | 1 | | | | |
+| AC-47 A potion that will not heal says so | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-48 A picture for every monster and weapon | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 
 ---
 
@@ -74,7 +74,7 @@ Claude Code (Claude Sonnet 5.6, which also built it), 2026-12-31. App served wit
 - **Whole games:** two played through the screen, both lost; health matched the announced cost in
   every fight. Winning was checked on the test page and with AC-32's position.
 - **Console:** no errors from the finished app.
-- **Not checked:** Chrome and Edge themselves (AC-34), a real phone (including double-tap zoom),
+- **Not checked by the AI:** Chrome itself (AC-34), a real phone (including double-tap zoom),
   and AC-35's look, which needs a person's judgment.
 - **AC-32:** partial until Build 3, when "adds no loss" can be checked.
 
@@ -93,7 +93,10 @@ Changes asked for, made the same day: one tap plays a card; a picture for every 
 card; a potion that appeared not to work. The last was the one-potion-per-room rule working, with
 nothing on screen to say so; the card now says "No effect".
 
-**To recheck:** AC-34 (name the browsers), AC-35, AC-40, AC-47 and AC-48.
+**Recheck, same day, in Chrome on a laptop:** "everything worked". AC-34, AC-35, AC-40, AC-47 and
+AC-48 pass. Edge was dropped from the requirements at the same time.
+
+Pull request 5 was merged before this recheck was written down.
 
 ### Second model opinion
 

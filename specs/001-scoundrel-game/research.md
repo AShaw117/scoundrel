@@ -23,9 +23,13 @@ the named check, not yet tested.
 ## R3. Offline and updates
 
 - **Decision**: a service worker stores all app files under a versioned cache name and serves them
-  from it. A new version downloads in the background, takes over at once, deletes the old cache,
-  and the page reloads. The reload is safe because the game is saved after every move. Files are
-  fetched fresh when stored, so the browser's ordinary cache cannot slip in old ones.
+  from it. It stores all files or none (`cache.addAll`), fetched fresh, including `./`, and answers
+  any page request with the stored `index.html`. A new version calls `skipWaiting` when installed
+  and `clients.claim` when activated. Cache names start `scoundrel-`; only those are deleted, and
+  files are looked up only in the current one, because the whole `github.io` address shares cache
+  storage. The app checks for a new version on start and whenever it becomes visible.
+- **Reload rule**: reload only when no game is under way until saving exists (Build 2); after
+  that, reload unless the last save failed, and not while the game-over screen is showing.
 - **Rationale**: opens with no connection; a new version appears on the first open with a
   connection (AC-39), with a brief reload.
 - **Alternatives**: network first (slow or hanging on a weak connection); waiting until the app is
@@ -35,9 +39,10 @@ the named check, not yet tested.
 
 ## R4. Counting a game exactly once
 
-- **Decision**: each game gets an `id`. Ending a game writes the record, including
-  `lastCounted`, then removes the saved game. On start, a saved game whose `id` equals
-  `lastCounted` is removed without counting.
+- **Decision**: each game gets a random `id` and a `moves` counter. Before any save or count the
+  window checks both against storage, and it listens for the `storage` event. Ending or
+  abandoning a game writes the record, including `lastCounted`, and only then removes the saved
+  game. On start, a saved game whose `id` equals `lastCounted` is removed without counting.
 - **Rationale**: local storage cannot change two entries in one step, and the app can be closed
   between the two (AC-28). Needs both fields added to `SCHEMA.md`.
 - **Alternatives**: one entry holding game and record (a damaged game would damage the record).
@@ -51,7 +56,10 @@ the named check, not yet tested.
 
 - **Decision**: `tests/index.html` imports the app's modules and lists each criterion as pass or
   fail. `tests/play.html?ac=10` opens the real screen at a scenario's position, using storage keys
-  starting `test.`, so the real game and record are untouched. Both are served locally with
+  starting `test.`, so the real game and record are untouched. `app.js` does nothing when imported;
+  only `main.js`, loaded by `app/index.html`, starts the real app and registers `sw.js`. Tests
+  remove only `test.` keys. From Build 3, `play.html` resumes an existing test game for that
+  position, and `&reset=1` loads it afresh. Both are served locally with
   `python -m http.server` and are not published.
 - **Limit**: scenario positions can't be loaded on the published iPhone app. iPhone checks cover
   screen fit, touch, saving, offline and updates; rule results are checked on the computer.

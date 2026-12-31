@@ -24,16 +24,30 @@ Expected: it passes, listing the version and the number of files stored for offl
 
 Check AC-34 and AC-35 in both Chrome and Edge.
 
+**Offline and updates on the computer (AC-29):** open `/app/`, stop the server and reload; then
+start it again, raise the version and reload to see the new one.
+
+Once the app has been opened on `localhost`, edits stay hidden until the version is raised or the
+service worker is removed in the browser's developer tools.
+
 ## On the iPhone (published site)
 
 1. Open the GitHub Pages address in Safari, then Share, then Add to Home Screen.
 2. Open it from the Home Screen while still online.
 3. Turn on airplane mode, close the app fully and reopen it (AC-29, AC-30).
-4. Part-way through a game, close and reopen it (AC-22).
-5. Check the screen fit and taps (AC-33, AC-40).
-6. For AC-39, note the version on the record screen, publish a new version, open the app online
+4. Part-way through a game, close and reopen it (AC-22). Do this 10 times (SC-004).
+5. Check the screen fit and taps while playing (AC-33, AC-40). The 5-monster layout in AC-33 is
+   checked on the computer at a page area of 375 by 730, using `tests/play.html?ac=33`.
+6. For AC-39, note the version on the record screen, close the app fully, publish a new version, open the app online
    and compare the version, game and record.
 
 Damaged-data criteria (AC-37, AC-38) are checked on the computer through the tests.
+
+**On the computer, with test positions (Build 3):**
+
+- AC-37, AC-38: add `&damaged=game` or `&damaged=record` to a `play.html` address.
+- AC-45: add `&fail=1`, play the last card, then try both buttons.
+- AC-46: open the same position in two tabs, finish it in one, then tap a card in the other.
+- Add `&reset=1` to start a position again, or `&reset=all` to clear all test data.
 
 Record each result in `app/ACCEPTANCE.md`.

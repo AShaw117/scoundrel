@@ -1,6 +1,6 @@
 # Implementation Plan: Scoundrel
 
-**Branch**: `001-scoundrel-game` | **Date**: 2026-12-30 | **Spec**: [spec.md](spec.md)
+**Branch**: one per build (feature folder `001-scoundrel-game`) | **Date**: 2026-12-30 | **Spec**: [spec.md](spec.md)
 
 **Input**: Feature specification from `specs/001-scoundrel-game/spec.md`
 
@@ -31,9 +31,9 @@ offline file list; hand checks on iPhone and Windows
 **Performance Goals**: a tap shows its result at once; no network use during play
 
 **Constraints**: offline after first load; no build step; no third-party code; portrait phone and
-1280 by 720 window without scrolling
+1280 by 630 page area without scrolling
 
-**Scale/Scope**: one player, one screen with two overlays (record, confirmation), 44 cards
+**Scale/Scope**: one player, a start screen, a main screen and overlays (see contracts/screen.md), 44 cards
 
 ## Constitution Check
 
@@ -61,7 +61,7 @@ specs/001-scoundrel-game/
 ├── contracts/
 │   ├── rules.md
 │   └── screen.md
-└── tasks.md            # Phase 5, not created yet
+└── tasks.md
 ```
 
 ### Source Code (repository root)
@@ -73,28 +73,51 @@ app/                        # published as it is
 ├── manifest.webmanifest
 ├── sw.js                   # offline copy and updates
 ├── icons/                  # original icon PNGs
+├── ACCEPTANCE.md           # results (not part of the app)
+├── CHANGELOG.md            # one row per pull request (not part of the app)
 ├── js/
 │   ├── rules.js            # game rules, no screen or storage
 │   ├── storage.js          # reads and writes the two saved entries
+│   ├── app.js              # start(root, {game, random, storage, newId}); does nothing when imported
+│   ├── version.js          # version shown on screen; must match sw.js
 │   ├── ui.js               # draws the screen and handles taps
 │   ├── art.js              # original card art as inline drawings
-│   └── main.js             # starts the app, registers sw.js
+│   └── main.js             # loaded only by index.html: starts the app, registers sw.js
 └── data/SCHEMA.md
 tests/                      # not published
 ├── index.html              # runs the rule and storage tests
 ├── positions.js            # each scenario's starting position
 ├── play.html               # opens the app at a scenario position
 └── check_release.py        # offline file list matches the files in app/
-.github/workflows/pages.yml # publishes app/
+.github/workflows/pages.yml # checks the file list, then publishes app/
+.claude/launch.json         # local server
 ```
 
 **Structure Decision**: one static app in `app/`, with tests beside it so they are never published.
 
 ## Release rule
 
-Every change to a published file also raises the version in `app/sw.js`. `tests/check_release.py`
-fails if a file is missing from the offline list, or if app files differ from `main` and the
-version does not.
+The app's files are everything in `app/` except `*.md` (`sw.js` does not list itself). Every change to one raises the version in
+`app/sw.js` and `app/js/version.js`. `tests/check_release.py` compares the offline list with the
+files git tracks, both ways and with exact letter case, checks the two versions match, and fails
+if app files differ from a freshly fetched `origin/main` and the version does not. The publishing
+workflow runs the file and version checks first.
+
+## Builds
+
+Built one at a time, in the spec's priority order. Each starts only when the one before passes.
+
+| Build | Stories | Acceptance criteria | What you can open and test | Count |
+|---|---|---|---|---|
+| 1 | US1 Play a full game | AC-01 to AC-21, AC-31, AC-32, AC-34 to AC-36, AC-40 to AC-44 | The whole game on the computer, and the test page | 31 |
+| 2 | US2 Offline from the Home Screen | AC-29, AC-33 | The published app on the iPhone, with no connection | 2 |
+| 3 | US3 Resume and US4 Record | AC-22 to AC-28, AC-30, AC-37 to AC-39, AC-45, AC-46 | Saving, the record, and an update that keeps both | 13 |
+
+31 + 2 + 13 = 46.
+
+- Setup and the rules belong to Build 1; polish belongs to Build 3.
+- AC-32's "adds no loss" is checked again in Build 3, when the record exists.
+- Until Build 3 the app does not keep a game or a record.
 
 ## Complexity Tracking
 

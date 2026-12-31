@@ -5,13 +5,15 @@ unchanged. `random` returns a number from 0 up to but not including 1.
 
 | Function | Gives back | Rules |
 |---|---|---|
-| `newGame(random)` | A dealt game | FR-1 to FR-4 |
+| `newGame(random, id)` | A dealt game with that `id` | FR-1 to FR-4 |
 | `canAvoid(game)` | True or false | FR-5, FR-6 |
+| `preview(game, monster)` | `{ uses: "weapon" or "bare", cost }` | FR-30 |
 | `avoid(game, random)` | The game with a new room | FR-5 |
 | `weaponUsable(game, monster)` | True or false | FR-12 |
 | `play(game, card)` | `{ game, outcome, score }`; `outcome` is `null`, `"won"` or `"lost"` | FR-7 to FR-17 |
-| `setBareHands(game, on)` | The game with the switch set | FR-13 |
+| `setBareHands(game, on)` | The game with the switch set; an error if turned on with no weapon | FR-13 |
 
 `play` uses the weapon when it is usable and `bareHands` is off. Fighting any monster turns
 `bareHands` off. A call that the rules forbid (avoiding when not allowed, playing a card not in
-the room) is an error, not a silent no-op.
+the room) is an error, not a silent no-op. `room` has four places; a played card leaves `null`,
+and new cards fill the empty places. A losing score with no monsters left is 0, never -0.

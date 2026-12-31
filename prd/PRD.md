@@ -64,6 +64,9 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
 - **FR-8** When a room is finished and the card left over plus the deck cannot make a full room
   of four, the game ends. Those cards are not played.
 
+- **FR-26** A card is played by tapping it twice: the first tap selects it, a second tap on
+  the same card plays it, and tapping another card selects that one instead.
+
 ### Cards
 
 - **FR-9** Fighting a monster bare-handed costs health equal to its value. The monster is discarded.
@@ -73,8 +76,8 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
   value, never less than zero. The monster goes on the weapon.
 - **FR-12** After a weapon has slain a monster, it can only be used on monsters of strictly lower
   value than the last one it slew.
-- **FR-13** For each monster, the player may choose to fight bare-handed even if the weapon can
-  be used.
+- **FR-13** For each monster, a usable weapon is used unless the player has switched to bare
+  hands. The switch goes back to the weapon after the next monster fought.
 - **FR-14** The first potion played in a room adds its value to health, up to 20. Any further
   potion played in the same room is discarded with no effect.
 
@@ -105,6 +108,8 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
 
 - **Potion bonus.** The video adds a final potion's value to a 20-health win; this app doesn't.
 - **Undo.** Every move is final.
+- **Resetting the record.**
+- **Seeing the cards never reached after a game ends.** Only the result and score.
 - **In-app rules screen.** The video is the reference.
 - **List of past runs.** Only the totals in FR-22.
 - **Rule toggles and variants.**
@@ -331,3 +336,4 @@ There is no client data. The table shows which saved information each group need
 | 2026-12-29 | Added scenarios S1 to S30 | Phase 3 |
 | 2026-12-30 | Approved scenarios. Best score includes lost games; any dealt game counts if abandoned; an unreadable save is discarded | Accepted the assumed answers |
 | 2026-12-30 | Changed FR-8, FR-17, S20 and S21: cards that cannot make a full room are not played and the game is won | My decision, as in the video |
+| 2026-12-30 | Changed FR-13 (bare-hands switch), added FR-26 (tap twice to play), no record reset or end-of-game card list | Answers during clarify |

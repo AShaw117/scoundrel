@@ -1,0 +1,48 @@
+// Keeps a copy of the app on the device so it opens with no connection.
+// Raise VERSION here and in js/version.js whenever any app file changes.
+const VERSION = '1';
+const PREFIX = 'scoundrel-';
+const CACHE = PREFIX + VERSION;
+const FILES = [
+  './',
+  'index.html',
+  'styles.css',
+  'manifest.webmanifest',
+  'icons/icon-180.png',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'js/app.js',
+  'js/art.js',
+  'js/main.js',
+  'js/rules.js',
+  'js/ui.js',
+  'js/version.js',
+];
+
+self.addEventListener('install', (event) => {
+  self.skipWaiting();
+  // All files or none, and never from the browser's ordinary cache.
+  const requests = FILES.map((file) => new Request(file, { cache: 'reload' }));
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)));
+});
+
+self.addEventListener('activate', (event) => {
+  // Other sites on the same github.io address share this storage: delete only our own.
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names
+      .filter((name) => name.startsWith(PREFIX) && name !== CACHE)
+      .map((name) => caches.delete(name)));
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', (event) => {
+  const { request } = event;
+  if (request.method !== 'GET') return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const stored = await cache.match(request.mode === 'navigate' ? 'index.html' : request);
+    return stored ?? fetch(request);
+  })());
+});

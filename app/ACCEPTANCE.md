@@ -110,3 +110,23 @@ replace the hand check.
   shuffle and had loose screen checks; the top bar overflowed at 320 wide; a crowded slain pile
   printed over itself; a changelog time was stale.
 - **After the fixes:** 44 of 44 checks passed. Opus has not reviewed the fixes.
+
+---
+
+## Build 2
+
+### AI pre-check (not the hand check)
+
+Claude Code (Claude Sonnet 5.6, which also built it), 2026-12-31. App served with
+`python -m http.server` and run in the Claude desktop app's built-in browser (not Chrome itself).
+
+- **Release check:** `tests/check_release.py` passed: version 1, 12 files stored for offline use.
+- **Test page (Build 1 regression):** 44 of 44 checks passed.
+- **AC-33, computer part:** at 375 by 730, the 5-monster position showed everything with no
+  scrolling.
+- **AC-29, computer part:** with the server stopped, the app reopened and a whole game played to
+  its score.
+- **Updates:** a raised version replaced the old copy and showed on the start screen. During a game
+  the new copy was stored without reloading, and the room stayed as it was.
+- **Not checked:** Chrome itself, publishing, and anything on the iPhone.
+- **Second model opinion:** not yet done.

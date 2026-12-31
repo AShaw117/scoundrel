@@ -64,4 +64,7 @@ export function start(root, {
   }
 
   draw();
+
+  // Nothing is saved yet, so a reload is only harmless before a game has been dealt.
+  return { canReload: () => !view.game };
 }

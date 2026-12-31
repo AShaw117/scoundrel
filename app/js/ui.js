@@ -1,6 +1,7 @@
 // Draws the screen from the current view. Holds no state of its own.
 import { canAvoid, kind, potionHeals, value } from './rules.js';
 import { artFor } from './art.js';
+import { VERSION } from './version.js';
 
 const RANKS = { 11: 'J', 12: 'Q', 13: 'K', 14: 'A' };
 // The trailing U+FE0E keeps iPhones from drawing suits as emoji.
@@ -96,7 +97,8 @@ function overlay(view) {
       <p>This is a personal version.</p>
       <p class="credit">Monster and weapon art from game-icons.net by Lorc, Delapouite, Carl Olsen,
         Caro Asercion, Skoll and Cathelineau, recoloured. Licence CC BY 3.0:
-        creativecommons.org/licenses/by/3.0</p>${button('close', 'Close')}`);
+        creativecommons.org/licenses/by/3.0</p>
+      <p class="credit">Version ${VERSION}</p>${button('close', 'Close')}`);
   }
   return '';
 }

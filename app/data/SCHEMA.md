@@ -25,6 +25,7 @@ Present only while a game is in progress.
 | Field | Meaning | Scenarios |
 |---|---|---|
 | `version` | Format number, starts at 1 | S22 |
+| `id` | Identifies this game, so it is counted once | S28 |
 | `deck` | Cards not yet dealt, top first | S1, S3, S4, S17, S22 |
 | `room` | Cards face up and not yet played, in screen order | S4, S16, S21 |
 | `played` | How many cards of this room have been played | S5, S21, S22 |
@@ -47,15 +48,18 @@ Not saved because it follows from the above: whether avoiding is allowed (`playe
 | `losses` | Games lost or abandoned | S23, S26 |
 | `currentStreak` | Wins in a row up to now | S23, S26 |
 | `longestStreak` | Longest run of wins | S26 |
+| `lastCounted` | `id` of the last game counted | S28 |
 | `bestScore` | Highest score of any finished game, or `null` | S25, S27 |
 
-Games played is `wins` plus `losses`.
+Games played is `wins` plus `losses`. `lastCounted` holds the `id` of the last game added to
+the record, or `null`.
 
 ## Rules
 
 - The game is saved when it is dealt, and after every card played and every room avoided.
-- When a game ends, the record is updated and the saved game removed in one step, so a game is
-  never counted twice (S28).
+- When a game ends, the record is written first, with `lastCounted`, then the saved game is
+  removed. A saved game whose `id` equals `lastCounted` is removed without counting, so a game
+  is never counted twice (S28).
 - A saved game that cannot be read is discarded with a message and is not counted. An unreadable
   record is never overwritten without asking.
 - A missing best score stays `null`; it is never shown as 0.

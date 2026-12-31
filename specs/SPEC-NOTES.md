@@ -23,6 +23,7 @@ installed: solo project, Claude Code only. Added the `speckit-build-adjust` and
 | constitution | Claude Code, Claude Sonnet 5.6 | 2026-12-30 |
 | specify | Claude Code, Claude Sonnet 5.6 (same chat as the earlier steps) | 2026-12-30 |
 | clarify | Claude Code, Claude Sonnet 5.6 | 2026-12-30 |
+| plan | Claude Code, Claude Sonnet 5.6 | 2026-12-30 |
 
 ## Added beyond the PRD, and why
 
@@ -40,6 +41,12 @@ installed: solo project, Claude Code only. Added the `speckit-build-adjust` and
 | 3 | How long does the switch stay on? | One fight |
 | 4 | Show unreached cards after a game? | No |
 | 5 | Allow resetting the record? | No |
+
+## Changed by plan
+
+- `SCHEMA.md` gained `id` and `lastCounted`, because two saved entries cannot be changed in one
+  step.
+- Publishing needs a GitHub Actions workflow and the Pages source set to "GitHub Actions".
 
 ## Still open
 

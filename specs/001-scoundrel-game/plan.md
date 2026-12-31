@@ -74,6 +74,7 @@ app/                        # published as it is
 ├── sw.js                   # offline copy and updates
 ├── icons/                  # original icon PNGs
 ├── ACCEPTANCE.md           # results (not part of the app)
+├── ART-CREDITS.md          # which artist drew each picture (not part of the app)
 ├── CHANGELOG.md            # one row per pull request (not part of the app)
 ├── js/
 │   ├── rules.js            # game rules, no screen or storage
@@ -81,7 +82,7 @@ app/                        # published as it is
 │   ├── app.js              # start(root, {game, random, storage, newId}); does nothing when imported
 │   ├── version.js          # version shown on screen; must match sw.js
 │   ├── ui.js               # draws the screen and handles taps
-│   ├── art.js              # original card art as inline drawings
+│   ├── art.js              # card pictures as inline drawings
 │   └── main.js             # loaded only by index.html: starts the app, registers sw.js
 └── data/SCHEMA.md
 tests/                      # not published
@@ -109,11 +110,11 @@ Built one at a time, in the spec's priority order. Each starts only when the one
 
 | Build | Stories | Acceptance criteria | What you can open and test | Count |
 |---|---|---|---|---|
-| 1 | US1 Play a full game | AC-01 to AC-21, AC-31, AC-32, AC-34 to AC-36, AC-40 to AC-44 | The whole game on the computer, and the test page | 31 |
+| 1 | US1 Play a full game | AC-01 to AC-21, AC-31, AC-32, AC-34 to AC-36, AC-40, AC-41, AC-43, AC-44, AC-47, AC-48 | The whole game on the computer, and the test page | 32 |
 | 2 | US2 Offline from the Home Screen | AC-29, AC-33 | The published app on the iPhone, with no connection | 2 |
 | 3 | US3 Resume and US4 Record | AC-22 to AC-28, AC-30, AC-37 to AC-39, AC-45, AC-46 | Saving, the record, and an update that keeps both | 13 |
 
-31 + 2 + 13 = 46.
+32 + 2 + 13 = 47. AC-42 was removed on 2026-12-31.
 
 - Setup and the rules belong to Build 1; polish belongs to Build 3.
 - AC-32's "adds no loss" is checked again in Build 3, when the record exists.

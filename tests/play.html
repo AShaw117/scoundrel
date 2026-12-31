@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Scoundrel: test position</title>
+<link rel="stylesheet" href="../app/styles.css">
+</head>
+<body>
+<main id="app"></main>
+<script type="module">
+  import { start } from '../app/js/app.js';
+  import { position, positionKeys } from './positions.js';
+
+  const root = document.getElementById('app');
+  const ac = new URLSearchParams(location.search).get('ac');
+  if (ac === '43') {
+    start(root);
+  } else if (position(ac)) {
+    start(root, { game: position(ac) });
+  } else {
+    root.textContent = `Add ?ac=NN to the address. Positions: ${[...positionKeys, '43'].join(', ')}`;
+  }
+</script>
+</body>
+</html>

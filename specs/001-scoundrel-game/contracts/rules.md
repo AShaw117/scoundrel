@@ -7,7 +7,8 @@ unchanged. `random` returns a number from 0 up to but not including 1.
 |---|---|---|
 | `newGame(random, id)` | A dealt game with that `id` | FR-1 to FR-4 |
 | `canAvoid(game)` | True or false | FR-5, FR-6 |
-| `preview(game, monster)` | `{ uses: "weapon" or "bare", cost }` | FR-30 |
+| `preview(game, monster)` | `{ uses: "weapon" or "bare", cost }` | FR-11 to FR-13 |
+| `potionHeals(game)` | true when a potion played now would add health | FR-31 |
 | `avoid(game, random)` | The game with a new room | FR-5 |
 | `weaponUsable(game, monster)` | True or false | FR-12 |
 | `play(game, card)` | `{ game, outcome, score }`; `outcome` is `null`, `"won"` or `"lost"` | FR-7 to FR-17 |

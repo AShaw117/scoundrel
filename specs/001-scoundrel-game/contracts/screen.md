@@ -11,23 +11,28 @@ until New game is tapped (AC-43).
 |---|---|---|
 | Top bar | Health, cards left in the deck, About (Record from Build 3), New game button | AC-31 |
 | Room | Up to 4 cards in a 2 by 2 grid on a phone, one row on a computer | AC-31, AC-33, AC-34 |
-| Weapon | The equipped weapon or "no weapon", with slain monsters overlapped beside it | AC-31, AC-33 |
+| Weapon | The equipped weapon or "no weapon", labelled "Weapon", with slain monsters overlapped beside it under "Slain monsters" | AC-31, AC-33 |
 | Actions | "Avoid room" (disabled when not allowed) and the "Bare hands" switch (greyed out with no weapon) | AC-03, AC-41 |
 
 ## Behavior
 
-- Card: first tap selects and highlights it; a second tap on it plays it; tapping another card
-  selects that one; avoiding or starting a new game clears the selection (AC-40).
+- Card: one tap plays it (AC-40).
 - A mouse click counts as a tap.
-- A selected monster shows "Weapon" or "Bare hands" and the health it will cost (AC-42).
+- A monster's cost is not shown before it is played.
+- A potion that would not heal shows "No effect" on the card (AC-47).
 - Cards keep their places; a played card leaves an empty space.
-- Card taps are ignored for 0.4 seconds after a play.
+- Card taps are ignored for 0.4 seconds after a play or a deal, and so is New game on the
+  game-over screen, so a quick second tap does nothing.
 - Quick double taps must not zoom the page.
-- Each card shows value, suit and the word Monster, Weapon or Potion (AC-35).
+- Each room card shows value, suit and the word Monster, Weapon or Potion; the weapon and slain
+  monsters show value and suit under their labels (AC-35).
+- Every monster and weapon card has its own picture (AC-48). About credits the artists.
 
 ## Overlays
 
 About (Builds 1 and 2) shows the credit, and the app version from Build 2.
+
+While an overlay is open, only its own buttons work, by pointer or keyboard.
 
 | Overlay | Content | Criteria |
 |---|---|---|

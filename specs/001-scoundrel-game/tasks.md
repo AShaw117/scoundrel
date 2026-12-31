@@ -14,41 +14,51 @@ neighbors (different files). Build one `# Build N` section at a time and stop at
 
 ## Phase 1: Setup
 
-- [ ] T001 Create `app/index.html` (a single root element, relative addresses, viewport for a phone, loads `js/main.js` as a module) and an empty `app/styles.css`
-- [ ] T002 [P] Create `tests/index.html`: a test runner with no third-party code that imports modules, runs named checks and lists each as pass or fail with a total
-- [ ] T003 [P] Create `.claude/launch.json` with a server `scoundrel` running `python -m http.server 8000` from the repository root
-- [ ] T004 [P] Check that `app/ACCEPTANCE.md` has one row for each of AC-01 to AC-46 with the build number from the Builds section of `plan.md`
+- [X] T001 Create `app/index.html` (a single root element, relative addresses, viewport for a phone, loads `js/main.js` as a module) and an empty `app/styles.css`
+- [X] T002 [P] Create `tests/index.html`: a test runner with no third-party code that imports modules, runs named checks and lists each as pass or fail with a total
+- [X] T003 [P] Create `.claude/launch.json` with a server `scoundrel` running `python -m http.server 8000` from the repository root
+- [X] T004 [P] Check that `app/ACCEPTANCE.md` has one row for each of AC-01 to AC-46 with the build number from the Builds section of `plan.md`
 
 ## Phase 2: Foundational
 
-- [ ] T005 In `app/js/rules.js`, define cards as text (`S`/`C` 2 to 14 monsters, `D` 2 to 10 weapons, `H` 2 to 10 potions, 44 in all), and `newGame(random, id)` with a Fisher-Yates shuffle: health 20, no weapon, `room` four places all filled, `deck` 40, `moves` 0, `avoidedLast`, `potionUsed` and `bareHands` false, per `contracts/rules.md`
-- [ ] T006 Create `tests/positions.js`: a position for each of AC-03 to AC-22, AC-33, AC-36, AC-40 to AC-42 and AC-44; `22b` is an untouched room straight after an avoided one, AC-31 and AC-34 reuse AC-22, AC-32 reuses AC-20. No card appears twice, unstated cards are filled in so each passes the readability checks in `SCHEMA.md`, and each load gets a new `id`
-- [ ] T007 In `app/js/app.js`, export `start(root, { game, random, storage, newId })`, which holds the game and redraws through `ui.js`, shows the start screen when there is no game, and does nothing when merely imported; in `app/js/main.js`, call it for the real app, passing `crypto.randomUUID()` as `newId`
+- [X] T005 In `app/js/rules.js`, define cards as text (`S`/`C` 2 to 14 monsters, `D` 2 to 10 weapons, `H` 2 to 10 potions, 44 in all), and `newGame(random, id)` with a Fisher-Yates shuffle: health 20, no weapon, `room` four places all filled, `deck` 40, `moves` 0, `avoidedLast`, `potionUsed` and `bareHands` false, per `contracts/rules.md`
+- [X] T006 Create `tests/positions.js`: a position for each of AC-03 to AC-22, AC-33, AC-36, AC-40 to AC-42 and AC-44; `22b` is an untouched room straight after an avoided one, AC-31 and AC-34 reuse AC-22, AC-32 reuses AC-20. No card appears twice, unstated cards are filled in so each passes the readability checks in `SCHEMA.md`, and each load gets a new `id`
+- [X] T007 In `app/js/app.js`, export `start(root, { game, random, storage, newId })`, which holds the game and redraws through `ui.js`, shows the start screen when there is no game, and does nothing when merely imported; in `app/js/main.js`, call it for the real app, passing `crypto.randomUUID()` as `newId`
 
 ## Phase 3: User Story 1, play a full game (P1)
 
 **Goal**: a whole game from deal to score. **Independent test**: the test page, then whole games by hand.
 
-- [ ] T008 [US1] In `tests/index.html`, add checks for AC-01 to AC-21, AC-36, AC-44 and the rule parts of AC-41 and AC-42, using `tests/positions.js`; confirm they fail before the rules exist
-- [ ] T009 [US1] In `app/js/rules.js`, add `canAvoid` (no empty place, `avoidedLast` false, deck not empty) and `avoid` (the four cards go to the bottom in random order, four new ones are dealt)
-- [ ] T010 [US1] In `app/js/rules.js`, add `weaponUsable` (no monster slain yet, or strictly lower than the last one), `preview`, `setBareHands` (only with a weapon), and `play` for monsters (usable weapon unless `bareHands`; cost never below 0; monster goes on the weapon; any monster fight turns `bareHands` off)
-- [ ] T011 [US1] In `app/js/rules.js`, extend `play` for weapons (always equips; old weapon and its monsters gone; switch unchanged) and potions (first in a room heals up to 20, later ones do nothing)
-- [ ] T012 [US1] In `app/js/rules.js`, add the end of a turn in `data-model.md` order: health 0 or less is lost, score minus the monsters not yet played, not counting the killer, and 0 rather than -0; once three places are empty, won if the card left plus the deck is fewer than four (score is health), otherwise fill the empty places and reset `potionUsed` and `avoidedLast`; calls the rules forbid raise an error
-- [ ] T013 [P] [US1] In `app/js/art.js`, draw original inline SVG art for monsters, weapons and potions
-- [ ] T014 [US1] In `app/js/ui.js`, draw the start screen and main screen per `contracts/screen.md`: health, deck count, room cards in fixed places (value, suit, the word Monster, Weapon or Potion), weapon with slain monsters overlapped, Avoid room button (disabled when not allowed), Bare hands switch (greyed out with no weapon), New game button
-- [ ] T015 [US1] In `app/js/ui.js`, add tap twice to play: first tap selects, highlights and, for a monster, shows weapon or bare hands and the cost; second tap on the same card plays; another card moves the selection; avoiding or a new game clears it; card taps are ignored for 0.4 seconds after a play
-- [ ] T016 [US1] In `app/js/ui.js`, add the game-over overlay (won or lost, score, New game with no confirmation) and a "Give up this game?" confirmation for New game during a game
-- [ ] T017 [US1] In `app/styles.css`, make the dark dungeon look: 2 by 2 room on a phone and one row on a computer, everything visible without scrolling at page areas of 375 by 730 and 1280 by 630, up to 13 slain monsters overlapped, `touch-action: manipulation`, safe-area margins
-- [ ] T018 [US1] In `app/js/ui.js`, add an About control crediting Zach Gage and Kurt Bieg (it moves onto the Record screen in Build 3)
-- [ ] T019 Create `tests/play.html`: `?ac=NN` calls `start` with that position from `tests/positions.js` and no real storage; it must not import `main.js`
+- [X] T008 [US1] In `tests/index.html`, add checks for AC-01 to AC-21, AC-36, AC-44 and the rule parts of AC-41 and AC-42, using `tests/positions.js`; confirm they fail before the rules exist
+- [X] T009 [US1] In `app/js/rules.js`, add `canAvoid` (no empty place, `avoidedLast` false, deck not empty) and `avoid` (the four cards go to the bottom in random order, four new ones are dealt)
+- [X] T010 [US1] In `app/js/rules.js`, add `weaponUsable` (no monster slain yet, or strictly lower than the last one), `preview`, `setBareHands` (only with a weapon), and `play` for monsters (usable weapon unless `bareHands`; cost never below 0; monster goes on the weapon; any monster fight turns `bareHands` off)
+- [X] T011 [US1] In `app/js/rules.js`, extend `play` for weapons (always equips; old weapon and its monsters gone; switch unchanged) and potions (first in a room heals up to 20, later ones do nothing)
+- [X] T012 [US1] In `app/js/rules.js`, add the end of a turn in `data-model.md` order: health 0 or less is lost, score minus the monsters not yet played, not counting the killer, and 0 rather than -0; once three places are empty, won if the card left plus the deck is fewer than four (score is health), otherwise fill the empty places and reset `potionUsed` and `avoidedLast`; calls the rules forbid raise an error
+- [X] T013 [P] [US1] In `app/js/art.js`, draw original inline SVG art for monsters, weapons and potions
+- [X] T014 [US1] In `app/js/ui.js`, draw the start screen and main screen per `contracts/screen.md`: health, deck count, room cards in fixed places (value, suit, the word Monster, Weapon or Potion), weapon with slain monsters overlapped, Avoid room button (disabled when not allowed), Bare hands switch (greyed out with no weapon), New game button
+- [X] T015 [US1] In `app/js/ui.js`, add tap twice to play: first tap selects, highlights and, for a monster, shows weapon or bare hands and the cost; second tap on the same card plays; another card moves the selection; avoiding or a new game clears it; card taps are ignored for 0.4 seconds after a play
+- [X] T016 [US1] In `app/js/ui.js`, add the game-over overlay (won or lost, score, New game with no confirmation) and a "Give up this game?" confirmation for New game during a game
+- [X] T017 [US1] In `app/styles.css`, make the dark dungeon look: 2 by 2 room on a phone and one row on a computer, everything visible without scrolling at page areas of 375 by 730 and 1280 by 630, up to 13 slain monsters overlapped, `touch-action: manipulation`, safe-area margins
+- [X] T018 [US1] In `app/js/ui.js`, add an About control crediting Zach Gage and Kurt Bieg (it moves onto the Record screen in Build 3)
+- [X] T019 Create `tests/play.html`: `?ac=NN` calls `start` with that position from `tests/positions.js` and no real storage; it must not import `main.js`
 
 ## Phase 4: Close Build 1
 
-- [ ] T020 Run the test page and each position in `tests/play.html`, and play whole games checking that health, weapon and score are clear without the video (SC-002); record an AI pre-check in `app/ACCEPTANCE.md`
+- [X] T020 Run the test page and each position in `tests/play.html`, and play whole games checking that health, weapon and score are clear without the video (SC-002); record an AI pre-check in `app/ACCEPTANCE.md`
+## Phase 4b: Changes from the first hand check
+
+- [X] T045 [US1] Download 26 monster and 9 weapon icons from game-icons.net and record each name and artist in `app/ART-CREDITS.md` (AC-48)
+- [X] T046 [US1] In `app/js/art.js`, give each monster and weapon card its own picture, stronger-looking as value rises (FR-032, AC-48); credit the artists and licence in About in `app/js/ui.js` (AC-35)
+- [X] T047 [US1] In `app/js/app.js` and `ui.js`, play a card on one tap, with no selecting or cost preview (AC-40); supersedes T015
+- [X] T048 [US1] In `app/js/rules.js` add `potionHeals`; in `ui.js` show "No effect" on a potion that would not heal (FR-031, AC-47)
+- [X] T049 [US1] Update `tests/positions.js` (AC-47) and `tests/rules.test.js` for T046 to T048, then run them
+
+## Close
+
 - [ ] T021 Open the pull request with a changelog row in `app/CHANGELOG.md`; merge only after the hand checks and the second model's opinion are recorded
 
-**Checkpoint 1**: AC-01 to AC-21, AC-31, AC-32 (partial until Build 3), AC-34, AC-35, AC-36, AC-40 to
-AC-44 (31). Hand check in a later session, in Chrome and Edge, plus a second AI model's opinion.
+**Checkpoint 1**: AC-01 to AC-21, AC-31, AC-32 (partial until Build 3), AC-34, AC-35, AC-36, AC-40,
+AC-41, AC-43, AC-44, AC-47, AC-48 (32). Hand check in a later session, in Chrome and Edge, plus a second AI model's opinion.
 
 ---
 
@@ -104,7 +114,7 @@ AC-44 (31). Hand check in a later session, in Chrome and Edge, plus a second AI 
 - [ ] T043 With a game and record on the iPhone and the app closed, open a small release pull request that only raises the version (with its changelog row), merge it, and check AC-39
 - [ ] T044 Record the iPhone results (including AC-30 in airplane mode and SC-004) and the full acceptance pass in `app/ACCEPTANCE.md` in a follow-up pull request with its changelog row
 
-**Checkpoint 3**: AC-22 to AC-28, AC-30, AC-37 to AC-39, AC-45, AC-46 (13), then a full pass of all 46.
+**Checkpoint 3**: AC-22 to AC-28, AC-30, AC-37 to AC-39, AC-45, AC-46 (13), then a full pass of all 47.
 
 ---
 

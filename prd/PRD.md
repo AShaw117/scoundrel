@@ -24,7 +24,7 @@ tracked for me.
 - Offline after the first load.
 - Published free on GitHub Pages. The site and the repository are public.
 - No accounts and no server storing my data. Saved games and stats stay on the device.
-- All art is original to this app.
+- Art is made for this app or used under a licence that allows it, with its artists credited.
 - Solo project: I build it and I test it.
 
 ## Target Users / Personas
@@ -64,9 +64,9 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
 - **FR-8** When a room is finished and the card left over plus the deck cannot make a full room
   of four, the game ends. Those cards are not played.
 
-- **FR-26** A card is played by tapping it twice: the first tap selects it, a second tap on
-  the same card plays it, and tapping another card selects that one instead. Cards keep their
-  places in the room: a played card leaves an empty space until new cards are dealt.
+- **FR-26** A card is played by tapping it once. Taps are ignored for a moment after a
+  play or a deal. Cards keep their places in the room: a played card leaves an empty space until
+  new cards are dealt.
 
 ### Cards
 
@@ -101,8 +101,9 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
   win streak, and shows them on request.
 - **FR-23** Starting a new game while one is in progress asks for confirmation. The abandoned
   game counts as a loss and does not affect the best score.
-- **FR-24** The app has an original dark dungeon look and is readable on an iPhone screen and a
-  computer screen.
+- **FR-24** The app has a dark dungeon look and is readable on an iPhone screen and a
+  computer screen. Art is made for the app or used under a licence that allows it, with its
+  artists credited.
 - **FR-25** After the first load, everything works with no internet connection, including from
   the iPhone Home Screen.
 - **FR-27** Damaged or unsaved data is never guessed or silently lost. A saved game that cannot be
@@ -114,8 +115,11 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
   format has changed.
 - **FR-29** With no unfinished game, the app shows a start screen with a New game button. Nothing
   is dealt until the player asks.
-- **FR-30** Selecting a monster shows what playing it will do: weapon or bare hands, and the
-  health it will cost.
+- **FR-31** A potion card that would not heal, because one has been played in this room or
+  health is already 20, says "No effect" before it is played.
+- **FR-32** Each of the 26 monster cards and 9 weapon cards has its own picture, looking more
+  powerful the higher its value.
+- FR-30 was removed on 2026-12-31 and its number is not reused.
 
 ## Out of Scope
 
@@ -321,6 +325,21 @@ Feature: Offline
     Given I finish a game in airplane mode
     When I close and reopen the app
     Then the record includes that game
+
+Feature: Changes after the first hand check
+
+  Scenario: S47 A potion that will not heal says so
+    Given health is 5 and an untouched room of 4♥ 9♥ 3♠ 5♦
+    Then neither potion says "No effect"
+    When I play 4♥
+    Then 9♥ says "No effect"
+    Given health is 20 and no potion has been played in the room
+    Then every potion in the room says "No effect"
+
+  Scenario: S48 A picture for every monster and weapon
+    Given all 26 monster cards and all 9 weapon cards
+    Then each has a picture of its own, and a higher card of a suit looks more powerful than
+      a lower one
 ```
 
 ### Can the saved data answer each scenario?
@@ -358,3 +377,4 @@ There is no client data. The table shows which saved information each group need
 | 2026-12-30 | Changed FR-8, FR-17, S20 and S21: cards that cannot make a full room are not played and the game is won | My decision, as in the video |
 | 2026-12-30 | Changed FR-13 (bare-hands switch), added FR-26 (tap twice to play), no record reset or end-of-game card list | Answers during clarify |
 | 2026-12-31 | Added FR-27 to FR-30; FR-13 and FR-26 say how the switch and card places behave | Cross-check by a second model |
+| 2026-12-31 | One tap plays a card (FR-26); removed the cost preview (FR-30); added FR-31 ("No effect" on potions) and FR-32 (a picture for every monster and weapon); art may be licensed with credit (FR-24); S47, S48 | My hand check of Build 1 |

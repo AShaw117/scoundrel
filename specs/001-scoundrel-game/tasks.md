@@ -55,10 +55,10 @@ neighbors (different files). Build one `# Build N` section at a time and stop at
 
 ## Close
 
-- [ ] T021 Open the pull request with a changelog row in `app/CHANGELOG.md`; merge only after the hand checks and the second model's opinion are recorded
+- [X] T021 Open the pull request with a changelog row in `app/CHANGELOG.md`; merge only after the hand checks and the second model's opinion are recorded
 
 **Checkpoint 1**: AC-01 to AC-21, AC-31, AC-32 (partial until Build 3), AC-34, AC-35, AC-36, AC-40,
-AC-41, AC-43, AC-44, AC-47, AC-48 (32). Hand check in a later session, in Chrome and Edge, plus a second AI model's opinion.
+AC-41, AC-43, AC-44, AC-47, AC-48 (32). Hand check in a later session, in Chrome, plus a second AI model's opinion.
 
 ---
 
@@ -78,7 +78,7 @@ AC-41, AC-43, AC-44, AC-47, AC-48 (32). Hand check in a later session, in Chrome
 
 ## Phase 6: Close Build 2
 
-- [ ] T029 Run `tests/check_release.py`, the test page, the AC-33 position at 375 by 730, and in Chrome and Edge the offline and update steps in `quickstart.md`; record the AI pre-check, Build 1 regression and a second model's opinion in `app/ACCEPTANCE.md`
+- [ ] T029 Run `tests/check_release.py`, the test page, the AC-33 position at 375 by 730, and in Chrome the offline and update steps in `quickstart.md`; record the AI pre-check, Build 1 regression and a second model's opinion in `app/ACCEPTANCE.md`
 - [ ] T030 Open the pull request with a changelog row. The iPhone can only be checked once published, and publishing happens from `main`, so merge after the computer checks, check on the phone, and record the results in a follow-up pull request
 
 **Checkpoint 2**: AC-29, AC-33 (2), and every Build 1 criterion still passes.

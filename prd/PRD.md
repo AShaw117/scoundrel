@@ -19,7 +19,7 @@ tracked for me.
 
 ## Constraints
 
-- Runs in Safari on a current iPhone (added to the Home Screen) and in Chrome and Edge on a
+- Runs in Safari on a current iPhone (added to the Home Screen) and in Chrome on a
   Windows computer.
 - Offline after the first load.
 - Published free on GitHub Pages. The site and the repository are public.
@@ -317,7 +317,7 @@ Feature: Offline
       while online
     When I turn on airplane mode and open it
     Then it opens and I can play a full game
-    Given the app was opened once in Chrome, and then in Edge, on the computer
+    Given the app was opened once in Chrome on the computer
     When there is no connection and I open it again
     Then it opens and I can play a full game
 
@@ -378,3 +378,4 @@ There is no client data. The table shows which saved information each group need
 | 2026-12-30 | Changed FR-13 (bare-hands switch), added FR-26 (tap twice to play), no record reset or end-of-game card list | Answers during clarify |
 | 2026-12-31 | Added FR-27 to FR-30; FR-13 and FR-26 say how the switch and card places behave | Cross-check by a second model |
 | 2026-12-31 | One tap plays a card (FR-26); removed the cost preview (FR-30); added FR-31 ("No effect" on potions) and FR-32 (a picture for every monster and weapon); art may be licensed with credit (FR-24); S47, S48 | My hand check of Build 1 |
+| 2026-12-31 | Dropped Edge; the computer browser is Chrome | I don't use Edge |

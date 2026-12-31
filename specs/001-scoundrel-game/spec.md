@@ -247,8 +247,7 @@ A built position: a real game never has this deck size. It tests the boundary of
 **AC-34: Computer screen (FR-24)**
 
 ```gherkin
-    Given a page area of 1280 by 630 (a 1280 by 720 window less the browser bars) in Chrome,
-      and then in Edge
+    Given a page area of 1280 by 630 (a 1280 by 720 window less the browser bars) in Chrome
     When a game is showing
     Then everything in AC-31 is visible without scrolling and I can play with the mouse
 ```
@@ -350,7 +349,7 @@ I open the app from my iPhone Home Screen, or on my computer, with no connection
       while online
     When I turn on airplane mode and open it
     Then it opens and I can play a full game
-    Given the app was opened once in Chrome, and then in Edge, on the computer
+    Given the app was opened once in Chrome on the computer
     When there is no connection and I open it again
     Then it opens and I can play a full game
 ```
@@ -631,7 +630,7 @@ FR-030 (show a monster's cost before playing) was removed on 2026-12-31 and is n
 - One player per device; iPhone and computer keep separate records.
 - The iPhone is held upright; landscape is not designed for or tested.
 - The app is in English.
-- A current iPhone, Chrome and Edge means the versions up to date when a build is tested.
+- A current iPhone and Chrome means the versions up to date when a build is tested.
 - Before offline use the app has been opened once with a connection; on iPhone, from the Home
   Screen.
 - A way to open the record and to start a new game is available during play.

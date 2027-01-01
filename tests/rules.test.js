@@ -16,6 +16,7 @@ function throws(fn, what) {
 let R;       // rules.js
 let start;   // app.js
 let artFor; // art.js
+let S;       // storage.js
 
 const random = () => Math.random();
 const inRoom = (g) => g.room.filter(Boolean);
@@ -346,6 +347,381 @@ check('AC-35 Weapon and slain monsters are labelled', () => {
   }
 });
 
+// ---------- saving ----------
+const GAME = 'test.scoundrel.game';
+const RECORD = 'test.scoundrel.record';
+const newStore = (storage) => S.createStore(storage, { prefix: 'test.' });
+const saved = (storage, key) => JSON.parse(storage.getItem(key));
+/** Storage whose writes fail while `broken` is true. */
+function breakable() {
+  const real = S.memoryStorage();
+  const refuse = () => { throw new Error('full'); };
+  return {
+    broken: false,
+    getItem: real.getItem,
+    setItem(k, v) { if (this.broken) refuse(); real.setItem(k, v); },
+    removeItem(k) { if (this.broken) refuse(); real.removeItem(k); },
+  };
+}
+/** Opens the app on the stage over the given storage, as a fresh visit. */
+function visit(storage) {
+  stage.replaceChildren();
+  const root = document.createElement('div');
+  stage.append(root);
+  const app = start(root, { storage: newStore(storage), random, newId: () => `screen-${Math.random()}` });
+  return { root, app };
+}
+/** Storage already holding a position, and optionally a record. */
+function holding(key, record) {
+  const storage = breakable();
+  storage.setItem(GAME, JSON.stringify(position(key)));
+  if (record) storage.setItem(RECORD, typeof record === 'string' ? record : JSON.stringify(record));
+  return storage;
+}
+const tap = async (action) => { await pause(); button(action).click(); };
+const totals = (storage) => {
+  const r = saved(storage, RECORD);
+  return [r.wins + r.losses, r.wins, r.losses, r.currentStreak, r.longestStreak, r.bestScore];
+};
+
+check('AC-22 Resume exactly', () => {
+  for (const key of [22, '22b']) {
+    const storage = S.memoryStorage();
+    const game = position(key);
+    newStore(storage).saveGame(game);
+    const back = newStore(storage).loadGame();
+    equal([back.status, back.game], ['ok', { ...game, moves: 1 }], 'the game as saved');
+  }
+  visit(holding(22));
+  equal(places(), position(22).room, 'each card in its place');
+  has('Health 11');
+  equal([button('avoid').disabled, button('bare').getAttribute('aria-pressed')], [true, 'true'], 'controls');
+  visit(holding('22b'));
+  equal(button('avoid').disabled, true, 'still cannot avoid');
+});
+check('AC-22 Every change is saved', async () => {
+  const storage = S.memoryStorage();
+  visit(storage);
+  button('new').click();
+  const dealt = saved(storage, GAME);
+  equal(dealt.moves, 1, 'saved when dealt');
+  button('avoid').click();
+  equal([saved(storage, GAME).moves, saved(storage, GAME).avoidedLast], [2, true], 'saved after avoiding');
+  await pause();
+  stage.querySelector('[data-card]').click();
+  equal(saved(storage, GAME).moves, 3, 'saved after a card');
+  const before = stage.querySelector('.room').innerHTML;
+  visit(storage);
+  equal(stage.querySelector('.room').innerHTML, before, 'the room after reopening');
+
+  const switching = holding(41);
+  visit(switching);
+  button('bare').click();
+  equal(saved(switching, GAME).bareHands, true, 'saved after the switch');
+});
+check('Saved game: every reading check (SCHEMA.md)', () => {
+  const good = { ...position(22), moves: 3 };
+  const status = (text) => {
+    const storage = S.memoryStorage();
+    storage.setItem(GAME, text);
+    return newStore(storage).loadGame().status;
+  };
+  equal(status(JSON.stringify(good)), 'ok', 'a good game');
+  equal(newStore(S.memoryStorage()).loadGame().status, 'missing', 'nothing stored');
+  for (const text of ['', 'damaged', 'null', '[]', '7', '{"version":"constructor"}']) {
+    equal(status(text), 'unreadable', text);
+  }
+  for (const field of Object.keys(good)) {
+    const without = { ...good };
+    delete without[field];
+    equal(status(JSON.stringify(without)), 'unreadable', `without ${field}`);
+  }
+  const wrong = {
+    version: 2, id: '', moves: -1, deck: 'S2', room: ['S9', 'H6', 'D2'], avoidedLast: 'no',
+    health: 0, weapon: 'S2', slain: ['D2'], bareHands: 1, potionUsed: null,
+  };
+  for (const [field, value] of Object.entries(wrong)) {
+    equal(status(JSON.stringify({ ...good, [field]: value })), 'unreadable', `wrong ${field}`);
+  }
+  const more = {
+    'one card in the room': { room: [null, null, null, 'S9'] },
+    'health above 20': { health: 21 },
+    'half a move': { moves: 1.5 },
+    'an unknown card': { deck: ['S15'] },
+    'a repeated card': { deck: ['S9'] },
+    'slain without a weapon': { weapon: null, bareHands: false },
+    'bare hands without a weapon': { weapon: null, slain: [] },
+    'slain not falling': { slain: ['C5', 'C6'] },
+    'slain equal': { slain: ['C5', 'S5'] },
+  };
+  for (const [what, change] of Object.entries(more)) {
+    equal(status(JSON.stringify({ ...good, ...change })), 'unreadable', what);
+  }
+});
+check('Saved record: every reading check (SCHEMA.md)', () => {
+  const good = { version: 1, wins: 3, losses: 1, currentStreak: 1, longestStreak: 2, lastCounted: 'a', bestScore: -4 };
+  const status = (text) => {
+    const storage = S.memoryStorage();
+    storage.setItem(RECORD, text);
+    return newStore(storage).loadRecord().status;
+  };
+  equal(status(JSON.stringify(good)), 'ok', 'a good record');
+  equal(status(JSON.stringify({ ...good, lastCounted: null, bestScore: null })), 'ok', 'nulls');
+  for (const field of Object.keys(good)) {
+    const without = { ...good };
+    delete without[field];
+    equal(status(JSON.stringify(without)), 'unreadable', `without ${field}`);
+  }
+  const wrong = [
+    { version: 2 }, { wins: -1 }, { losses: '1' }, { currentStreak: 3 }, { longestStreak: 4 },
+    { lastCounted: 5 }, { bestScore: 1.5 }, { bestScore: '4' },
+  ];
+  for (const change of wrong) {
+    equal(status(JSON.stringify({ ...good, ...change })), 'unreadable', JSON.stringify(change));
+  }
+});
+check('Saving works in the browser’s own storage, under test. keys', () => {
+  const clear = () => [GAME, RECORD].forEach((k) => localStorage.removeItem(k));
+  clear();
+  const store = newStore(localStorage);
+  equal(store.saveGame(position(22)).status, 'ok', 'saved');
+  equal(store.loadGame().status, 'ok', 'read back');
+  clear();
+});
+
+// ---------- record ----------
+check('AC-23 Abandon a game', async () => {
+  const record = { version: 1, wins: 2, losses: 0, currentStreak: 2, longestStreak: 2, lastCounted: null, bestScore: 5 };
+  const storage = holding(3, record);
+  visit(storage);
+  const old = saved(storage, GAME).id;
+  button('new').click();
+  has('It counts as a loss');
+  button('confirm').click();
+  equal(totals(storage), [3, 2, 1, 0, 2, 5], 'record');
+  if (saved(storage, GAME).id === old) throw new Error('a new game should be saved');
+});
+check('AC-24 Cancel abandoning', () => {
+  const storage = holding(3);
+  visit(storage);
+  const before = storage.getItem(GAME);
+  button('new').click();
+  button('cancel').click();
+  equal([storage.getItem(GAME), storage.getItem(RECORD)], [before, null], 'unchanged');
+});
+check('AC-25 No games yet', () => {
+  visit(S.memoryStorage());
+  button('record').click();
+  const values = [...stage.querySelectorAll('.record dd')].map((el) => el.textContent);
+  equal(values, ['none', '0', '0', '0', '0', '0'], 'best score, games, wins, losses, streaks');
+  has('Version ');
+  button('close').click();
+  if (stage.querySelector('.overlay')) throw new Error('Close should close the record');
+});
+check('AC-26 Streaks', () => {
+  const store = newStore(S.memoryStorage());
+  ['won', 'won', 'lost', 'won'].forEach((outcome, i) => store.count({ id: `g${i}`, outcome, score: 1 }));
+  const r = store.loadRecord().record;
+  equal([r.wins + r.losses, r.wins, r.losses, r.currentStreak, r.longestStreak], [4, 3, 1, 1, 2], 'record');
+});
+check('AC-27 Best score includes lost games', () => {
+  const store = newStore(S.memoryStorage());
+  store.count({ id: 'a', outcome: 'lost', score: -23 });
+  equal(store.loadRecord().record.bestScore, -23, 'after a loss');
+  store.count({ id: 'b', outcome: 'won', score: 4 });
+  equal(store.loadRecord().record.bestScore, 4, 'after a win');
+  store.count({ id: 'c', outcome: 'abandoned', score: null });
+  equal(store.loadRecord().record.bestScore, 4, 'after abandoning');
+});
+check('AC-28 A finished game counts once', () => {
+  const storage = holding(32);
+  visit(storage);
+  card('H3').click();
+  has('You won');
+  equal([storage.getItem(GAME), totals(storage)], [null, [1, 1, 0, 1, 1, 17]], 'after winning');
+  visit(storage);
+  if (stage.querySelector('[data-card]')) throw new Error('the game was resumed');
+  equal(totals(storage)[0], 1, 'games after reopening');
+
+  // The app closed between writing the record and removing the game.
+  const left = holding(32);
+  const { id } = saved(left, GAME);
+  newStore(left).count({ id, outcome: 'won', score: 17 });
+  newStore(left).count({ id, outcome: 'won', score: 17 });
+  equal(totals(left)[0], 1, 'the same game counted twice');
+  visit(left);
+  equal([left.getItem(GAME), totals(left)[0]], [null, 1], 'removed without counting again');
+});
+check('AC-32 A new game after game over adds no loss', async () => {
+  const storage = holding(32);
+  visit(storage);
+  card('H3').click();
+  await tap('again');
+  equal(totals(storage), [1, 1, 0, 1, 1, 17], 'record');
+});
+check('AC-37 Damaged saved game', async () => {
+  const record = { version: 1, wins: 1, losses: 0, currentStreak: 1, longestStreak: 1, lastCounted: null, bestScore: 9 };
+  const storage = breakable();
+  storage.setItem(GAME, 'damaged');
+  storage.setItem(RECORD, JSON.stringify(record));
+  visit(storage);
+  has('could not be read');
+  equal([storage.getItem(GAME), saved(storage, RECORD)], [null, record], 'game discarded, record unchanged');
+  await tap('ok');
+  if (stage.querySelector('.overlay') || !button('new')) throw new Error('should be at the start screen');
+});
+check('AC-38 Damaged record: kept unless agreed', async () => {
+  const storage = holding(32, 'damaged');
+  visit(storage);
+  has('Replace it with an empty one?');
+  await tap('keep');
+  card('H3').click();
+  has('You won');
+  equal([storage.getItem(RECORD), storage.getItem(GAME)], ['damaged', null], 'kept, game not counted');
+  visit(storage);
+  has('Replace it with an empty one?');
+  await tap('replace');
+  equal([storage.getItem(`${RECORD}.damaged`), totals(storage)[0]], ['damaged', 0], 'copied, then replaced');
+});
+check('AC-38 Damaged record found when a game ends', async () => {
+  const storage = holding(32);
+  visit(storage);
+  storage.setItem(RECORD, 'damaged');
+  card('H3').click();
+  has('Replace it with an empty one?');
+  equal([storage.getItem(RECORD), storage.getItem(GAME) !== null], ['damaged', true], 'nothing written yet');
+  await tap('replace');
+  has('You won');
+  equal([totals(storage), storage.getItem(GAME)], [[1, 1, 0, 1, 1, 17], null], 'counted after agreeing');
+});
+check('AC-45 Saving fails, then try again', async () => {
+  const storage = holding(32);
+  visit(storage);
+  storage.broken = true;
+  const before = storage.getItem(GAME);
+  card('H3').click();
+  has('Result not saved');
+  has('Score 17');
+  await tap('retry');
+  has('Result not saved');
+  equal([storage.getItem(GAME), storage.getItem(RECORD)], [before, null], 'last saved game kept');
+  storage.broken = false;
+  await tap('retry');
+  has('You won');
+  equal([totals(storage)[0], storage.getItem(GAME)], [1, null], 'counted on the second try');
+});
+check('AC-45 Saving fails, continue without saving', async () => {
+  const storage = holding(32);
+  visit(storage);
+  storage.broken = true;
+  card('H3').click();
+  await tap('skip');
+  has('You won');
+  await tap('again');
+  has('Health 20');
+  has('Not saved');
+  equal(storage.getItem(RECORD), null, 'not counted');
+  storage.broken = false;
+  await pause();
+  stage.querySelector('[data-card]').click();
+  if (text().includes('Not saved')) throw new Error('the warning should clear once a save works');
+  equal(storage.getItem(RECORD), null, 'still not counted');
+});
+check('AC-45 A failed save while abandoning', async () => {
+  const storage = holding(3);
+  visit(storage);
+  const { id } = saved(storage, GAME);
+  storage.broken = true;
+  button('new').click();
+  button('confirm').click();
+  has('Result not saved');
+  equal(saved(storage, GAME).id, id, 'game kept');
+  await tap('skip');
+  has('Deck 40');
+  has('Not saved');
+  equal(storage.getItem(RECORD), null, 'not counted');
+});
+check('AC-45 A full device: the game is kept until its result is recorded', async () => {
+  const storage = holding(32);
+  const { setItem } = storage;
+  // Only the record cannot be written; removing still works.
+  storage.setItem = function (k, v) {
+    if (k === RECORD) throw new Error('full');
+    setItem.call(this, k, v);
+  };
+  visit(storage);
+  const before = storage.getItem(GAME);
+  card('H3').click();
+  has('Result not saved');
+  equal(storage.getItem(GAME), before, 'the saved game stays');
+  await tap('skip');
+  equal(storage.getItem(GAME), null, 'removed on continuing');
+});
+check('A double tap does not answer the next question', () => {
+  const storage = holding(3);
+  visit(storage);
+  storage.broken = true;
+  button('new').click();
+  button('confirm').click();
+  button('skip').click();
+  has('Result not saved');
+});
+check('An update reloads only when nothing would be lost', async () => {
+  const storage = holding(32);
+  const { app } = visit(storage);
+  equal(app.canReload(), true, 'during a saved game');
+  storage.broken = true;
+  card('H3').click();
+  equal(app.canReload(), false, 'result not saved');
+  storage.broken = false;
+  await tap('retry');
+  equal(app.canReload(), false, 'game over on screen');
+  await tap('again');
+  equal(app.canReload(), true, 'after the next deal');
+  storage.broken = true;
+  await pause();
+  stage.querySelector('[data-card]').click();
+  equal(app.canReload(), false, 'after a failed save');
+});
+check('AC-46 The other window redraws when told of a change', () => {
+  const storage = holding(3);
+  visit(storage);
+  const other = newStore(storage);
+  other.loadGame();
+  other.removeGame();
+  window.dispatchEvent(new StorageEvent('storage', { key: GAME }));
+  if (stage.querySelector('[data-card]')) throw new Error('the old game is still showing');
+});
+check('AC-46 Two windows: writes are refused when out of date', () => {
+  const storage = holding(3);
+  const [a, b] = [newStore(storage), newStore(storage)];
+  const game = a.loadGame().game;
+  b.loadGame();
+  equal(a.saveGame(game).status, 'ok', 'first window');
+  equal([b.saveGame(game).status, b.removeGame(), b.count({ id: game.id, outcome: 'lost', score: -1 })],
+    ['stale', 'stale', 'stale'], 'second window');
+  b.loadGame();
+  equal(b.saveGame(b.loadGame().game).status, 'ok', 'after reloading');
+});
+check('AC-46 Two windows: the game is counted once', async () => {
+  const storage = holding(32);
+  const second = document.createElement('div');
+  const { root: first } = visit(storage);
+  stage.append(second);
+  start(second, { storage: newStore(storage), random });
+  first.querySelector('[data-card="H3"]').click();
+  second.querySelector('[data-card="H3"]').click();
+  if (second.querySelector('[data-card]')) throw new Error('the second window should show the current state');
+  equal(totals(storage)[0], 1, 'games');
+});
+check('The record opens during a game', () => {
+  visit(holding(3));
+  button('record').click();
+  has('Best score');
+  card('S3').click();
+  equal(places(), ['S3', 'D5', 'H7', 'C9'], 'cards behind the record');
+});
+
 // ---------- run ----------
 async function run() {
   const list = document.getElementById('results');
@@ -353,6 +729,7 @@ async function run() {
   try { R = await import('../app/js/rules.js'); } catch (e) { load.push(`rules.js: ${e.message}`); }
   try { ({ start } = await import('../app/js/app.js')); } catch (e) { load.push(`app.js: ${e.message}`); }
   try { ({ artFor } = await import('../app/js/art.js')); } catch (e) { load.push(`art.js: ${e.message}`); }
+  try { S = await import('../app/js/storage.js'); } catch (e) { load.push(`storage.js: ${e.message}`); }
   const failed = [];
   for (const { name, fn } of checks) {
     const item = document.createElement('li');

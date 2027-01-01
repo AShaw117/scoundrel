@@ -1,31 +1,50 @@
 // Loaded only by index.html.
 import { start } from './app.js';
+import { createStore } from './storage.js';
 
 function secureRandom() {
   const [n] = crypto.getRandomValues(new Uint32Array(1));
   return n / 2 ** 32;
 }
 
+// Some browser settings refuse even to hand over storage. The app then says it cannot save.
+function deviceStorage() {
+  try {
+    return window.localStorage;
+  } catch (error) {
+    const refuse = () => { throw error; };
+    return { getItem: refuse, setItem: refuse, removeItem: refuse };
+  }
+}
+
 const app = start(document.getElementById('app'), {
+  storage: createStore(deviceStorage()),
   random: secureRandom,
   newId: () => crypto.randomUUID(),
 });
 
 // The offline copy. A new version is fetched in the background and shown by
-// reloading, unless that would lose a game; it then shows at the next open.
+// reloading, as soon as that would lose nothing.
 if ('serviceWorker' in navigator) {
   const worker = navigator.serviceWorker;
   let controlled = Boolean(worker.controller);
+  let waiting = false;
   let reloading = false;
+  const reloadWhenSafe = () => {
+    if (!waiting || reloading || !app.canReload()) return;
+    reloading = true;
+    location.reload();
+  };
+  // A reload held back (a failed save, a result on screen) is tried again after later taps.
+  document.addEventListener('click', reloadWhenSafe);
   worker.addEventListener('controllerchange', () => {
     // The first install takes control too, and needs no reload.
     if (!controlled) {
       controlled = true;
       return;
     }
-    if (reloading || !app.canReload()) return;
-    reloading = true;
-    location.reload();
+    waiting = true;
+    reloadWhenSafe();
   });
   worker.register('sw.js', { updateViaCache: 'none' }).then((registration) => {
     const check = () => registration.update().catch(() => {});  // offline

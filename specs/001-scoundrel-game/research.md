@@ -29,8 +29,9 @@ the named check, not yet tested.
   files are looked up only in the current one, because the whole `github.io` address shares cache
   storage. If the
   stored copy has been emptied, the next page request stores it again. The app checks for a new version on start and whenever it becomes visible.
-- **Reload rule**: reload only when no game is under way until saving exists (Build 2); after
-  that, reload unless the last save failed, and not while the game-over screen is showing.
+- **Reload rule**: before saving existed (Build 2), reload only when no game was under way. From
+  Build 3, reload unless the last save failed or a result is not yet recorded, and not while the
+  game-over screen or a message is showing. A reload held back is tried again after a later tap.
 - **Rationale**: opens with no connection; a new version appears on the first open with a
   connection (AC-39), with a brief reload.
 - **Alternatives**: network first (slow or hanging on a weak connection); waiting until the app is

@@ -161,3 +161,45 @@ Not an independent check (solo project).
 AI pre-check by Claude Code (Claude Sonnet 5.6, which made the change), 2027-01-01, in the desktop
 app's built-in browser: 45 of 45 checks passed, including AC-49; the start screen fit at 320 by 568
 and 375 by 667. Not yet checked by hand. The passes above were recorded on version 2.
+
+---
+
+## Build 3
+
+### AI pre-check (not the hand check)
+
+Claude Code (Claude Sonnet 5.6, which also built it), 2027-01-01, version 5. App served with
+`python -m http.server` and run in the Claude desktop app's built-in browser (not Chrome itself).
+
+- **Release check:** `tests/check_release.py` passed: version 5, 13 files stored for offline use.
+- **Test page:** 70 of 70 checks passed: the earlier 45 and 25 new ones for AC-22 to AC-28, AC-32's
+  "adds no loss", AC-37, AC-38, AC-45, AC-46, the reading checks in `SCHEMA.md` and the reload rule.
+  With the out-of-date-window guard removed on purpose, the AC-46 check failed as it should.
+- **On screen, at 320 by 568:** AC-33's position with the Record button, the failed-save,
+  damaged-record and damaged-game pop-ups, and the record screen.
+- **AC-46:** with two tabs, finishing in one sent the other to the start screen; counted once.
+- **AC-39, computer part:** a temporary version 6 reloaded the app over a saved game; the game was
+  unchanged.
+- **AC-30, computer part:** with the server stopped, the app reopened, a game was finished, and the
+  record still showed it after another reload.
+- **Screen fit (AC-33, AC-34):** no scrolling at 375 by 730 or 1280 by 630.
+- **Console:** no errors on the test positions checked.
+- **Not checked:** Chrome itself, a real device that refuses to save, the "Not saved" line's effect
+  on an iPhone, and anything else on the iPhone (AC-30, AC-39, SC-004).
+- **Hand check:** not done. AC-48 and AC-49 also still wait for one.
+
+The skipped update reload from the Build 2 review is now tried again after a later tap.
+
+### Second model opinion
+
+Claude Opus, 2027-01-01, reading the Build 3 code before it was committed, without running the test
+page or the app. It does not replace the hand check.
+
+- **Verdict:** nothing critical or high; 2 medium and 6 low findings.
+- **Fixed the same day** (by Claude Sonnet 5.6): no test proved the record is written before the game
+  is removed; the reload rule and the other-window listener had no tests; a double tap could answer a
+  new pop-up; a crafted damaged entry could hang the app; the damaged-game message claimed a removal
+  that might have failed; the give-up warning could be wrong after "Keep it"; one weak test.
+- **Left:** a second damaged record replaces the first copy kept aside, which is what `SCHEMA.md` says.
+- **After the fixes:** 70 of 70 checks passed and the release check passed. Opus has not reviewed the
+  fixes.

@@ -107,25 +107,25 @@ AC-41, AC-43, AC-44, AC-47, AC-48 (32). Hand check in a later session, in Chrome
 
 **Goal**: close and reopen with nothing changed. **Independent test**: close part-way and reopen.
 
-- [ ] T031 [US3] In `tests/index.html`, add checks for AC-22 and the reading checks in `SCHEMA.md` (each missing or wrong field, unknown version), using storage keys starting `test.` and removing only those
-- [ ] T032 [US3] Create `app/js/storage.js`: reads and writes `scoundrel.game` with a key prefix, applying every check and the older-format conversion in `app/data/SCHEMA.md`; reports missing, unreadable and failed writes separately; refuses to write when the stored `id` or `moves` differ from what was last seen
-- [ ] T033 [US3] In `app/js/app.js` and `main.js`, resume a saved game on start; save on dealing and after every card, avoid and switch change; discard an unreadable game with a message; reload the state on a `storage` event; replace the Build 2 reload rule with: reload unless the last save failed, and not while the game-over screen is showing
-- [ ] T034 [US3] In `tests/play.html`, use `test.` storage: each position has its own test game and all share one test record. Load a position only on first use or with `&reset=1`; otherwise show what storage holds, including the start screen. `&reset=all` removes every `test.` key. `&fail=1` makes writes fail; `&damaged=game` or `record` stores an unreadable entry first
+- [X] T031 [US3] In `tests/index.html`, add checks for AC-22 and the reading checks in `SCHEMA.md` (each missing or wrong field, unknown version), using storage keys starting `test.` and removing only those
+- [X] T032 [US3] Create `app/js/storage.js`: reads and writes `scoundrel.game` with a key prefix, applying every check and the older-format conversion in `app/data/SCHEMA.md`; reports missing, unreadable and failed writes separately; refuses to write when the stored `id` or `moves` differ from what was last seen
+- [X] T033 [US3] In `app/js/app.js` and `main.js`, resume a saved game on start; save on dealing and after every card, avoid and switch change; discard an unreadable game with a message; reload the state on a `storage` event; replace the Build 2 reload rule with: reload unless the last save failed, and not while the game-over screen is showing
+- [X] T034 [US3] In `tests/play.html`, use `test.` storage: each position has its own test game and all share one test record. Load a position only on first use or with `&reset=1`; otherwise show what storage holds, including the start screen. `&reset=all` removes every `test.` key. `&fail=1` makes writes fail; `&damaged=game` or `record` stores an unreadable entry first
 
 ## Phase 8: User Story 4, keep my record (P4)
 
 **Goal**: best score, games, wins, losses and streaks. **Independent test**: finish and abandon games in a known order.
 
-- [ ] T035 [US4] In `tests/index.html`, add checks for AC-23 to AC-28, AC-37, AC-38, AC-45 (storage that refuses writes, including continue without saving) and AC-46 (two stores on the same keys); for AC-37, AC-38 and AC-45 call `start` and check the message and buttons on screen
-- [ ] T036 [US4] In `app/js/storage.js`, add `scoundrel.record`: every check in `SCHEMA.md`; never overwrite an unreadable one without agreement, and copy it to `scoundrel.record.damaged` first; apply the outcome table in `data-model.md`
-- [ ] T037 [US4] In `app/js/app.js`, on game end or abandonment write the record with `lastCounted`, and remove or replace the saved game only if that succeeds, or the player continues without saving, or an unreadable record is being left in place; on start remove a saved game whose `id` equals `lastCounted` without counting it
-- [ ] T038 [US4] In `app/js/ui.js`, add the Record button and screen (best score or "none", games, wins, losses, both streaks, app version)
-- [ ] T039 [US4] In `app/js/ui.js`, make the New game confirmation say it counts as a loss, and add the damaged-record question, the save-failed message, Try again and Continue without saving this result
+- [X] T035 [US4] In `tests/index.html`, add checks for AC-23 to AC-28, AC-37, AC-38, AC-45 (storage that refuses writes, including continue without saving) and AC-46 (two stores on the same keys); for AC-37, AC-38 and AC-45 call `start` and check the message and buttons on screen
+- [X] T036 [US4] In `app/js/storage.js`, add `scoundrel.record`: every check in `SCHEMA.md`; never overwrite an unreadable one without agreement, and copy it to `scoundrel.record.damaged` first; apply the outcome table in `data-model.md`
+- [X] T037 [US4] In `app/js/app.js`, on game end or abandonment write the record with `lastCounted`, and remove or replace the saved game only if that succeeds, or the player continues without saving, or an unreadable record is being left in place; on start remove a saved game whose `id` equals `lastCounted` without counting it
+- [X] T038 [US4] In `app/js/ui.js`, add the Record button and screen (best score or "none", games, wins, losses, both streaks, app version)
+- [X] T039 [US4] In `app/js/ui.js`, make the New game confirmation say it counts as a loss, and add the damaged-record question, the save-failed message, Try again and Continue without saving this result
 
 ## Phase 9: Polish
 
-- [ ] T040 Raise the version in `app/sw.js` and `app/js/version.js`, add `js/storage.js` to the list, and run `tests/check_release.py`
-- [ ] T041 Recheck AC-32 (a new game after game over adds no loss) and rerun every criterion; record the AI pre-check and a second model's opinion in `app/ACCEPTANCE.md`
+- [X] T040 Raise the version in `app/sw.js` and `app/js/version.js`, add `js/storage.js` to the list, and run `tests/check_release.py`
+- [X] T041 Recheck AC-32 (a new game after game over adds no loss) and rerun every criterion; record the AI pre-check and a second model's opinion in `app/ACCEPTANCE.md`
 - [ ] T042 Open the pull request with a changelog row; merge after the computer checks
 - [ ] T043 With a game and record on the iPhone and the app closed, open a small release pull request that only raises the version (with its changelog row), merge it, and check AC-39
 - [ ] T044 Record the iPhone results (including AC-30 in airplane mode and SC-004) and the full acceptance pass in `app/ACCEPTANCE.md` in a follow-up pull request with its changelog row

@@ -6,6 +6,7 @@ specified but not yet in a pull request. Kept up to date by `/speckit-changelog`
 
 | Date/time (UTC) | PR | Name of PR | FR# | Changes |
 |---|---|---|---|---|
+| 2027-01-01 19:54 (open) | [#9](https://github.com/AShaw117/scoundrel/pull/9) | Build 2: remove About and record the hand check | FR-033 | The About button and pop-up are gone<br>Credits and version are a small line on the start screen (AC-49)<br>Records that offline use and the iPhone screen passed<br>Tasks T053 and T054 |
 | 2027-01-01 19:27 | [#8](https://github.com/AShaw117/scoundrel/pull/8) | Build 2: fix four problems from the second-model review | FR-025 | The app repairs its offline copy if something empties it<br>A change can no longer be released without a new version number<br>Records the second model's review<br>Tasks T050 to T052 |
 | 2026-12-31 23:04 | [#7](https://github.com/AShaw117/scoundrel/pull/7) | Build 2: play offline from the iPhone Home Screen | FR-025 | The app is set up to open with no connection, with its own Home Screen name and icon<br>About shows the version, and a new version never reloads over a game in progress<br>Publishing to GitHub Pages is set up, with a check before release<br>Covers AC-29 and AC-33, not yet checked by hand<br>Tasks T022 to T027 |
 | 2026-12-31 22:57 | [#6](https://github.com/AShaw117/scoundrel/pull/6) | Record the Build 1 results and drop Edge | None | All Build 1 criteria are logged as passed<br>Only Chrome is needed on the computer now<br>AC-34 changed |

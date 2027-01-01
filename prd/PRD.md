@@ -1,4 +1,4 @@
-# PRD: Scoundrel
+# PRD: Card games (the app is still named Scoundrel; new name not yet decided)
 
 This document says **what** is being built and **why**, not how.
 
@@ -9,6 +9,9 @@ cards removed, table space, and hand-tracking of health, weapon limits and score
 it anywhere on my iPhone or computer, with no internet connection, and have the rules and score
 tracked for me.
 
+The same is true of other one-player card games. The app becomes a collection of them, starting
+with Scoundrel and adding Klondike solitaire, FreeCell, Spider, Golf, TriPeaks and Pyramid.
+
 ## Goals
 
 - A full game can be played from deal to score, with every rule applied by the app.
@@ -16,6 +19,8 @@ tracked for me.
 - It opens from the iPhone Home Screen like an app.
 - A game left part-way can be picked up later.
 - My record (best score, wins and losses, streaks) is kept.
+
+- It holds several one-player card games, all working offline.
 
 ## Constraints
 
@@ -42,7 +47,13 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
 - As a player, I want my unfinished game saved, so that closing the app doesn't lose it.
 - As a player, I want to see my best score, record and streaks, so that I can tell if I'm improving.
 
+- As a player, I want to choose from several card games, so that one app covers them all.
+- As a player, I want to undo a move in the new games, so that a slip doesn't end them.
+
 ## Functional Requirements
+
+Where a requirement below says "the app" about health, rooms, records or saving, it means
+Scoundrel unless it says otherwise.
 
 ### Setup
 
@@ -122,15 +133,42 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
 - **FR-32** Every card has a picture for its kind and value, looking more powerful the higher the
   value. Spades and clubs share the monster pictures. Cards show no picture names.
 
+### The collection
+
+- **FR-34**: The app holds several card games and lists them. It lists only games that can be
+  played.
+- **FR-35**: A list of games can be opened from any game. Leaving a game this way keeps it and
+  counts nothing. The app reopens on the screen it was closed on.
+- **FR-36**: All games share one deck and one shuffle. The shuffle is made from a seed, so the
+  same seed gives the same deal. Seeds are not shown.
+- **FR-37**: Games other than Scoundrel use classic card faces (rank and suit) and a card back,
+  readable with ten cards across a phone. Scoundrel keeps its own art.
+- **FR-38**: Games other than Scoundrel can undo moves back to the deal, until the game is
+  finished and counted. Scoundrel has no undo.
+- **FR-39**: Each game keeps its own record: games, wins, losses, current and longest streak.
+  Scoundrel's record is unchanged.
+
+### Games to come
+
+Built one at a time, in this order. Each game's rules, scenarios and choices (for example
+Klondike's draw one or three, or Spider's number of suits) are written here before it is built.
+
+1. **Klondike** (solitaire), **FreeCell**, **Spider**: stacks moved between columns; one
+   drag-and-drop and move-checking system serves all three.
+2. **Golf**, **TriPeaks**: play a card one higher or one lower; different layouts.
+3. **Pyramid**: reuses TriPeaks' covered and uncovered cards.
+
 ## Out of Scope
 
 - **Potion bonus.** The video adds a final potion's value to a 20-health win; this app doesn't.
-- **Undo.** Every move is final.
+- **Undo in Scoundrel.** Every move is final.
+- **Multiplayer.** One-player games only, for now.
+- **Showing or typing in deal numbers.**
 - **Resetting the record.**
 - **Seeing the cards never reached after a game ends.** Only the result and score.
 - **In-app rules screen.** The video is the reference.
 - **List of past runs.** Only the totals in FR-22.
-- **Rule toggles and variants.**
+- **Rule toggles and variants in Scoundrel.** For the other games, decided per game.
 - **Choosing the order of avoided cards.**
 - **Accounts, syncing between devices, leaderboards.** iPhone and computer keep separate records.
 - **App Store release.**
@@ -342,6 +380,66 @@ Feature: Changes after the first hand check
     Then each monster, weapon and potion value has its own picture, spades and clubs of a value
       share one, and a higher card looks more powerful than a lower one of its kind
     And no picture has a name written on it
+
+Feature: A collection of games
+
+  Scenario: S50 A list of games
+    Given a new install
+    When I open the app
+    Then I see a list of games with Scoundrel in it
+    When I choose Scoundrel
+    Then I see its start screen and no cards have been dealt
+
+  Scenario: S51 Leaving a game keeps it
+    Given a Scoundrel game in progress
+    When I go to the list of games and choose Scoundrel again
+    Then the game is exactly as I left it and my record is unchanged
+
+  Scenario: S52 Reopening where I was
+    Given a Scoundrel game on screen
+    When I close the app and open it again
+    Then that game is on screen
+    Given the list of games on screen
+    When I close the app and open it again
+    Then the list is on screen
+
+  Scenario: S53 The update keeps Scoundrel
+    Given a Scoundrel game in progress and a record saved by version 6
+    When the app updates to this build
+    Then the game and the record are unchanged
+
+  Scenario: S54 A deal can be recreated
+    Given the same deck and the same seed
+    When it is shuffled twice
+    Then the two orders are identical, and stay identical in later versions
+    And no seed or deal number is shown to the player
+
+  Scenario: S55 One deck for every game
+    When a game asks for a full deck
+    Then it gets 52 different cards
+    And Scoundrel still gets 26 monsters, 9 weapons and 9 potions
+
+  Scenario: S56 Classic card faces
+    Given a page area 375 wide
+    When all 52 card faces are shown ten to a row, with a face-down card
+    Then every card's rank and suit can be read, hearts and diamonds look different in colour
+      from spades and clubs, and a face-down card shows neither
+
+  Scenario: S57 Undo
+    Given a game with undo, three moves after the deal
+    When I undo three times
+    Then it is exactly as dealt and there is nothing more to undo
+    Given a finished game that has been counted
+    Then it cannot be undone
+
+  Scenario: S58 Each game has its own record
+    Given records for two games
+    When a game of one is won
+    Then only that game's record changes
+
+  Scenario: S59 Scoundrel has no undo
+    Given a Scoundrel game with cards played
+    Then there is no way to take a move back
 ```
 
 ### Can the saved data answer each scenario?
@@ -358,6 +456,11 @@ There is no client data. The table shows which saved information each group need
 | S22 to S24, S28 | Yes | Saved game and record |
 | S25 to S27, S30 | Yes | Record |
 | S29 | Not a data question | Tested on the iPhone |
+| S50 to S52 | Yes | Which screen was last open (new; see `app/data/SCHEMA.md` when built) |
+| S53 | Yes | Saved game and record, unchanged |
+| S54, S55, S57, S59 | Not a data question until a second game saves | Automated tests |
+| S56 | Not a data question | Looked at on a test page |
+| S58 | Yes | One record per game |
 
 ## Source
 
@@ -383,3 +486,4 @@ There is no client data. The table shows which saved information each group need
 | 2027-01-01 | Added FR-33: the About section is removed; credits and version move to a small line on the start screen | Owner asked after using the app; the art licence still needs the credit |
 | 2027-01-01 | New card art from the owner (FR-32); all credits removed (FR-24, FR-33) | Owner asked; no licensed art is left |
 | 2026-12-31 | Dropped Edge; the computer browser is Chrome | I don't use Edge |
+| 2027-01-01 | The app becomes a collection of one-player card games (FR-34 to FR-39, S50 to S59); undo for the new games only; classic faces for them; seeds hidden | Owner's decision |

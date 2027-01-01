@@ -134,9 +134,29 @@ AC-41, AC-43, AC-44, AC-47, AC-48 (32). Hand check in a later session, in Chrome
 
 ---
 
+# Build 4: shared pieces and the list of games
+
+## Phase 10: User Story 5, a collection of games (P5)
+
+**Goal**: several games can share one app. **Independent test**: choose Scoundrel from the list,
+leave and return; see every card face.
+
+- [ ] T057 [US5] In `tests/index.html`, add checks for AC-50 to AC-55 and AC-57 to AC-59, including a fixed expected order for one seed
+- [ ] T058 [US5] Create `app/js/deck.js` (52 cards, seeded shuffle); make `rules.js` deal from it, taking Scoundrel's 44
+- [ ] T059 [US5] Create `app/js/cards.js` (classic faces and card back) and `tests/cards.html` showing all of them ten to a row (AC-56)
+- [ ] T060 [US5] Create `app/js/history.js`: a deal plus moves, with undo back to the deal and none after the game is counted
+- [ ] T061 [US5] Create `app/js/stats.js` from the record arithmetic in `storage.js`, one record per game, Scoundrel's unchanged
+- [ ] T062 [US5] Create `app/js/menu.js`: the list of games, a way back to it from Scoundrel, and reopening on the last screen; update `app/data/SCHEMA.md`, `contracts/screen.md` and `quickstart.md`
+- [ ] T063 [US5] Raise the version, add the new files to `app/sw.js`, run `tests/check_release.py`, and record an AI pre-check and second model's opinion with a rerun of earlier criteria
+- [ ] T064 [US5] Open the pull request with a changelog row; merge after the owner's hand check, then check AC-53 on the iPhone
+
+**Checkpoint 4**: AC-50 to AC-59 (10) pass and every earlier criterion still does.
+
+---
+
 ## Dependencies and order
 
-- Build 1, then Build 2, then Build 3. Within Build 1: Setup, Foundational, then the story.
+- Build 1, then Build 2, then Build 3, then Build 4. In Build 4: T057 first, T058 before the rest. Within Build 1: Setup, Foundational, then the story.
 - T008 before T009 to T012. Rules before screen. T031 and T035 before the code they test.
 - US4 depends on US3 (both use `storage.js`).
 
@@ -148,5 +168,6 @@ Build 1 is the smallest useful version: a playable game. Stop at each checkpoint
 
 ## Future builds
 
-None planned. Out of Scope (undo, record reset, seeing unreached cards, rule variants, sync,
+Builds 5 to 10 (Klondike, FreeCell, Spider, Golf, TriPeaks, Pyramid) are listed in `plan.md`; their
+tasks are added when each starts. Out of Scope (undo in Scoundrel, record reset, seeing unreached cards, rule variants, sync,
 sound and the rest) stays out unless the PRD changes first.

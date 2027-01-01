@@ -6,6 +6,7 @@ Run from anywhere in the repository. Stage new app files first (git add).
 import re
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -28,15 +29,23 @@ def version_in(text):
     return found.group(1) if found else None
 
 
+def higher(version, released):
+    """Versions are whole numbers, so that older and newer can be told apart."""
+    return (version or '').isdecimal() and released.isdecimal() and int(version) > int(released)
+
+
 def main():
     problems = []
     worker = (ROOT / 'app/sw.js').read_text(encoding='utf-8')
     block = re.search(r'const FILES = \[(.*?)\];', worker, re.S)
     if not block:
         sys.exit('FAIL: no FILES list in app/sw.js')
-    listed = set(re.findall(r"'([^']+)'", block.group(1))) - {'./'}
+    entries = re.findall(r"'([^']+)'", re.sub(r'//.*', '', block.group(1)))
+    listed = set(entries) - {'./'}
     tracked = app_files() - {'sw.js'}
 
+    # A repeated entry makes the browser refuse to store anything.
+    problems += [f'listed twice in sw.js: {f}' for f, n in sorted(Counter(entries).items()) if n > 1]
     problems += [f'not in the sw.js list: {f}' for f in sorted(tracked - listed)]
     problems += [f'in the sw.js list but not tracked by git: {f}' for f in sorted(listed - tracked)]
     problems += [f'not staged yet: {f}' for f in sorted(app_files('--others', '--exclude-standard'))]
@@ -50,8 +59,9 @@ def main():
         changed = git('diff', '--name-only', 'origin/main', '--', 'app', ':(exclude)app/*.md')
         on_main = git('ls-tree', '--name-only', 'origin/main', 'app/js/version.js')
         released = version_in(git('show', 'origin/main:app/js/version.js')) if on_main else None
-        if changed and released == version:
-            problems.append(f'app files changed but the version is still {version}')
+        if changed and released is not None and not higher(version, released):
+            problems.append(f'app files differ from main, so the version must be higher than '
+                            f'{released}; it is {version} (is this branch behind main?)')
 
     if problems:
         sys.exit('\n'.join(f'FAIL: {p}' for p in problems))

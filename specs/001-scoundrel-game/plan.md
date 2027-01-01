@@ -91,6 +91,7 @@ tests/                      # not published
 ├── play.html               # opens the app at a scenario position
 └── check_release.py        # offline file list matches the files in app/
 .github/workflows/pages.yml # checks the file list, then publishes app/
+.github/workflows/check.yml # runs the whole release check on pull requests
 .claude/launch.json         # local server
 ```
 
@@ -100,9 +101,10 @@ tests/                      # not published
 
 The app's files are everything in `app/` except `*.md` (`sw.js` does not list itself). Every change to one raises the version in
 `app/sw.js` and `app/js/version.js`. `tests/check_release.py` compares the offline list with the
-files git tracks, both ways and with exact letter case, checks the two versions match, and fails
-if app files differ from a freshly fetched `origin/main` and the version does not. The publishing
-workflow runs the file and version checks first.
+files git tracks, both ways and with exact letter case, rejects a file listed twice, checks the two
+versions match, and fails if app files differ from a freshly fetched `origin/main` and the version,
+a whole number, is not higher than the one there. Every pull request runs the whole check; the
+publishing workflow runs the file and version checks first.
 
 ## Builds
 

@@ -1,6 +1,6 @@
 // Keeps a copy of the app on the device so it opens with no connection.
 // Raise VERSION here and in js/version.js whenever any app file changes.
-const VERSION = '1';
+const VERSION = '2';
 const PREFIX = 'scoundrel-';
 const CACHE = PREFIX + VERSION;
 const FILES = [
@@ -19,11 +19,16 @@ const FILES = [
   'js/version.js',
 ];
 
+// All files or none, and never from the browser's ordinary cache.
+async function store() {
+  const requests = FILES.map((file) => new Request(file, { cache: 'reload' }));
+  const cache = await caches.open(CACHE);
+  await cache.addAll(requests);
+}
+
 self.addEventListener('install', (event) => {
   self.skipWaiting();
-  // All files or none, and never from the browser's ordinary cache.
-  const requests = FILES.map((file) => new Request(file, { cache: 'reload' }));
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(requests)));
+  event.waitUntil(store());
 });
 
 self.addEventListener('activate', (event) => {
@@ -43,6 +48,10 @@ self.addEventListener('fetch', (event) => {
   event.respondWith((async () => {
     const cache = await caches.open(CACHE);
     const stored = await cache.match(request.mode === 'navigate' ? 'index.html' : request);
-    return stored ?? fetch(request);
+    if (stored) return stored;
+    // The copy was emptied, perhaps by another site on this address: store it again.
+    // Offline this fails, and the next opening tries again.
+    if (request.mode === 'navigate') event.waitUntil(store().catch(() => {}));
+    return fetch(request);
   })());
 });

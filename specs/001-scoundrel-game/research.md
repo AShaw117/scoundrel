@@ -27,7 +27,8 @@ the named check, not yet tested.
   any page request with the stored `index.html`. A new version calls `skipWaiting` when installed
   and `clients.claim` when activated. Cache names start `scoundrel-`; only those are deleted, and
   files are looked up only in the current one, because the whole `github.io` address shares cache
-  storage. The app checks for a new version on start and whenever it becomes visible.
+  storage. If the
+  stored copy has been emptied, the next page request stores it again. The app checks for a new version on start and whenever it becomes visible.
 - **Reload rule**: reload only when no game is under way until saving exists (Build 2); after
   that, reload unless the last save failed, and not while the game-over screen is showing.
 - **Rationale**: opens with no connection; a new version appears on the first open with a

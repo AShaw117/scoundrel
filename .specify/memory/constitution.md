@@ -35,8 +35,8 @@ code in the app. A new tool, library or abstraction needs a written reason in th
 
 - Runs in Safari on a current iPhone (added to the Home Screen) and in Chrome on Windows.
 - Readable and usable by touch on a phone screen, and by mouse on a computer screen.
-- Art is made for this app or used under a licence that allows it, with its artists credited.
-  The designers, Zach Gage and Kurt Bieg, are credited.
+- Art is made for this app, supplied by the owner, or used under a licence that allows it. Any
+  credit a licence requires is shown.
 - The repository and site are public: no personal information or secrets in either.
 
 ## Development Workflow
@@ -54,5 +54,5 @@ This constitution overrides other practices. An amendment is made in this file t
 request, states why, and raises the version: major for removing or redefining a principle, minor
 for adding one, patch for wording. The plan and every analyze run are checked against it.
 
-**Version**: 1.2.0 | **Ratified**: 2026-12-30 | **Last Amended**: 2026-12-31 (Edge no longer
-required; the owner does not use it)
+**Version**: 2.0.0 | **Ratified**: 2026-12-30 | **Last Amended**: 2027-01-01 (the owner supplied
+new art and no longer wants credits in the app)

@@ -126,9 +126,9 @@ AC-41, AC-43, AC-44, AC-47, AC-48 (32). Hand check in a later session, in Chrome
 
 - [X] T040 Raise the version in `app/sw.js` and `app/js/version.js`, add `js/storage.js` to the list, and run `tests/check_release.py`
 - [X] T041 Recheck AC-32 (a new game after game over adds no loss) and rerun every criterion; record the AI pre-check and a second model's opinion in `app/ACCEPTANCE.md`
-- [ ] T042 Open the pull request with a changelog row; merge after the computer checks
-- [ ] T043 With a game and record on the iPhone and the app closed, open a small release pull request that only raises the version (with its changelog row), merge it, and check AC-39
-- [ ] T044 Record the iPhone results (including AC-30 in airplane mode and SC-004) and the full acceptance pass in `app/ACCEPTANCE.md` in a follow-up pull request with its changelog row
+- [X] T042 Open the pull request with a changelog row; merge after the computer checks
+- [X] T043 With a game and record on the iPhone and the app closed, open a small release pull request that only raises the version (with its changelog row), merge it, and check AC-39
+- [X] T044 Record the iPhone results (including AC-30 in airplane mode and SC-004) and the full acceptance pass in `app/ACCEPTANCE.md` in a follow-up pull request with its changelog row
 
 **Checkpoint 3**: AC-22 to AC-28, AC-30, AC-37 to AC-39, AC-45, AC-46 (13), then a full pass of all 48.
 

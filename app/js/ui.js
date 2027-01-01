@@ -60,7 +60,6 @@ function mainScreen(view) {
       <span class="health">Health <b>${game.health}</b></span>
       <span>Deck <b>${game.deck.length}</b></span>
       <span class="spacer"></span>
-      ${button('about', 'About')}
       ${button('new', 'New game')}
     </header>
     <section class="room">${game.room.map((c) => roomPlace(c, game)).join('')}</section>
@@ -77,7 +76,9 @@ function startScreen() {
     <h1>Scoundrel</h1>
     <p>A dungeon in a deck of cards.</p>
     ${button('new', 'New game')}
-    ${button('about', 'About')}
+    <p class="credit">Game by Zach Gage and Kurt Bieg. Art from game-icons.net by Lorc,
+      Delapouite, Carl Olsen, Caro Asercion, Skoll and Cathelineau, recoloured,
+      CC BY 3.0 (creativecommons.org/licenses/by/3.0). Version ${VERSION}.</p>
   </section>`;
 }
 
@@ -91,14 +92,6 @@ function overlay(view) {
   }
   if (view.overlay === 'confirm') {
     return box('Give up this game?', `${button('confirm', 'Give up')} ${button('cancel', 'Cancel')}`);
-  }
-  if (view.overlay === 'about') {
-    return box('About', `<p>Scoundrel was designed by Zach Gage and Kurt Bieg.</p>
-      <p>This is a personal version.</p>
-      <p class="credit">Monster and weapon art from game-icons.net by Lorc, Delapouite, Carl Olsen,
-        Caro Asercion, Skoll and Cathelineau, recoloured. Licence CC BY 3.0:
-        creativecommons.org/licenses/by/3.0</p>
-      <p class="credit">Version ${VERSION}</p>${button('close', 'Close')}`);
   }
   return '';
 }

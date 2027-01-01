@@ -313,15 +313,24 @@ check('Nothing behind a pop-up responds', async () => {
   card('H3').click();
   await pause();
   card('S13').click();
-  button('about').click();
+  button('new').click();
   has('You won');
   has('Score 17');
   if (!card('S13')) throw new Error('the leftover card was played');
 
   open(position(3));
-  button('about').click();
+  button('new').click();
+  has('Give up this game?');
   card('S3').click();
-  equal(places(), ['S3', 'D5', 'H7', 'C9'], 'card behind About');
+  equal(places(), ['S3', 'D5', 'H7', 'C9'], 'card behind the question');
+});
+
+check('AC-49 Credits without an About section', () => {
+  open(null);
+  for (const word of ['Zach Gage', 'Kurt Bieg', 'game-icons.net', 'CC BY 3.0', 'Version ']) has(word);
+  if (stage.querySelector('[data-action="about"]')) throw new Error('About on the start screen');
+  button('new').click();
+  if (stage.querySelector('[data-action="about"]')) throw new Error('About during a game');
 });
 
 // F5: the weapon area says what its cards are

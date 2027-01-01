@@ -33,10 +33,15 @@ have."
 - Q: A second potion in a room heals nothing and the screen never said so. What should happen? → A: Keep the rule, say "No effect"
 - Q: Where should the monster and weapon art come from? → A: game-icons.net (CC BY 3.0), credited
 
+### Session 2027-01-01 (remove About)
+
+- Q: Where should the credits and version go once About is gone? → A: A small line on the start screen
+- Q: Should anything replace the About button in the top bar? → A: Nothing
+
 ## User Scenarios & Testing *(mandatory)*
 
 AC-01 to AC-30 are PRD scenarios S1 to S30 with the same numbers (a scenario's shared starting
-position is written into each one). AC-31 to AC-48 are added here; AC-42 was removed on 2026-12-31 and its number is not reused. Cards are written as value and
+position is written into each one). AC-31 to AC-49 are added here; AC-42 was removed on 2026-12-31 and its number is not reused. Cards are written as value and
 suit. Unless a criterion says otherwise, health is 20, no weapon is equipped and no potion has been
 played in the room.
 
@@ -354,6 +359,18 @@ I open the app from my iPhone Home Screen, or on my computer, with no connection
     Then it opens and I can play a full game
 ```
 
+**AC-49: Credits without an About section (FR-033)**
+
+```gherkin
+    Given there is no unfinished game
+    When I open the app
+    Then a small line at the bottom of the start screen credits Zach Gage and Kurt Bieg and the
+      game-icons.net artists with the licence CC BY 3.0, and shows the version number, and there
+      is no About button
+    When I start a game
+    Then there is no About button
+```
+
 **AC-33: iPhone screen (FR-24)**
 
 ```gherkin
@@ -590,6 +607,9 @@ Numbers match the PRD. FR-018 (potion bonus) was removed and is not reused.
   is dealt until the player asks.
 - **FR-031**: A potion card that would not heal, because one has been played in this room or
   health is already 20, says "No effect" before it is played.
+- **FR-033**: There is no About button or pop-up. The start screen ends with a small line crediting
+  Zach Gage and Kurt Bieg, and the art's artists (Lorc, Delapouite, Carl Olsen, Caro Asercion,
+  Skoll and Cathelineau, recoloured, CC BY 3.0), and showing the app version.
 - **FR-032**: Each of the 26 monster cards and 9 weapon cards has its own picture, looking more
   powerful the higher its value.
 
@@ -605,7 +625,7 @@ FR-030 (show a monster's cost before playing) was removed on 2026-12-31 and is n
 
 ### Measurable Outcomes
 
-- **SC-001**: All 47 acceptance criteria pass.
+- **SC-001**: All 48 acceptance criteria pass.
 - **SC-002**: A whole game can be played from deal to score without consulting the rules video to
   work out what happened to health, the weapon or the score.
 - **SC-003**: With no connection, the app opens and a whole game can be played.

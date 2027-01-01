@@ -82,12 +82,17 @@ AC-41, AC-43, AC-44, AC-47, AC-48 (32). Hand check in a later session, in Chrome
 - [X] T051 [P] [US2] In `tests/check_release.py`, require a higher whole-number version than `origin/main`, ignore commented-out entries and reject repeated ones
 - [X] T052 [P] [US2] Add `.github/workflows/check.yml` to run `tests/check_release.py` on every pull request
 
+## Phase 5c: Remove About
+
+- [X] T053 [US2] In `app/js/ui.js`, `app.js` and `styles.css`, remove the About button and pop-up and add the credit line with the version to the start screen (FR-033, AC-49); supersedes T018 and the About part of T025
+- [X] T054 [US2] Update `tests/rules.test.js`, raise the version to 3, and check AC-49 and the test page
+
 ## Phase 6: Close Build 2
 
 - [ ] T029 Run `tests/check_release.py`, the test page, the AC-33 position at 375 by 730, and in Chrome the offline and update steps in `quickstart.md`; record the AI pre-check, Build 1 regression and a second model's opinion in `app/ACCEPTANCE.md`
 - [ ] T030 Open the pull request with a changelog row. The iPhone can only be checked once published, and publishing happens from `main`, so merge after the computer checks, check on the phone, and record the results in a follow-up pull request
 
-**Checkpoint 2**: AC-29, AC-33 (2), and every Build 1 criterion still passes.
+**Checkpoint 2**: AC-29, AC-33, AC-49 (3), and every Build 1 criterion still passes.
 
 ---
 
@@ -109,7 +114,7 @@ AC-41, AC-43, AC-44, AC-47, AC-48 (32). Hand check in a later session, in Chrome
 - [ ] T035 [US4] In `tests/index.html`, add checks for AC-23 to AC-28, AC-37, AC-38, AC-45 (storage that refuses writes, including continue without saving) and AC-46 (two stores on the same keys); for AC-37, AC-38 and AC-45 call `start` and check the message and buttons on screen
 - [ ] T036 [US4] In `app/js/storage.js`, add `scoundrel.record`: every check in `SCHEMA.md`; never overwrite an unreadable one without agreement, and copy it to `scoundrel.record.damaged` first; apply the outcome table in `data-model.md`
 - [ ] T037 [US4] In `app/js/app.js`, on game end or abandonment write the record with `lastCounted`, and remove or replace the saved game only if that succeeds, or the player continues without saving, or an unreadable record is being left in place; on start remove a saved game whose `id` equals `lastCounted` without counting it
-- [ ] T038 [US4] In `app/js/ui.js`, add the Record button and screen (best score or "none", games, wins, losses, both streaks, credit, app version), replacing the About control
+- [ ] T038 [US4] In `app/js/ui.js`, add the Record button and screen (best score or "none", games, wins, losses, both streaks, credit, app version), with the credit line staying on the start screen
 - [ ] T039 [US4] In `app/js/ui.js`, make the New game confirmation say it counts as a loss, and add the damaged-record question, the save-failed message, Try again and Continue without saving this result
 
 ## Phase 9: Polish
@@ -120,7 +125,7 @@ AC-41, AC-43, AC-44, AC-47, AC-48 (32). Hand check in a later session, in Chrome
 - [ ] T043 With a game and record on the iPhone and the app closed, open a small release pull request that only raises the version (with its changelog row), merge it, and check AC-39
 - [ ] T044 Record the iPhone results (including AC-30 in airplane mode and SC-004) and the full acceptance pass in `app/ACCEPTANCE.md` in a follow-up pull request with its changelog row
 
-**Checkpoint 3**: AC-22 to AC-28, AC-30, AC-37 to AC-39, AC-45, AC-46 (13), then a full pass of all 47.
+**Checkpoint 3**: AC-22 to AC-28, AC-30, AC-37 to AC-39, AC-45, AC-46 (13), then a full pass of all 48.
 
 ---
 

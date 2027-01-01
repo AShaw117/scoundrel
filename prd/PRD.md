@@ -117,6 +117,8 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
   is dealt until the player asks.
 - **FR-31** A potion card that would not heal, because one has been played in this room or
   health is already 20, says "No effect" before it is played.
+- **FR-33** There is no About section. The start screen shows a small line crediting Zach Gage,
+  Kurt Bieg and the artists with their licence, and the app version.
 - **FR-32** Each of the 26 monster cards and 9 weapon cards has its own picture, looking more
   powerful the higher its value.
 - FR-30 was removed on 2026-12-31 and its number is not reused.
@@ -378,4 +380,5 @@ There is no client data. The table shows which saved information each group need
 | 2026-12-30 | Changed FR-13 (bare-hands switch), added FR-26 (tap twice to play), no record reset or end-of-game card list | Answers during clarify |
 | 2026-12-31 | Added FR-27 to FR-30; FR-13 and FR-26 say how the switch and card places behave | Cross-check by a second model |
 | 2026-12-31 | One tap plays a card (FR-26); removed the cost preview (FR-30); added FR-31 ("No effect" on potions) and FR-32 (a picture for every monster and weapon); art may be licensed with credit (FR-24); S47, S48 | My hand check of Build 1 |
+| 2027-01-01 | Added FR-33: the About section is removed; credits and version move to a small line on the start screen | Owner asked after using the app; the art licence still needs the credit |
 | 2026-12-31 | Dropped Edge; the computer browser is Chrome | I don't use Edge |

@@ -9,7 +9,6 @@ const TAP_PAUSE = 400;
 const IN_OVERLAY = {
   over: ['again'],
   confirm: ['confirm', 'cancel'],
-  about: ['close'],
 };
 
 export function start(root, {
@@ -19,7 +18,7 @@ export function start(root, {
 } = {}) {
   const view = {
     game,
-    overlay: null,   // 'about', 'confirm', 'over' or null
+    overlay: null,   // 'confirm', 'over' or null
     result: null,    // { outcome, score }
   };
   let pausedUntil = 0;
@@ -58,8 +57,7 @@ export function start(root, {
       else deal();
     }
     if (action === 'confirm' || action === 'again') deal();
-    if (action === 'about') view.overlay = 'about';
-    if (action === 'cancel' || action === 'close') view.overlay = null;
+    if (action === 'cancel') view.overlay = null;
     draw();
   }
 

@@ -2,14 +2,14 @@
 
 ## Start screen
 
-Shown when there is no unfinished game: New game, and About (later Record). Nothing is dealt
+Shown when there is no unfinished game: New game (and Record from Build 3), with the credit line at the bottom [B2]. Nothing is dealt
 until New game is tapped (AC-43).
 
 ## Main screen, top to bottom
 
 | Area | Shows or does | Criteria |
 |---|---|---|
-| Top bar | Health, cards left in the deck, About (Record from Build 3), New game button | AC-31 |
+| Top bar | Health, cards left in the deck, Record (from Build 3), New game button | AC-31 |
 | Room | Up to 4 cards in a 2 by 2 grid on a phone, one row on a computer | AC-31, AC-33, AC-34 |
 | Weapon | The equipped weapon or "no weapon", labelled "Weapon", with slain monsters overlapped beside it under "Slain monsters" | AC-31, AC-33 |
 | Actions | "Avoid room" (disabled when not allowed) and the "Bare hands" switch (greyed out with no weapon) | AC-03, AC-41 |
@@ -26,11 +26,13 @@ until New game is tapped (AC-43).
 - Quick double taps must not zoom the page.
 - Each room card shows value, suit and the word Monster, Weapon or Potion; the weapon and slain
   monsters show value and suit under their labels (AC-35).
-- Every monster and weapon card has its own picture (AC-48). About credits the artists.
+- Every monster and weapon card has its own picture (AC-48). The start screen credits the artists (AC-49).
 
 ## Overlays
 
-About (Builds 1 and 2) shows the credit, and the app version from Build 2.
+There is no About pop-up (AC-49). The credit line reads: "Game by Zach Gage and Kurt Bieg. Art
+from game-icons.net by Lorc, Delapouite, Carl Olsen, Caro Asercion, Skoll and Cathelineau,
+recoloured, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Version N."
 
 While an overlay is open, only its own buttons work, by pointer or keyboard.
 

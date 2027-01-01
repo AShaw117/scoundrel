@@ -164,7 +164,8 @@ section.weapon.empty { justify-content: center; color: var(--dim); }
   gap: 14px;
   text-align: center;
 }
-.start h1 { margin: 0; font-size: 2.6rem; color: var(--torch); letter-spacing: 0.06em; }
+.start .credit { margin: auto 0 0; max-width: 460px; }
+.start h1 { margin: auto 0 0; font-size: 2.6rem; color: var(--torch); letter-spacing: 0.06em; }
 .start button { min-width: 200px; }
 
 .overlay {

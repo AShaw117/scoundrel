@@ -9,15 +9,41 @@
 <body>
 <main id="app"></main>
 <script type="module">
+  // Saves under "test." keys only: each position has its own game, all share one record.
+  //   &reset=1 loads the position again      &reset=all removes all test data
+  //   &fail=1 makes every write fail         &damaged=game or =record spoils that entry first
   import { start } from '../app/js/app.js';
+  import { createStore } from '../app/js/storage.js';
   import { position, positionKeys } from './positions.js';
 
   const root = document.getElementById('app');
-  const ac = new URLSearchParams(location.search).get('ac');
-  if (ac === '43') {
-    start(root);
-  } else if (position(ac)) {
-    start(root, { game: position(ac) });
+  const query = new URLSearchParams(location.search);
+  const ac = query.get('ac');
+
+  if (query.get('reset') === 'all') {
+    for (const key of Object.keys(localStorage)) {
+      if (key.startsWith('test.')) localStorage.removeItem(key);
+    }
+  }
+
+  if (ac === '43' || position(ac)) {
+    const prefix = `test.${ac}.`;
+    const loaded = `${prefix}loaded`;
+    if (position(ac) && (!localStorage.getItem(loaded) || query.get('reset') === '1')) {
+      localStorage.setItem(`${prefix}scoundrel.game`, JSON.stringify(position(ac)));
+      localStorage.setItem(loaded, 'yes');
+    }
+    const damaged = { game: `${prefix}scoundrel.game`, record: 'test.scoundrel.record' }[query.get('damaged')];
+    if (damaged) localStorage.setItem(damaged, 'damaged');
+
+    const refuse = () => { throw new Error('Writes are turned off by &fail=1'); };
+    const storage = query.get('fail') === '1'
+      ? { getItem: (key) => localStorage.getItem(key), setItem: refuse, removeItem: refuse }
+      : localStorage;
+    start(root, {
+      storage: createStore(storage, { prefix, recordPrefix: 'test.' }),
+      newId: () => `test-${Date.now()}`,
+    });
   } else {
     root.textContent = `Add ?ac=NN to the address. Positions: ${[...positionKeys, '43'].join(', ')}`;
   }

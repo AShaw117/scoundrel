@@ -60,8 +60,10 @@ function mainScreen(view) {
       <span class="health">Health <b>${game.health}</b></span>
       <span>Deck <b>${game.deck.length}</b></span>
       <span class="spacer"></span>
+      ${button('record', 'Record')}
       ${button('new', 'New game')}
     </header>
+    ${view.saveFailed ? '<p class="warning" role="alert">Not saved. The last saved game is kept.</p>' : ''}
     <section class="room">${game.room.map((c) => roomPlace(c, game)).join('')}</section>
     ${weaponArea(game)}
     <footer>
@@ -76,9 +78,29 @@ function startScreen() {
     <h1>Scoundrel</h1>
     <p>A dungeon in a deck of cards.</p>
     ${button('new', 'New game')}
+    ${button('record', 'Record')}
     <p class="credit">Version ${VERSION}</p>
   </section>`;
 }
+
+// "none" before any finished game: a missing best score is never shown as 0.
+function recordTable({ status, record }) {
+  if (status !== 'ok' && status !== 'missing') {
+    return '<p>Your record cannot be read, so games are not being counted.</p>';
+  }
+  const rows = [
+    ['Best score', record.bestScore ?? 'none'],
+    ['Games', record.wins + record.losses],
+    ['Wins', record.wins],
+    ['Losses', record.losses],
+    ['Current streak', record.currentStreak],
+    ['Longest streak', record.longestStreak],
+  ];
+  return `<dl class="record">${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+}
+
+const resultLine = ({ outcome, score }) =>
+  `<p class="score">${outcome === 'won' ? 'You won' : 'You lost'}. Score <b>${score}</b></p>`;
 
 function overlay(view) {
   const box = (title, body) => `<div class="overlay" role="dialog" aria-modal="true" aria-label="${title}">
@@ -89,7 +111,27 @@ function overlay(view) {
       `<p class="score">Score <b>${score}</b></p>${button('again', 'New game')}`);
   }
   if (view.overlay === 'confirm') {
-    return box('Give up this game?', `${button('confirm', 'Give up')} ${button('cancel', 'Cancel')}`);
+    const cost = view.uncounted ? '' : '<p>It counts as a loss.</p>';
+    return box('Give up this game?',
+      `${cost}${button('confirm', 'Give up')} ${button('cancel', 'Cancel')}`);
+  }
+  if (view.overlay === 'stats') {
+    return box('Record', `${recordTable(view.record)}
+      <p class="credit">Version ${VERSION}</p>${button('close', 'Close')}`);
+  }
+  if (view.overlay === 'notice') {
+    return box(view.notice.title, `<p>${view.notice.text}</p>${button('ok', 'OK')}`);
+  }
+  if (view.overlay === 'ask') {
+    return box('Record damaged', `${view.result ? resultLine(view.result) : ''}
+      <p>Your record cannot be read. Replace it with an empty one? The old text is kept aside
+      on this device. If you keep it, games are not counted.</p>
+      ${button('replace', 'Replace it')} ${button('keep', 'Keep it')}`);
+  }
+  if (view.overlay === 'unsaved') {
+    return box('Result not saved', `${view.result ? resultLine(view.result) : ''}
+      <p>This device would not save it. Your last saved game is kept.</p>
+      ${button('retry', 'Try again')} ${button('skip', 'Continue without saving this result')}`);
   }
   return '';
 }

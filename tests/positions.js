@@ -61,6 +61,8 @@ const SPECS = {
   21: { played: 2, room: ['D5', 'S6'], deckSize: 3 },
   22: resume,
   '22b': { ...opening, avoidedLast: true },
+  // Play 3♦ to win with a score of 4.
+  27: { health: 4, played: 2, room: ['D3', 'S13'], deckSize: 2 },
   31: resume,
   32: { health: 14, played: 2, room: ['H3', 'S13'], deckSize: 2 },
   33: {

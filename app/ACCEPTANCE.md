@@ -29,34 +29,34 @@ deleted. Test steps are in `specs/001-scoundrel-game/quickstart.md`.
 | AC-19 Killed by the last monster | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-20 Too few cards for another room | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-21 Just enough cards for one more room | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
-| AC-22 Resume exactly | 3 | | | | |
-| AC-23 Abandon a game | 3 | | | | |
-| AC-24 Cancel abandoning | 3 | | | | |
-| AC-25 No games yet | 3 | | | | |
-| AC-26 Streaks | 3 | | | | |
-| AC-27 Best score includes lost games | 3 | | | | |
-| AC-28 A finished game counts once | 3 | | | | |
+| AC-22 Resume exactly | 3 | Pass | Andrew Shaw | 2027-01-01 |  |
+| AC-23 Abandon a game | 3 | Pass | Andrew Shaw | 2027-01-01 |  |
+| AC-24 Cancel abandoning | 3 | Pass | Andrew Shaw | 2027-01-01 |  |
+| AC-25 No games yet | 3 | Pass | Andrew Shaw | 2027-01-01 |  |
+| AC-26 Streaks | 3 | Pass | Andrew Shaw | 2027-01-01 |  |
+| AC-27 Best score includes lost games | 3 | Pass | Andrew Shaw | 2027-01-01 |  |
+| AC-28 A finished game counts once | 3 | Pass | Andrew Shaw | 2027-01-01 |  |
 | AC-29 Open with no connection | 2 | Pass | Andrew Shaw | 2027-01-01 | iPhone and computer, published site |
 | AC-30 Record kept offline | 3 | | | | |
 | AC-31 What the game screen shows | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
-| AC-32 End of a game | 1 | Pass | Andrew Shaw | 2026-12-31 | Partial: "adds no loss" waits for Build 3 |
+| AC-32 End of a game | 1 | Pass | Andrew Shaw | 2027-01-01 | "Adds no loss" checked with the record in Build 3 |
 | AC-33 iPhone screen | 2 | Pass | Andrew Shaw | 2027-01-01 | 5-monster layout: AI pre-check only |
 | AC-34 Computer screen | 1 | Pass | Andrew Shaw | 2026-12-31 | Chrome; Edge no longer required |
 | AC-35 Dungeon look and credit | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-36 Where avoided cards go | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
-| AC-37 Damaged saved game | 3 | | | | |
-| AC-38 Damaged record | 3 | | | | |
+| AC-37 Damaged saved game | 3 | Pass | Andrew Shaw | 2027-01-01 |  |
+| AC-38 Damaged record | 3 | Pass | Andrew Shaw | 2027-01-01 |  |
 | AC-39 An update keeps my data | 3 | | | | |
 | AC-40 One tap plays | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-41 Bare-hands switch | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-42 The cost shows before playing | 1 | Removed | | 2026-12-31 | Removed from the spec after the hand check |
 | AC-43 Start screen | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-44 How a real game is won | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
-| AC-45 Saving fails | 3 | | | | |
-| AC-46 Two windows | 3 | | | | |
+| AC-45 Saving fails | 3 | Pass | Andrew Shaw | 2027-01-01 |  |
+| AC-46 Two windows | 3 | Pass | Andrew Shaw | 2027-01-01 |  |
 | AC-47 A potion that will not heal says so | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
-| AC-48 A picture for every card | 1 | | | | Art replaced 2027-01-01; the earlier pass was for the old art |
-| AC-49 No About section and no credits | 2 | | | | |
+| AC-48 A picture for every card | 1 | Pass | Andrew Shaw | 2027-01-01 | New art |
+| AC-49 No About section and no credits | 2 | Pass | Andrew Shaw | 2027-01-01 |  |
 
 ---
 
@@ -161,3 +161,54 @@ Not an independent check (solo project).
 AI pre-check by Claude Code (Claude Sonnet 5.6, which made the change), 2027-01-01, in the desktop
 app's built-in browser: 45 of 45 checks passed, including AC-49; the start screen fit at 320 by 568
 and 375 by 667. Not yet checked by hand. The passes above were recorded on version 2.
+
+---
+
+## Build 3
+
+### AI pre-check (not the hand check)
+
+Claude Code (Claude Sonnet 5.6, which also built it), 2027-01-01, version 5. App served with
+`python -m http.server` and run in the Claude desktop app's built-in browser (not Chrome itself).
+
+- **Release check:** `tests/check_release.py` passed: version 5, 13 files stored for offline use.
+- **Test page:** 70 of 70 checks passed: the earlier 45 and 25 new ones for AC-22 to AC-28, AC-32's
+  "adds no loss", AC-37, AC-38, AC-45, AC-46, the reading checks in `SCHEMA.md` and the reload rule.
+  With the out-of-date-window guard removed on purpose, the AC-46 check failed as it should.
+- **On screen, at 320 by 568:** AC-33's position with the Record button, the failed-save,
+  damaged-record and damaged-game pop-ups, and the record screen.
+- **AC-46:** with two tabs, finishing in one sent the other to the start screen; counted once.
+- **AC-39, computer part:** a temporary version 6 reloaded the app over a saved game; the game was
+  unchanged.
+- **AC-30, computer part:** with the server stopped, the app reopened, a game was finished, and the
+  record still showed it after another reload.
+- **Screen fit (AC-33, AC-34):** no scrolling at 375 by 730 or 1280 by 630.
+- **Console:** no errors on the test positions checked.
+- **Not checked:** Chrome itself, a real device that refuses to save, the "Not saved" line's effect
+  on an iPhone, and anything else on the iPhone (AC-30, AC-39, SC-004).
+- **Hand check:** not done at the time; see below.
+
+The skipped update reload from the Build 2 review is now tried again after a later tap.
+
+### Second model opinion
+
+Claude Opus, 2027-01-01, reading the Build 3 code before it was committed, without running the test
+page or the app. It does not replace the hand check.
+
+- **Verdict:** nothing critical or high; 2 medium and 6 low findings.
+- **Fixed the same day** (by Claude Sonnet 5.6): no test proved the record is written before the game
+  is removed; the reload rule and the other-window listener had no tests; a double tap could answer a
+  new pop-up; a crafted damaged entry could hang the app; the damaged-game message claimed a removal
+  that might have failed; the give-up warning could be wrong after "Keep it"; one weak test.
+- **Left:** a second damaged record replaces the first copy kept aside, which is what `SCHEMA.md` says.
+- **After the fixes:** 70 of 70 checks passed and the release check passed. Opus has not reviewed the
+  fixes.
+
+### Hand check
+
+Andrew Shaw, 2027-01-01, on branch `build-3` (version 5) served from the computer, before merging:
+"All passed." The steps covered AC-22 to AC-28, AC-32's "adds no loss", AC-37, AC-38, AC-45,
+AC-46, AC-48 and AC-49 on the test positions and the app. The steps asked for Chrome; the browser
+was not named in the report. Not an independent check (solo project).
+
+AC-30 and AC-39 wait for publishing and the iPhone (T043, T044).

@@ -186,10 +186,14 @@ section.weapon.empty { justify-content: center; color: var(--dim); }
 }
 .box h2 { margin-top: 0; color: var(--torch); }
 .score b { font-size: 1.8em; }
+.box button { margin-top: 6px; }
+.record { display: grid; grid-template-columns: 1fr auto; gap: 4px 24px; margin: 0 0 8px; text-align: left; }
+.record dd { margin: 0; text-align: right; font-weight: bold; }
+.warning { margin: 0; font-size: 0.85rem; font-weight: bold; text-align: center; color: var(--torch); }
 
 @media (max-width: 379px) {
   header { gap: 6px; }
-  header button { padding: 8px 6px; }
+  header button { padding: 8px 6px; font-size: 0.9rem; }
   header b { font-size: 1.15em; }
 }
 

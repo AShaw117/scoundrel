@@ -2,7 +2,7 @@
 
 ## Start screen
 
-Shown when there is no unfinished game: New game (and Record from Build 3), with the credit line at the bottom [B2]. Nothing is dealt
+Shown when there is no unfinished game: New game (and Record from Build 3), with the version at the bottom [B2]. Nothing is dealt
 until New game is tapped (AC-43).
 
 ## Main screen, top to bottom
@@ -26,13 +26,11 @@ until New game is tapped (AC-43).
 - Quick double taps must not zoom the page.
 - Each room card shows value, suit and the word Monster, Weapon or Potion; the weapon and slain
   monsters show value and suit under their labels (AC-35).
-- Every monster and weapon card has its own picture (AC-48). The start screen credits the artists (AC-49).
+- Every card has a picture for its kind and value, with no name; spades and clubs share (AC-48).
 
 ## Overlays
 
-There is no About pop-up (AC-49). The credit line reads: "Game by Zach Gage and Kurt Bieg. Art
-from game-icons.net by Lorc, Delapouite, Carl Olsen, Caro Asercion, Skoll and Cathelineau,
-recoloured, CC BY 3.0 (creativecommons.org/licenses/by/3.0). Version N."
+There is no About pop-up and there are no credits (AC-49). The start screen ends "Version N."
 
 While an overlay is open, only its own buttons work, by pointer or keyboard.
 
@@ -40,7 +38,7 @@ While an overlay is open, only its own buttons work, by pointer or keyboard.
 |---|---|---|
 | Confirm new game | Asks to give up this game (from Build 3, says it counts as a loss); Confirm and Cancel | AC-23, AC-24 |
 | Game over | Won or lost, score, New game | AC-32 |
-| Record | Best score ("none" before any game), games, wins, losses, both streaks, credit to Zach Gage and Kurt Bieg, app version | AC-25, AC-35 |
+| Record | Best score ("none" before any game), games, wins, losses, both streaks, app version | AC-25 |
 | Saved game damaged | Message, then a new start | AC-37 |
 | Record damaged | Asks before replacing it; if declined, games play but are not counted | AC-38 |
 

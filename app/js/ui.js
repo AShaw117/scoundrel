@@ -76,9 +76,7 @@ function startScreen() {
     <h1>Scoundrel</h1>
     <p>A dungeon in a deck of cards.</p>
     ${button('new', 'New game')}
-    <p class="credit">Game by Zach Gage and Kurt Bieg. Art from game-icons.net by Lorc,
-      Delapouite, Carl Olsen, Caro Asercion, Skoll and Cathelineau, recoloured,
-      CC BY 3.0 (creativecommons.org/licenses/by/3.0). Version ${VERSION}.</p>
+    <p class="credit">Version ${VERSION}</p>
   </section>`;
 }
 

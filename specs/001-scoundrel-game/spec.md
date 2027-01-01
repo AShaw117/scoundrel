@@ -38,6 +38,12 @@ have."
 - Q: Where should the credits and version go once About is gone? → A: A small line on the start screen
 - Q: Should anything replace the About button in the top bar? → A: Nothing
 
+### Session 2027-01-01 (new art)
+
+- Q: What art should the cards use? → A: The owner's 13 monster, 9 weapon and 9 potion pictures, without their names
+- Q: How are 13 monster pictures used for 26 cards? → A: Spades and clubs share them
+- Q: What happens to the credits? → A: All removed; the version stays
+
 ## User Scenarios & Testing *(mandatory)*
 
 AC-01 to AC-30 are PRD scenarios S1 to S30 with the same numbers (a scenario's shared starting
@@ -257,13 +263,12 @@ A built position: a real game never has this deck size. It tests the boundary of
     Then everything in AC-31 is visible without scrolling and I can play with the mouse
 ```
 
-**AC-35: Dungeon look and credit (FR-24)**
+**AC-35: Dungeon look (FR-24)**
 
 ```gherkin
     When I look through the app
     Then it has a dark background, every card shows its value, suit and whether it is a
-      monster, weapon or potion, all art was made for this app or is used under a licence
-      with its artists credited, and Zach Gage and Kurt Bieg are credited
+      monster, weapon or potion
 ```
 
 **AC-36: Where avoided cards go (FR-5)**
@@ -327,12 +332,13 @@ A built position: a real game never has this deck size. It tests the boundary of
     Then every potion in the room says "No effect"
 ```
 
-**AC-48: A picture for every monster and weapon (FR-032)**
+**AC-48: A picture for every card (FR-032)**
 
 ```gherkin
-    Given all 26 monster cards and all 9 weapon cards
-    Then each has a picture of its own, and a higher card of a suit looks more powerful than
-      a lower one
+    Given all 44 cards
+    Then each monster, weapon and potion value has its own picture, spades and clubs of a value
+      share one, and a higher card looks more powerful than a lower one of its kind
+    And no picture has a name written on it
 ```
 
 ---
@@ -359,14 +365,12 @@ I open the app from my iPhone Home Screen, or on my computer, with no connection
     Then it opens and I can play a full game
 ```
 
-**AC-49: Credits without an About section (FR-033)**
+**AC-49: No About section and no credits (FR-033)**
 
 ```gherkin
     Given there is no unfinished game
     When I open the app
-    Then a small line at the bottom of the start screen credits Zach Gage and Kurt Bieg and the
-      game-icons.net artists with the licence CC BY 3.0, and shows the version number, and there
-      is no About button
+    Then the start screen shows the version number at the bottom, no credits and no About button
     When I start a game
     Then there is no About button
 ```
@@ -592,8 +596,8 @@ Numbers match the PRD. FR-018 (potion bonus) was removed and is not reused.
 - **FR-023**: Starting a new game while one is in progress asks for confirmation. The abandoned
   game counts as a loss and does not affect the best score.
 - **FR-024**: The app has a dark dungeon look and is readable on an iPhone screen and a
-  computer screen. Art is made for the app or used under a licence that allows it, with its
-  artists credited.
+  computer screen. Art is made for the app, supplied by the owner, or used under a licence that
+  allows it.
 - **FR-025**: After the first load, everything works with no internet connection, including from
   the iPhone Home Screen.
 - **FR-027**: Damaged or unsaved data is never guessed or silently lost. A saved game that cannot be
@@ -607,11 +611,10 @@ Numbers match the PRD. FR-018 (potion bonus) was removed and is not reused.
   is dealt until the player asks.
 - **FR-031**: A potion card that would not heal, because one has been played in this room or
   health is already 20, says "No effect" before it is played.
-- **FR-033**: There is no About button or pop-up. The start screen ends with a small line crediting
-  Zach Gage and Kurt Bieg, and the art's artists (Lorc, Delapouite, Carl Olsen, Caro Asercion,
-  Skoll and Cathelineau, recoloured, CC BY 3.0), and showing the app version.
-- **FR-032**: Each of the 26 monster cards and 9 weapon cards has its own picture, looking more
-  powerful the higher its value.
+- **FR-033**: There is no About button or pop-up and the app shows no credits. The start screen
+  ends with the app version.
+- **FR-032**: Every card has a picture for its kind and value, looking more powerful the higher
+  the value. Spades and clubs share the monster pictures. Cards show no picture names.
 
 FR-030 (show a monster's cost before playing) was removed on 2026-12-31 and is not reused.
 

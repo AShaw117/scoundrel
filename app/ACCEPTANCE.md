@@ -55,8 +55,8 @@ deleted. Test steps are in `specs/001-scoundrel-game/quickstart.md`.
 | AC-45 Saving fails | 3 | | | | |
 | AC-46 Two windows | 3 | | | | |
 | AC-47 A potion that will not heal says so | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
-| AC-48 A picture for every monster and weapon | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
-| AC-49 Credits without an About section | 2 | | | | |
+| AC-48 A picture for every card | 1 | | | | Art replaced 2027-01-01; the earlier pass was for the old art |
+| AC-49 No About section and no credits | 2 | | | | |
 
 ---
 

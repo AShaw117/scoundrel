@@ -74,7 +74,6 @@ app/                        # published as it is
 ├── sw.js                   # offline copy and updates
 ├── icons/                  # original icon PNGs
 ├── ACCEPTANCE.md           # results (not part of the app)
-├── ART-CREDITS.md          # which artist drew each picture (not part of the app)
 ├── CHANGELOG.md            # one row per pull request (not part of the app)
 ├── js/
 │   ├── rules.js            # game rules, no screen or storage

@@ -265,10 +265,11 @@ check('AC-47 A potion that will not heal says so', () => {
   open({ ...position(47), health: 20 });
   equal(wasted(), ['H4', 'H9'], 'at full health');
 });
-check('AC-48 A picture for every monster and weapon', () => {
-  const cards = R.fullDeck().filter((c) => c[0] !== 'H');
-  equal([cards.length, new Set(cards.map(artFor)).size], [35, 35], 'different pictures');
-  for (const c of cards) if (!artFor(c).includes('<path')) throw new Error(`no picture for ${c}`);
+check('AC-48 A picture for every card', () => {
+  const cards = R.fullDeck();
+  equal([cards.length, new Set(cards.map(artFor)).size], [44, 31], 'different pictures');
+  for (const c of cards) if (!/<path[^>]* d="M/.test(artFor(c))) throw new Error(`no picture for ${c}`);
+  for (let v = 2; v <= 14; v += 1) equal(artFor(`S${v}`), artFor(`C${v}`), `spades and clubs ${v}`);
 });
 check('Giving up asks first (Build 1)', async () => {
   open(position(13));
@@ -325,9 +326,12 @@ check('Nothing behind a pop-up responds', async () => {
   equal(places(), ['S3', 'D5', 'H7', 'C9'], 'card behind the question');
 });
 
-check('AC-49 Credits without an About section', () => {
+check('AC-49 No About section and no credits', () => {
   open(null);
-  for (const word of ['Zach Gage', 'Kurt Bieg', 'game-icons.net', 'CC BY 3.0', 'Version ']) has(word);
+  has('Version ');
+  for (const word of ['Zach Gage', 'game-icons', 'CC BY']) {
+    if (stage.textContent.includes(word)) throw new Error(`credit still shown: ${word}`);
+  }
   if (stage.querySelector('[data-action="about"]')) throw new Error('About on the start screen');
   button('new').click();
   if (stage.querySelector('[data-action="about"]')) throw new Error('About during a game');

@@ -24,7 +24,7 @@ tracked for me.
 - Offline after the first load.
 - Published free on GitHub Pages. The site and the repository are public.
 - No accounts and no server storing my data. Saved games and stats stay on the device.
-- Art is made for this app or used under a licence that allows it, with its artists credited.
+- Art is made for this app, supplied by the owner, or used under a licence that allows it.
 - Solo project: I build it and I test it.
 
 ## Target Users / Personas
@@ -102,8 +102,8 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
 - **FR-23** Starting a new game while one is in progress asks for confirmation. The abandoned
   game counts as a loss and does not affect the best score.
 - **FR-24** The app has a dark dungeon look and is readable on an iPhone screen and a
-  computer screen. Art is made for the app or used under a licence that allows it, with its
-  artists credited.
+  computer screen. Art is made for the app, supplied by the owner, or used under a licence that
+  allows it.
 - **FR-25** After the first load, everything works with no internet connection, including from
   the iPhone Home Screen.
 - **FR-27** Damaged or unsaved data is never guessed or silently lost. A saved game that cannot be
@@ -117,11 +117,10 @@ I decide what gets built and I approve the result. Rules follow the Rulies video
   is dealt until the player asks.
 - **FR-31** A potion card that would not heal, because one has been played in this room or
   health is already 20, says "No effect" before it is played.
-- **FR-33** There is no About section. The start screen shows a small line crediting Zach Gage,
-  Kurt Bieg and the artists with their licence, and the app version.
-- **FR-32** Each of the 26 monster cards and 9 weapon cards has its own picture, looking more
-  powerful the higher its value.
-- FR-30 was removed on 2026-12-31 and its number is not reused.
+- **FR-33** There is no About section and the app shows no credits. The start screen shows the
+  app version.
+- **FR-32** Every card has a picture for its kind and value, looking more powerful the higher the
+  value. Spades and clubs share the monster pictures. Cards show no picture names.
 
 ## Out of Scope
 
@@ -338,10 +337,11 @@ Feature: Changes after the first hand check
     Given health is 20 and no potion has been played in the room
     Then every potion in the room says "No effect"
 
-  Scenario: S48 A picture for every monster and weapon
-    Given all 26 monster cards and all 9 weapon cards
-    Then each has a picture of its own, and a higher card of a suit looks more powerful than
-      a lower one
+  Scenario: S48 A picture for every card
+    Given all 44 cards
+    Then each monster, weapon and potion value has its own picture, spades and clubs of a value
+      share one, and a higher card looks more powerful than a lower one of its kind
+    And no picture has a name written on it
 ```
 
 ### Can the saved data answer each scenario?
@@ -381,4 +381,5 @@ There is no client data. The table shows which saved information each group need
 | 2026-12-31 | Added FR-27 to FR-30; FR-13 and FR-26 say how the switch and card places behave | Cross-check by a second model |
 | 2026-12-31 | One tap plays a card (FR-26); removed the cost preview (FR-30); added FR-31 ("No effect" on potions) and FR-32 (a picture for every monster and weapon); art may be licensed with credit (FR-24); S47, S48 | My hand check of Build 1 |
 | 2027-01-01 | Added FR-33: the About section is removed; credits and version move to a small line on the start screen | Owner asked after using the app; the art licence still needs the credit |
+| 2027-01-01 | New card art from the owner (FR-32); all credits removed (FR-24, FR-33) | Owner asked; no licensed art is left |
 | 2026-12-31 | Dropped Edge; the computer browser is Chrome | I don't use Edge |

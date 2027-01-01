@@ -37,7 +37,7 @@ deleted. Test steps are in `specs/001-scoundrel-game/quickstart.md`.
 | AC-27 Best score includes lost games | 3 | Pass | Andrew Shaw | 2027-01-01 |  |
 | AC-28 A finished game counts once | 3 | Pass | Andrew Shaw | 2027-01-01 |  |
 | AC-29 Open with no connection | 2 | Pass | Andrew Shaw | 2027-01-01 | iPhone and computer, published site |
-| AC-30 Record kept offline | 3 | | | | |
+| AC-30 Record kept offline | 3 | Pass | Andrew Shaw | 2027-01-01 | iPhone, airplane mode, version 5 |
 | AC-31 What the game screen shows | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-32 End of a game | 1 | Pass | Andrew Shaw | 2027-01-01 | "Adds no loss" checked with the record in Build 3 |
 | AC-33 iPhone screen | 2 | Pass | Andrew Shaw | 2027-01-01 | 5-monster layout: AI pre-check only |
@@ -46,7 +46,7 @@ deleted. Test steps are in `specs/001-scoundrel-game/quickstart.md`.
 | AC-36 Where avoided cards go | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-37 Damaged saved game | 3 | Pass | Andrew Shaw | 2027-01-01 |  |
 | AC-38 Damaged record | 3 | Pass | Andrew Shaw | 2027-01-01 |  |
-| AC-39 An update keeps my data | 3 | | | | |
+| AC-39 An update keeps my data | 3 | Pass | Andrew Shaw | 2027-01-01 | iPhone, update from version 5 to 6 |
 | AC-40 One tap plays | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-41 Bare-hands switch | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-42 The cost shows before playing | 1 | Removed | | 2026-12-31 | Removed from the spec after the hand check |
@@ -212,3 +212,38 @@ AC-46, AC-48 and AC-49 on the test positions and the app. The steps asked for Ch
 was not named in the report. Not an independent check (solo project).
 
 AC-30 and AC-39 wait for publishing and the iPhone (T043, T044).
+
+### iPhone check
+
+Andrew Shaw, 2027-01-01, on the published app. The iPhone model was not named. Not an independent
+check (solo project).
+
+- **Version 5:** opened from the Home Screen; "1-4 all passed": AC-30 (a game finished in airplane
+  mode was still in the record after reopening) and SC-004 (10 closes and reopens during a game
+  changed nothing), then a game was left part-way.
+- **Version 6:** published with the app closed (pull request 12). "Yes, all unchanged": the new
+  version showed, with the same game and record (AC-39).
+
+### Full acceptance pass
+
+AI pre-check (not the hand check) by Claude Code (Claude Sonnet 5.6), 2027-01-01, on `main` at
+version 6, served from the computer in the desktop app's built-in browser.
+
+- **Passed again:** the release check; 70 of 70 test checks, which cover AC-01 to AC-28, AC-31,
+  AC-32, AC-36 to AC-38, AC-40, AC-41 and AC-43 to AC-49 (AC-35 and AC-48 only in part: labels and
+  different pictures, not how they look).
+- **Measured again:** AC-33's position at 375 by 730 and AC-34's size 1280 by 630, no scrolling.
+- **Not rerun by the AI:** AC-29, AC-30 and AC-39, which rest on the hand checks.
+- **By hand:** every criterion in the table has a pass, but they were recorded build by build, not
+  rerun in one sitting. AC-35 was last passed before the new art and the removal of credits, and
+  AC-33's iPhone part before the Record button was added.
+
+### Build 3 summary
+
+- **What AI got wrong:** the first version had no test for the order of writing the record and
+  removing the game, or for the reload rule, and a double tap could answer a new pop-up. The second
+  model's review found these; they were fixed before the merge.
+- **Broken in earlier builds:** nothing found.
+- **Failing criteria:** none.
+- **Future work:** none planned. A second damaged record replaces the first copy kept aside, as
+  `SCHEMA.md` says; a numbered copy would keep both.

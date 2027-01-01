@@ -69,7 +69,7 @@ the named check, not yet tested.
 
 - **Decision** (changed 2026-12-31): the 26 monster and 9 weapon pictures are icons from
   game-icons.net (CC BY 3.0), their path data kept in `app/js/art.js` so nothing is loaded from
-  another site. Artists are credited in About and `app/ART-CREDITS.md`. The potion picture and
+  another site. Artists are credited on the start screen and in `app/ART-CREDITS.md`. The potion picture and
   Home Screen icons are made for this app. No downloaded fonts.
 - **Rationale**: much more detail than hand-written drawings, and free with credit.
 - **Alternatives**: drawing all 35 here (simpler pictures).

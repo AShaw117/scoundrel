@@ -36,11 +36,11 @@ deleted. Test steps are in `specs/001-scoundrel-game/quickstart.md`.
 | AC-26 Streaks | 3 | | | | |
 | AC-27 Best score includes lost games | 3 | | | | |
 | AC-28 A finished game counts once | 3 | | | | |
-| AC-29 Open with no connection | 2 | | | | |
+| AC-29 Open with no connection | 2 | Pass | Andrew Shaw | 2027-01-01 | iPhone and computer, published site |
 | AC-30 Record kept offline | 3 | | | | |
 | AC-31 What the game screen shows | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-32 End of a game | 1 | Pass | Andrew Shaw | 2026-12-31 | Partial: "adds no loss" waits for Build 3 |
-| AC-33 iPhone screen | 2 | | | | |
+| AC-33 iPhone screen | 2 | Pass | Andrew Shaw | 2027-01-01 | 5-monster layout: AI pre-check only |
 | AC-34 Computer screen | 1 | Pass | Andrew Shaw | 2026-12-31 | Chrome; Edge no longer required |
 | AC-35 Dungeon look and credit | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-36 Where avoided cards go | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
@@ -56,6 +56,7 @@ deleted. Test steps are in `specs/001-scoundrel-game/quickstart.md`.
 | AC-46 Two windows | 3 | | | | |
 | AC-47 A potion that will not heal says so | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-48 A picture for every monster and weapon | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
+| AC-49 Credits without an About section | 2 | | | | |
 
 ---
 
@@ -148,3 +149,15 @@ without running the app. It does not replace the hand check.
 
 Pull request 7 was merged before this review and before the Chrome check. Its publish run failed
 because GitHub Pages was not yet set up.
+
+### Hand check
+
+Andrew Shaw, 2027-01-01, on the published app (version 2): "Everything worked on phone and
+computer." The iPhone model was not named, and the Build 1 criteria were not rerun one by one.
+Not an independent check (solo project).
+
+### Removing About (version 3)
+
+AI pre-check by Claude Code (Claude Sonnet 5.6, which made the change), 2027-01-01, in the desktop
+app's built-in browser: 45 of 45 checks passed, including AC-49; the start screen fit at 320 by 568
+and 375 by 667. Not yet checked by hand. The passes above were recorded on version 2.

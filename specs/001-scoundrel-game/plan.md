@@ -113,10 +113,10 @@ Built one at a time, in the spec's priority order. Each starts only when the one
 | Build | Stories | Acceptance criteria | What you can open and test | Count |
 |---|---|---|---|---|
 | 1 | US1 Play a full game | AC-01 to AC-21, AC-31, AC-32, AC-34 to AC-36, AC-40, AC-41, AC-43, AC-44, AC-47, AC-48 | The whole game on the computer, and the test page | 32 |
-| 2 | US2 Offline from the Home Screen | AC-29, AC-33 | The published app on the iPhone, with no connection | 2 |
+| 2 | US2 Offline from the Home Screen | AC-29, AC-33, AC-49 | The published app on the iPhone, with no connection | 3 |
 | 3 | US3 Resume and US4 Record | AC-22 to AC-28, AC-30, AC-37 to AC-39, AC-45, AC-46 | Saving, the record, and an update that keeps both | 13 |
 
-32 + 2 + 13 = 47. AC-42 was removed on 2026-12-31.
+32 + 3 + 13 = 48. AC-42 was removed on 2026-12-31.
 
 - Setup and the rules belong to Build 1; polish belongs to Build 3.
 - AC-32's "adds no loss" is checked again in Build 3, when the record exists.

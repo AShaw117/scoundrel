@@ -29,6 +29,8 @@ Check AC-34 and AC-35 in Chrome.
 - AC-40: at `play.html?ac=40`, tap 5♦ once; it is equipped at once.
 - AC-47: at `play.html?ac=47`, play 4♥; 9♥ then says "No effect".
 - AC-48: play games and look at the pictures; higher cards should look stronger.
+- AC-49: open `/app/`; the credit line and version are at the bottom of the start screen, and
+  neither that screen nor a game has an About button.
 
 **Offline and updates on the computer (AC-29):** open `/app/`, stop the server and reload; then
 start it again, raise the version and reload to see the new one.

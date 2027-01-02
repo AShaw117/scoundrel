@@ -13,6 +13,18 @@ the device. A CSV file suits none of that.
 **What this makes harder:** there is no history of past games, so a wrong total cannot be
 recalculated, and nothing moves between devices. Both match the PRD's Out of Scope.
 
+## `cards.screen`
+
+Which screen was last open: `menu` or a game's name (`scoundrel`). Plain text, not JSON. A missing
+or unknown value shows the list of games, and a failed write is ignored: nothing of the player's
+is in it.
+
+## Other games' records
+
+Each further game keeps its own record in the same fields as `scoundrel.record`, under its own
+key, with `bestScore` staying `null` when the game has no score. Keys are defined here when that
+game is built.
+
 ## Cards
 
 A card is its suit letter (`S`, `C`, `D`, `H`) then its value (2 to 14): `S12` is the queen of

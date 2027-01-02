@@ -1,6 +1,6 @@
 // Keeps a copy of the app on the device so it opens with no connection.
 // Raise VERSION here and in js/version.js whenever any app file changes.
-const VERSION = '6';
+const VERSION = '7';
 const PREFIX = 'scoundrel-';
 const CACHE = PREFIX + VERSION;
 const FILES = [
@@ -13,8 +13,13 @@ const FILES = [
   'icons/icon-512.png',
   'js/app.js',
   'js/art.js',
+  'js/cards.js',
+  'js/deck.js',
+  'js/history.js',
   'js/main.js',
+  'js/menu.js',
   'js/rules.js',
+  'js/stats.js',
   'js/storage.js',
   'js/ui.js',
   'js/version.js',

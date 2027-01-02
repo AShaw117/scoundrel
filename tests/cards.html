@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card faces</title>
+<link rel="stylesheet" href="../app/styles.css">
+<style>
+  .sheet { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; padding: 10px; max-width: 900px; margin: 0 auto; }
+</style>
+</head>
+<body>
+<div class="sheet"></div>
+<script type="module">
+  // AC-56: all 52 faces and a face-down card, ten to a row.
+  import { cardFace } from '../app/js/cards.js';
+  import { fullDeck } from '../app/js/deck.js';
+  document.querySelector('.sheet').innerHTML =
+    fullDeck().map((card) => cardFace(card)).join('') + cardFace('S2', { faceDown: true });
+</script>
+</body>
+</html>

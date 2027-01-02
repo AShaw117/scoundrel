@@ -1,5 +1,12 @@
 # Contract: screen
 
+## List of games
+
+Shown on the first opening and whenever the list was the last screen (AC-50, AC-52): one button
+per playable game, and the version at the bottom. A game's Games button, on its start screen and
+at the left of the bottom bar, returns here and keeps the game (AC-51). It does nothing while a
+pop-up is open.
+
 ## Start screen
 
 Shown when there is no unfinished game: New game (and Record from Build 3), with the version at the bottom [B2]. Nothing is dealt

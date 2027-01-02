@@ -12,6 +12,7 @@
 }
 
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 html, body {
   margin: 0;
@@ -56,6 +57,7 @@ header .spacer { flex: 1; }
 header b { font-size: 1.35em; color: var(--torch); }
 .health b { color: var(--blood); }
 footer button { flex: 1; min-height: 48px; }
+footer button[data-action="menu"] { flex: none; }
 footer button[aria-pressed="true"] { border-color: var(--torch); background: #3a2b14; }
 
 .room {
@@ -167,6 +169,39 @@ section.weapon.empty { justify-content: center; color: var(--dim); }
 .start .credit { margin: auto 0 0; max-width: 460px; }
 .start h1 { margin: auto 0 0; font-size: 2.6rem; color: var(--torch); letter-spacing: 0.06em; }
 .start button { min-width: 200px; }
+.start button small { display: block; font-size: 0.8rem; color: var(--dim); }
+
+/* Classic faces, sized from the width of each card. */
+.playing {
+  container-type: inline-size;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 7;
+  overflow: hidden;
+  border-radius: 10%;
+  border: 1px solid var(--edge);
+  background: #f4ecdc;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.playing.black { color: #17130f; }
+.playing.red { color: #b3241a; }
+.playing .index {
+  position: absolute;
+  top: 3cqw;
+  left: 6cqw;
+  font-size: 40cqw;
+  font-weight: bold;
+  line-height: 1.1;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+}
+.playing .index i { font-style: normal; }
+.playing .pip { position: absolute; left: 0; right: 0; bottom: 4cqw; text-align: center; font-size: 72cqw; line-height: 1; }
+.playing.back {
+  background: repeating-linear-gradient(45deg, #5a2a22 0 3px, #3a1a15 3px 6px);
+  border: 2px solid #c9a96a;
+}
 
 .overlay {
   position: fixed;
@@ -195,6 +230,8 @@ section.weapon.empty { justify-content: center; color: var(--dim); }
   header { gap: 6px; }
   header button { padding: 8px 6px; font-size: 0.9rem; }
   header b { font-size: 1.15em; }
+  footer { gap: 6px; }
+  footer button { padding: 8px 4px; font-size: 0.9rem; }
 }
 
 @media (min-width: 700px) {

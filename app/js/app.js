@@ -23,6 +23,7 @@ export function start(root, {
   random = Math.random,
   newId = () => String(random()),
   storage = createStore(memoryStorage()),
+  onMenu = null,    // shows the list of games; without it there is no button for it
 } = {}) {
   const view = {
     game: null,
@@ -35,11 +36,12 @@ export function start(root, {
   };
   let pending = null;  // a finished or abandoned game whose result is not recorded yet
   let pausedUntil = 0;
+  let quietUntil = 0;  // just chosen from the list: a second tap must not reach the table
 
   const paused = () => Date.now() < pausedUntil;
   const pause = () => { pausedUntil = Date.now() + TAP_PAUSE; };
 
-  const draw = () => render(root, view, act);
+  const draw = () => render(root, view, act, Boolean(onMenu));
 
   function notice(title, text) {
     view.notice = { title, text };
@@ -159,7 +161,9 @@ export function start(root, {
   function act(action, card) {
     if (view.overlay && !IN_OVERLAY[view.overlay].includes(action)) return;
     if (AFTER_PAUSE.includes(action) && paused()) return;
+    if (action !== 'menu' && Date.now() < quietUntil) return;
 
+    if (action === 'menu') onMenu();
     if (action === 'card') tapCard(card);
     if (action === 'avoid') keep(rules.avoid(view.game, random));
     if (action === 'bare') keep(rules.setBareHands(view.game, !view.game.bareHands));
@@ -214,6 +218,7 @@ export function start(root, {
   draw();
 
   return {
+    shown: () => { quietUntil = Date.now() + TAP_PAUSE; },
     // An update may reload the page only when that would lose nothing.
     canReload: () => !view.saveFailed && !pending
       && view.overlay !== 'over' && view.overlay !== 'notice',

@@ -141,13 +141,13 @@ AC-41, AC-43, AC-44, AC-47, AC-48 (32). Hand check in a later session, in Chrome
 **Goal**: several games can share one app. **Independent test**: choose Scoundrel from the list,
 leave and return; see every card face.
 
-- [ ] T057 [US5] In `tests/index.html`, add checks for AC-50 to AC-55 and AC-57 to AC-59, including a fixed expected order for one seed
-- [ ] T058 [US5] Create `app/js/deck.js` (52 cards, seeded shuffle); make `rules.js` deal from it, taking Scoundrel's 44
-- [ ] T059 [US5] Create `app/js/cards.js` (classic faces and card back) and `tests/cards.html` showing all of them ten to a row (AC-56)
-- [ ] T060 [US5] Create `app/js/history.js`: a deal plus moves, with undo back to the deal and none after the game is counted
-- [ ] T061 [US5] Create `app/js/stats.js` from the record arithmetic in `storage.js`, one record per game, Scoundrel's unchanged
-- [ ] T062 [US5] Create `app/js/menu.js`: the list of games, a way back to it from Scoundrel, and reopening on the last screen; update `app/data/SCHEMA.md`, `contracts/screen.md` and `quickstart.md`
-- [ ] T063 [US5] Raise the version, add the new files to `app/sw.js`, run `tests/check_release.py`, and record an AI pre-check and second model's opinion with a rerun of earlier criteria
+- [X] T057 [US5] In `tests/index.html`, add checks for AC-50 to AC-55 and AC-57 to AC-59, including a fixed expected order for one seed
+- [X] T058 [US5] Create `app/js/deck.js` (52 cards, seeded shuffle); make `rules.js` deal from it, taking Scoundrel's 44
+- [X] T059 [US5] Create `app/js/cards.js` (classic faces and card back) and `tests/cards.html` showing all of them ten to a row (AC-56)
+- [X] T060 [US5] Create `app/js/history.js`: a deal plus moves, with undo back to the deal and none after the game is counted
+- [X] T061 [US5] Create `app/js/stats.js` from the record arithmetic in `storage.js`, one record per game, Scoundrel's unchanged
+- [X] T062 [US5] Create `app/js/menu.js`: the list of games, a way back to it from Scoundrel, and reopening on the last screen; update `app/data/SCHEMA.md`, `contracts/screen.md` and `quickstart.md`
+- [X] T063 [US5] Raise the version, add the new files to `app/sw.js`, run `tests/check_release.py`, and record an AI pre-check and second model's opinion with a rerun of earlier criteria
 - [ ] T064 [US5] Open the pull request with a changelog row; merge after the owner's hand check, then check AC-53 on the iPhone
 
 **Checkpoint 4**: AC-50 to AC-59 (10) pass and every earlier criterion still does.

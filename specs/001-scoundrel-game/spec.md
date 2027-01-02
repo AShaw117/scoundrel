@@ -776,7 +776,8 @@ FR-030 (show a monster's cost before playing) was removed on 2026-12-31 and is n
 - One player per device; iPhone and computer keep separate records.
 - The iPhone is held upright; landscape is not designed for or tested.
 - The app is in English.
-- The app opens on the list of games the first time.
+- The app opens on the list of games the first time. With no remembered screen but a game under
+  way (the update from version 6), it opens that game.
 - Undo and the new records are shared pieces checked by tests until Klondike uses them on screen.
 - A current iPhone and Chrome means the versions up to date when a build is tested.
 - Before offline use the app has been opened once with a connection; on iPhone, from the Home

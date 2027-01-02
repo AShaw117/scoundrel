@@ -1,9 +1,10 @@
 // The rules of Scoundrel. No screen, storage or clock. Each function returns a new game.
 // A card is its suit letter then its value: "S12" is the queen of spades.
+import * as cards from './deck.js';
 
 export const START_HEALTH = 20;
 
-export const value = (card) => Number(card.slice(1));
+export const { value } = cards;
 
 export function kind(card) {
   if (card[0] === 'D') return 'weapon';
@@ -11,31 +12,16 @@ export function kind(card) {
   return 'monster';
 }
 
-/** The 44 cards: no jokers, no red face cards, no red aces (FR-1, FR-2). */
-export function fullDeck() {
-  const cards = [];
-  for (const suit of 'SCDH') {
-    const highest = suit === 'S' || suit === 'C' ? 14 : 10;
-    for (let v = 2; v <= highest; v++) cards.push(suit + v);
-  }
-  return cards;
-}
-
-function shuffle(cards, random) {
-  const out = [...cards];
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
+/** Scoundrel's 44 cards: the full deck without red face cards or red aces (FR-1, FR-2). */
+export const fullDeck = () => cards.fullDeck()
+  .filter((card) => 'SC'.includes(card[0]) || value(card) <= 10);
 
 const copy = (game) => ({
   ...game, deck: [...game.deck], room: [...game.room], slain: [...game.slain],
 });
 
 export function newGame(random, id) {
-  const deck = shuffle(fullDeck(), random);
+  const deck = cards.deal(fullDeck(), cards.newSeed(random));
   const room = deck.splice(0, 4);
   return {
     version: 1, id, moves: 0, deck, room, avoidedLast: false, health: START_HEALTH,
@@ -51,7 +37,7 @@ export function canAvoid(game) {
 export function avoid(game, random) {
   if (!canAvoid(game)) throw new Error('This room cannot be avoided.');
   const next = copy(game);
-  next.deck.push(...shuffle(next.room, random));
+  next.deck.push(...cards.shuffle(next.room, random));
   next.room = next.deck.splice(0, 4);
   next.avoidedLast = true;
   next.potionUsed = false;

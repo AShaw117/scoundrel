@@ -115,11 +115,34 @@ Built one at a time, in the spec's priority order. Each starts only when the one
 | 2 | US2 Offline from the Home Screen | AC-29, AC-33, AC-49 | The published app on the iPhone, with no connection | 3 |
 | 3 | US3 Resume and US4 Record | AC-22 to AC-28, AC-30, AC-37 to AC-39, AC-45, AC-46 | Saving, the record, and an update that keeps both | 13 |
 
-32 + 3 + 13 = 48. AC-42 was removed on 2026-12-31.
+| 4 | US5 A collection of games | AC-50 to AC-59 | The list of games; Scoundrel as before; a page showing every card face | 10 |
+
+32 + 3 + 13 + 10 = 58. AC-42 was removed on 2026-12-31.
 
 - Setup and the rules belong to Build 1; polish belongs to Build 3.
 - AC-32's "adds no loss" is checked again in Build 3, when the record exists.
 - Until Build 3 the app does not keep a game or a record.
+
+### Build 4: shared pieces
+
+Scoundrel moves onto them without any change in how it plays.
+
+| File | Holds |
+|---|---|
+| `js/deck.js` | A 52-card deck in the existing card text (`S12`), and a seeded shuffle |
+| `js/cards.js` | Classic faces and the card back, drawn by the app (no images from elsewhere) |
+| `js/history.js` | Undo: a game is its deal plus its list of moves; undo drops the last move and replays |
+| `js/stats.js` | The record arithmetic, moved out of `storage.js`; one record per game |
+| `js/menu.js` | The list of games and which screen was last open |
+
+Scoundrel's saved keys and format do not change. New games save under their own keys, defined in
+`app/data/SCHEMA.md` when the first one is built. The seed comes from the browser's secure random
+numbers. The web address and Home Screen name stay as they are.
+
+### Later builds (planned, not yet specified)
+
+Each gets its criteria and tasks when it starts: 5 Klondike (with drag-and-drop and move
+checking), 6 FreeCell, 7 Spider, 8 Golf, 9 TriPeaks, 10 Pyramid.
 
 ## Complexity Tracking
 

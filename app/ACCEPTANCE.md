@@ -57,6 +57,16 @@ deleted. Test steps are in `specs/001-scoundrel-game/quickstart.md`.
 | AC-47 A potion that will not heal says so | 1 | Pass | Andrew Shaw | 2026-12-31 |  |
 | AC-48 A picture for every card | 1 | Pass | Andrew Shaw | 2027-01-01 | New art |
 | AC-49 No About section and no credits | 2 | Pass | Andrew Shaw | 2027-01-01 |  |
+| AC-50 A list of games | 4 | | | | |
+| AC-51 Leaving a game keeps it | 4 | | | | |
+| AC-52 Reopening where I was | 4 | | | | |
+| AC-53 The update keeps Scoundrel | 4 | | | | |
+| AC-54 A deal can be recreated | 4 | | | | |
+| AC-55 One deck for every game | 4 | | | | |
+| AC-56 Classic card faces | 4 | | | | |
+| AC-57 Undo | 4 | | | | |
+| AC-58 Each game has its own record | 4 | | | | |
+| AC-59 Scoundrel has no undo | 4 | | | | |
 
 ---
 

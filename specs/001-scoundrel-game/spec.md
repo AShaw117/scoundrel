@@ -44,6 +44,13 @@ have."
 - Q: How are 13 monster pictures used for 26 cards? → A: Spades and clubs share them
 - Q: What happens to the credits? → A: All removed; the version stays
 
+### Session 2027-01-01 (a collection of games)
+
+- Q: Should Scoundrel get undo? → A: No; the new games only
+- Q: What should cards look like in the new games? → A: Classic faces; Scoundrel keeps its art
+- Q: What should the app be called? → A: Decide later; it stays "Scoundrel" for now
+- Q: Should players see deal numbers? → A: No
+
 ## User Scenarios & Testing *(mandatory)*
 
 AC-01 to AC-30 are PRD scenarios S1 to S30 with the same numbers (a scenario's shared starting
@@ -524,6 +531,107 @@ I see my best score, games, wins, losses and streaks.
 
 ---
 
+### User Story 5 - A collection of games (Priority: P5)
+
+I choose a card game from a list, and new games share one deck, card look, undo and record.
+
+**Why this priority**: The six further games are built on it.
+
+**Independent Test**: Open the list, play Scoundrel, leave and return; check the shared pieces on
+the test pages.
+
+**Acceptance Criteria**:
+
+**AC-50: A list of games (FR-034)**
+
+```gherkin
+    Given a new install
+    When I open the app
+    Then I see a list of games with Scoundrel in it
+    When I choose Scoundrel
+    Then I see its start screen and no cards have been dealt
+```
+
+**AC-51: Leaving a game keeps it (FR-035)**
+
+```gherkin
+    Given a Scoundrel game in progress
+    When I go to the list of games and choose Scoundrel again
+    Then the game is exactly as I left it and my record is unchanged
+```
+
+**AC-52: Reopening where I was (FR-035)**
+
+```gherkin
+    Given a Scoundrel game on screen
+    When I close the app and open it again
+    Then that game is on screen
+    Given the list of games on screen
+    When I close the app and open it again
+    Then the list is on screen
+```
+
+**AC-53: The update keeps Scoundrel (FR-028)**
+
+```gherkin
+    Given a Scoundrel game in progress and a record saved by version 6
+    When the app updates to this build
+    Then the game and the record are unchanged
+```
+
+**AC-54: A deal can be recreated (FR-036)**
+
+```gherkin
+    Given the same deck and the same seed
+    When it is shuffled twice
+    Then the two orders are identical, and stay identical in later versions
+    And no seed or deal number is shown to the player
+```
+
+**AC-55: One deck for every game (FR-036)**
+
+```gherkin
+    When a game asks for a full deck
+    Then it gets 52 different cards
+    And Scoundrel still gets 26 monsters, 9 weapons and 9 potions
+```
+
+**AC-56: Classic card faces (FR-037)**
+
+```gherkin
+    Given a page area 375 wide
+    When all 52 card faces are shown ten to a row, with a face-down card
+    Then every card's rank and suit can be read, hearts and diamonds look different in colour
+      from spades and clubs, and a face-down card shows neither
+```
+
+**AC-57: Undo (FR-038)**
+
+```gherkin
+    Given a game with undo, three moves after the deal
+    When I undo three times
+    Then it is exactly as dealt and there is nothing more to undo
+    Given a finished game that has been counted
+    Then it cannot be undone
+```
+
+**AC-58: Each game has its own record (FR-039)**
+
+```gherkin
+    Given records for two games
+    When a game of one is won
+    Then only that game's record changes
+```
+
+**AC-59: Scoundrel has no undo (FR-038)**
+
+```gherkin
+    Given a Scoundrel game with cards played
+    Then there is no way to take a move back
+```
+
+---
+
 ### Edge Cases
 
 - A potion at full health still counts as the room's one potion (FR-014).
@@ -618,6 +726,19 @@ Numbers match the PRD. FR-018 (potion bonus) was removed and is not reused.
 
 FR-030 (show a monster's cost before playing) was removed on 2026-12-31 and is not reused.
 
+- **FR-034**: The app holds several card games and lists them. It lists only games that can be
+  played.
+- **FR-035**: A list of games can be opened from any game. Leaving a game this way keeps it and
+  counts nothing. The app reopens on the screen it was closed on.
+- **FR-036**: All games share one deck and one shuffle. The shuffle is made from a seed, so the
+  same seed gives the same deal. Seeds are not shown.
+- **FR-037**: Games other than Scoundrel use classic card faces (rank and suit) and a card back,
+  readable with ten cards across a phone. Scoundrel keeps its own art.
+- **FR-038**: Games other than Scoundrel can undo moves back to the deal, until the game is
+  finished and counted. Scoundrel has no undo.
+- **FR-039**: Each game keeps its own record: games, wins, losses, current and longest streak.
+  Scoundrel's record is unchanged.
+
 ### Key Entities
 
 - **Card**: a suit and a value; its suit makes it a monster, weapon or potion.
@@ -628,7 +749,7 @@ FR-030 (show a monster's cost before playing) was removed on 2026-12-31 and is n
 
 ### Measurable Outcomes
 
-- **SC-001**: All 48 acceptance criteria pass.
+- **SC-001**: All 58 acceptance criteria pass.
 - **SC-002**: A whole game can be played from deal to score without consulting the rules video to
   work out what happened to health, the weapon or the score.
 - **SC-003**: With no connection, the app opens and a whole game can be played.
@@ -637,12 +758,14 @@ FR-030 (show a monster's cost before playing) was removed on 2026-12-31 and is n
 ## Out of Scope
 
 - **Potion bonus.** The video adds a final potion's value to a 20-health win; this app doesn't.
-- **Undo.** Every move is final.
+- **Undo in Scoundrel.** Every move is final.
+- **Multiplayer.**
+- **Showing or typing in deal numbers.**
 - **Resetting the record.**
 - **Seeing the cards never reached after a game ends.** Only the result and score.
 - **In-app rules screen.** The video is the reference.
 - **List of past runs.** Only the totals in FR-022.
-- **Rule toggles and variants.**
+- **Rule toggles and variants in Scoundrel.**
 - **Choosing the order of avoided cards.**
 - **Accounts, syncing between devices, leaderboards.** iPhone and computer keep separate records.
 - **App Store release.**
@@ -653,6 +776,8 @@ FR-030 (show a monster's cost before playing) was removed on 2026-12-31 and is n
 - One player per device; iPhone and computer keep separate records.
 - The iPhone is held upright; landscape is not designed for or tested.
 - The app is in English.
+- The app opens on the list of games the first time.
+- Undo and the new records are shared pieces checked by tests until Klondike uses them on screen.
 - A current iPhone and Chrome means the versions up to date when a build is tested.
 - Before offline use the app has been opened once with a connection; on iPhone, from the Home
   Screen.

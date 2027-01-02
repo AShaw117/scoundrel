@@ -1,5 +1,6 @@
 import { position, positionKeys } from './positions.js';
 
+const SEED_1 = ['C13', 'H7', 'C12', 'S12', 'H6', 'D7', 'H13', 'H4'];
 const checks = [];
 const check = (name, fn) => checks.push({ name, fn });
 
@@ -17,6 +18,11 @@ let R;       // rules.js
 let start;   // app.js
 let artFor; // art.js
 let S;       // storage.js
+let D;       // deck.js
+let C;       // cards.js
+let H;       // history.js
+let T;       // stats.js
+let startMenu; // menu.js
 
 const random = () => Math.random();
 const inRoom = (g) => g.room.filter(Boolean);
@@ -42,9 +48,8 @@ check('AC-02 The deck’s contents', () => {
 });
 
 check('New games are shuffled', () => {
-  const full = R.fullDeck();
   const g = R.newGame(() => 0, 'x');
-  equal([...g.room, ...g.deck], [...full.slice(1), full[0]], 'order for a fixed random source');
+  equal([...g.room, ...g.deck], D.deal(R.fullDeck(), 0), 'dealt by the shared shuffle');
 });
 check('Avoided cards are shuffled', () => {
   equal(R.avoid(position(36), () => 0).deck.slice(-4), ['D5', 'H7', 'C9', 'S3'], 'order');
@@ -722,6 +727,148 @@ check('The record opens during a game', () => {
   equal(places(), ['S3', 'D5', 'H7', 'C9'], 'cards behind the record');
 });
 
+// ---------- a collection of games ----------
+/** A list with Scoundrel in it, over the given storage, as a fresh visit. */
+function menu(storage) {
+  stage.replaceChildren();
+  const root = document.createElement('div');
+  stage.append(root);
+  const scoundrel = {
+    id: 'scoundrel', name: 'Scoundrel', about: 'cards',
+    open: (element, onMenu) => start(element, { storage: newStore(storage), random, newId: () => 'menu-game', onMenu }),
+    hasSaved: () => storage.getItem(GAME) !== null,
+  };
+  const app = startMenu(root, { games: [scoundrel], storage });
+  return { root, app };
+}
+const shown = (selector) => [...stage.querySelectorAll(selector)].filter((el) => !el.closest('[hidden]'));
+const click = (selector) => shown(selector)[0].click();
+
+check('AC-50 A list of games', () => {
+  menu(S.memoryStorage());
+  equal(shown('[data-game]').map((b) => b.dataset.game), ['scoundrel'], 'games listed');
+  click('[data-game="scoundrel"]');
+  equal([shown('[data-game]').length, shown('[data-card]').length, shown('[data-action="new"]').length],
+    [0, 0, 1], 'start screen, nothing dealt');
+});
+check('AC-51 Leaving a game keeps it', () => {
+  const storage = holding(3);
+  storage.setItem('cards.screen', 'menu');
+  menu(storage);
+  click('[data-game]');
+  const before = [storage.getItem(GAME), storage.getItem(RECORD), places()];
+  click('[data-action="menu"]');
+  equal(shown('[data-card]').length, 0, 'the game is put away');
+  click('[data-game]');
+  equal([storage.getItem(GAME), storage.getItem(RECORD), places()], before, 'as it was');
+});
+check('AC-52 Reopening where I was', () => {
+  const storage = holding(3);
+  storage.setItem('cards.screen', 'menu');
+  menu(storage);
+  click('[data-game]');
+  menu(storage);
+  equal(shown('[data-card]').length, 4, 'the game is on screen');
+  click('[data-action="menu"]');
+  menu(storage);
+  equal([shown('[data-game]').length, shown('[data-card]').length], [1, 0], 'the list is on screen');
+});
+check('AC-52 The list still works when nothing can be saved', () => {
+  const storage = breakable();
+  storage.broken = true;
+  menu(storage);
+  click('[data-game]');
+  equal(shown('[data-action="new"]').length, 1, 'start screen');
+});
+check('A double tap on the list reaches nothing in the game', () => {
+  const storage = holding(3);
+  storage.setItem('cards.screen', 'menu');
+  menu(storage);
+  click('[data-game]');
+  const before = places();
+  card('D5').click();
+  click('[data-action="new"]');
+  equal(places(), before, 'no card played');
+  if (stage.querySelector('.overlay')) throw new Error('New game was tapped');
+});
+check('A game that fails to open leaves the list', () => {
+  stage.replaceChildren();
+  const root = document.createElement('div');
+  stage.append(root);
+  const storage = S.memoryStorage();
+  storage.setItem('cards.screen', 'broken');
+  const broken = { id: 'broken', name: 'Broken', about: '', open: () => { throw new Error('test: broken game'); }, hasSaved: () => false };
+  startMenu(root, { games: [broken], storage });
+  equal([shown('[data-game]').length, storage.getItem('cards.screen')], [1, 'menu'], 'back at the list');
+});
+check('A game under way before there was a list opens at once', () => {
+  menu(holding(3));
+  equal(shown('[data-card]').length, 4, 'the game is on screen');
+});
+check('AC-53 A version 6 game and record are read unchanged', () => {
+  // Exactly the text version 6 wrote.
+  const game = '{"version":1,"id":"v6","moves":3,"deck":["S10","C3"],"room":[null,"S13","D3","S6"],"avoidedLast":false,"health":13,"weapon":null,"slain":[],"bareHands":false,"potionUsed":false}';
+  const record = '{"version":1,"wins":2,"losses":1,"currentStreak":0,"longestStreak":2,"lastCounted":"a","bestScore":9}';
+  const storage = S.memoryStorage();
+  storage.setItem(GAME, game);
+  storage.setItem(RECORD, record);
+  menu(storage);
+  has('Health 13');
+  equal([storage.getItem(GAME), storage.getItem(RECORD)], [game, record], 'untouched');
+});
+check('AC-54 A deal can be recreated', () => {
+  const deck = D.fullDeck();
+  equal(D.deal(deck, 12345), D.deal(deck, 12345), 'same seed');
+  if (String(D.deal(deck, 1)) === String(D.deal(deck, 2))) throw new Error('seeds 1 and 2 deal alike');
+  // Fixed for good: if this changes, saved deals no longer replay.
+  equal(D.deal(deck, 1).slice(0, 8), SEED_1, 'seed 1');
+  equal(deck, D.fullDeck(), 'the deck passed in is unchanged');
+});
+check('AC-55 One deck for every game', () => {
+  equal([D.fullDeck().length, new Set(D.fullDeck()).size], [52, 52], 'cards');
+  equal(R.fullDeck().length, 44, 'Scoundrel');
+});
+check('AC-56 Classic card faces (markup)', () => {
+  const faces = D.fullDeck().map((c) => C.cardFace(c));
+  equal(new Set(faces).size, 52, 'different faces');
+  equal(faces.filter((f) => f.includes('playing red')).length, 26, 'red cards');
+  const back = C.cardFace('S14', { faceDown: true });
+  if (/spades|data-face|>A</.test(back)) throw new Error('the back gives the card away');
+});
+check('AC-57 Undo', () => {
+  const deal = (seed) => ({ seed, taken: [] });
+  const apply = (state, move) => ({ ...state, taken: [...state.taken, move] });
+  let h = H.newHistory(7);
+  equal(H.canUndo(h), false, 'nothing to undo at the start');
+  for (const move of ['a', 'b', 'c']) h = H.addMove(h, move);
+  equal(H.stateOf(h, deal, apply).taken, ['a', 'b', 'c'], 'after three moves');
+  equal(H.stateOf(H.undo(h), deal, apply).taken, ['a', 'b'], 'after one undo');
+  const back = H.undo(H.undo(H.undo(h)));
+  equal([H.stateOf(back, deal, apply), H.canUndo(back)], [deal(7), false], 'as dealt');
+  equal(H.canUndo(H.markCounted(h)), false, 'a counted game is final');
+  throws(() => H.undo(H.markCounted(h)), 'undoing a counted game');
+});
+check('AC-58 Each game has its own record', () => {
+  const storage = S.memoryStorage();
+  const [a, b] = ['test.a.record', 'test.b.record'].map((key) => T.recordBook(storage, key));
+  a.count({ id: '1', outcome: 'won' });
+  b.count({ id: '2', outcome: 'lost' });
+  const before = storage.getItem('test.b.record');
+  a.count({ id: '3', outcome: 'won' });
+  equal(storage.getItem('test.b.record'), before, 'the other record');
+  const { record } = a.load();
+  equal([record.wins, record.currentStreak, record.bestScore], [2, 2, null], 'no score, no best score');
+  b.count({ id: '4', outcome: 'lost' });
+  equal(b.load().record.bestScore, null, 'losses without a score');
+});
+check('AC-59 Scoundrel has no undo', () => {
+  open(position(3));
+  card('D5').click();
+  if (stage.querySelector('[data-action="undo"]') || /undo/i.test(stage.textContent)) {
+    throw new Error('undo offered');
+  }
+});
+
 // ---------- run ----------
 async function run() {
   const list = document.getElementById('results');
@@ -730,6 +877,11 @@ async function run() {
   try { ({ start } = await import('../app/js/app.js')); } catch (e) { load.push(`app.js: ${e.message}`); }
   try { ({ artFor } = await import('../app/js/art.js')); } catch (e) { load.push(`art.js: ${e.message}`); }
   try { S = await import('../app/js/storage.js'); } catch (e) { load.push(`storage.js: ${e.message}`); }
+  try { D = await import('../app/js/deck.js'); } catch (e) { load.push(`deck.js: ${e.message}`); }
+  try { C = await import('../app/js/cards.js'); } catch (e) { load.push(`cards.js: ${e.message}`); }
+  try { H = await import('../app/js/history.js'); } catch (e) { load.push(`history.js: ${e.message}`); }
+  try { T = await import('../app/js/stats.js'); } catch (e) { load.push(`stats.js: ${e.message}`); }
+  try { ({ startMenu } = await import('../app/js/menu.js')); } catch (e) { load.push(`menu.js: ${e.message}`); }
   const failed = [];
   for (const { name, fn } of checks) {
     const item = document.createElement('li');

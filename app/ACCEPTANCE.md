@@ -257,3 +257,36 @@ version 6, served from the computer in the desktop app's built-in browser.
 - **Failing criteria:** none.
 - **Future work:** none planned. A second damaged record replaces the first copy kept aside, as
   `SCHEMA.md` says; a numbered copy would keep both.
+
+---
+
+## Build 4
+
+### AI pre-check (not the hand check)
+
+Claude Code (Claude Sonnet 5.6, which also built it), 2027-01-01, version 7, served from the computer
+in the desktop app's built-in browser (not Chrome itself).
+
+- **Release check:** passed: version 7, 18 files stored for offline use.
+- **Test page:** 84 of 84 checks passed: the earlier 70 (one changed to expect the shared shuffle)
+  and 14 new ones for AC-50 to AC-59 and the review's fixes.
+- **AC-53, computer part:** version 6 installed with a game and record, then Build 4 swapped in at
+  the same address. The app reloaded as version 7 on the same game; both saved entries were identical.
+- **AC-56:** all 52 faces and the back, ten to a row at 375 wide, rank and suit readable.
+- **Screen fit:** the game with the new Games button fits 320 by 568 with no scrolling.
+- **Not checked:** Chrome itself, the iPhone, and AC-50 to AC-52 by tapping on a real device.
+- **Hand check:** not done.
+
+### Second model opinion
+
+Claude Opus, 2027-01-01, reading the Build 4 code without running it. It does not replace the hand
+check.
+
+- **Verdict:** nothing serious; 2 medium and 6 low findings.
+- **Fixed the same day** (by Claude Sonnet 5.6): a double tap on the list could play a card; a game
+  that failed to open could lock the player out; a version 6 player mid-game would land on the list;
+  saved games and records shared one format number; replay passed extra arguments; iPhone text
+  selection on the new cards.
+- **Left for Build 5** (listed in `plan.md`): undo and the two-window check; sharing Scoundrel's
+  saving code; low-is-better scores; Spider's duplicate cards.
+- **After the fixes:** 84 of 84 checks passed. Opus has not reviewed the fixes.

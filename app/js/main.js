@@ -1,6 +1,7 @@
 // Loaded only by index.html.
 import { start } from './app.js';
 import { createStore } from './storage.js';
+import { startMenu } from './menu.js';
 
 function secureRandom() {
   const [n] = crypto.getRandomValues(new Uint32Array(1));
@@ -17,11 +18,20 @@ function deviceStorage() {
   }
 }
 
-const app = start(document.getElementById('app'), {
-  storage: createStore(deviceStorage()),
-  random: secureRandom,
-  newId: () => crypto.randomUUID(),
-});
+const storage = deviceStorage();
+const scoundrel = {
+  id: 'scoundrel',
+  name: 'Scoundrel',
+  about: 'A dungeon in a deck of cards',
+  hasSaved: () => storage.getItem('scoundrel.game') !== null,
+  open: (element, onMenu) => start(element, {
+    storage: createStore(storage),
+    random: secureRandom,
+    newId: () => crypto.randomUUID(),
+    onMenu,
+  }),
+};
+const app = startMenu(document.getElementById('app'), { games: [scoundrel], storage });
 
 // The offline copy. A new version is fetched in the background and shown by
 // reloading, as soon as that would lose nothing.

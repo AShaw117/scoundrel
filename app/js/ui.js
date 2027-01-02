@@ -53,7 +53,9 @@ function weaponArea(game) {
   </section>`;
 }
 
-function mainScreen(view) {
+const gamesButton = (hasMenu) => (hasMenu ? button('menu', 'Games') : '');
+
+function mainScreen(view, hasMenu) {
   const { game } = view;
   return `
     <header>
@@ -67,18 +69,20 @@ function mainScreen(view) {
     <section class="room">${game.room.map((c) => roomPlace(c, game)).join('')}</section>
     ${weaponArea(game)}
     <footer>
+      ${gamesButton(hasMenu)}
       ${button('avoid', 'Avoid room', canAvoid(game) ? '' : 'disabled')}
       ${button('bare', `Bare hands: ${game.bareHands ? 'on' : 'off'}`,
         `aria-pressed="${game.bareHands}" ${game.weapon ? '' : 'disabled'}`)}
     </footer>`;
 }
 
-function startScreen() {
+function startScreen(hasMenu) {
   return `<section class="start">
     <h1>Scoundrel</h1>
     <p>A dungeon in a deck of cards.</p>
     ${button('new', 'New game')}
     ${button('record', 'Record')}
+    ${gamesButton(hasMenu)}
     <p class="credit">Version ${VERSION}</p>
   </section>`;
 }
@@ -136,9 +140,9 @@ function overlay(view) {
   return '';
 }
 
-export function render(root, view, act) {
+export function render(root, view, act, hasMenu = false) {
   root.className = 'table';
-  root.innerHTML = (view.game ? mainScreen(view) : startScreen()) + overlay(view);
+  root.innerHTML = (view.game ? mainScreen(view, hasMenu) : startScreen(hasMenu)) + overlay(view);
   root.onclick = (event) => {
     const target = event.target.closest('[data-action]');
     if (target && !target.disabled) act(target.dataset.action, target.dataset.card);

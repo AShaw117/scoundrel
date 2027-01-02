@@ -38,6 +38,14 @@ start it again, raise the version and reload to see the new one.
 Once the app has been opened on `localhost`, edits stay hidden until the version is raised or the
 service worker is removed in the browser's developer tools.
 
+**Build 4:**
+
+- AC-50 to AC-52: at `/app/`, choose Scoundrel, play a card, tap Games, choose it again; then close
+  and reopen on the game and on the list. For AC-50's new install use a private window.
+- AC-56: open `/tests/cards.html` at a page area 375 wide.
+- AC-54, AC-55, AC-57, AC-58: the test page. AC-59: look for an undo button during a game.
+- AC-53: on the iPhone, note the game and record before the update, then compare.
+
 ## On the iPhone (published site)
 
 1. Open the GitHub Pages address in Safari, then Share, then Add to Home Screen.

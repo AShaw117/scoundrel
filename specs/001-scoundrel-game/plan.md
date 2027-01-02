@@ -133,7 +133,7 @@ Scoundrel moves onto them without any change in how it plays.
 | `js/cards.js` | Classic faces and the card back, drawn by the app (no images from elsewhere) |
 | `js/history.js` | Undo: a game is its deal plus its list of moves; undo drops the last move and replays |
 | `js/stats.js` | The record arithmetic, moved out of `storage.js`; one record per game |
-| `js/menu.js` | The list of games and which screen was last open |
+| `js/menu.js` | The list of games and which screen was last open; a game once opened is kept, not rebuilt |
 
 Scoundrel's saved keys and format do not change. New games save under their own keys, defined in
 `app/data/SCHEMA.md` when the first one is built. The seed comes from the browser's secure random
@@ -143,6 +143,14 @@ numbers. The web address and Home Screen name stay as they are.
 
 Each gets its criteria and tasks when it starts: 5 Klondike (with drag-and-drop and move
 checking), 6 FreeCell, 7 Spider, 8 Golf, 9 TriPeaks, 10 Pyramid.
+
+Settle in Build 5 (from the Build 4 review):
+
+- Saved games need an id and a counter that rises on every save, undo included, so an
+  out-of-date window is noticed.
+- Move Scoundrel's saving, damaged-record question and retry somewhere the new games can share.
+- The record keeps the highest score; Golf may count low as better.
+- Spider has two of each card, so its moves must name a column and place, not a card.
 
 ## Complexity Tracking
 
